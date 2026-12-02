@@ -4,6 +4,17 @@ from streamlit.testing.v1 import AppTest
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_replanning_explains_the_validated_alternative(self):
+        app = AppTest.from_file("app.py").run(timeout=15)
+        app.text_area[0].set_value("規劃 24 學分，避開週一上午")
+        app.button[0].click().run(timeout=15)
+        self.assertFalse(app.exception)
+        result = app.session_state["result"]
+        self.assertEqual(result["replanning"]["baseline_credits"], 21)
+        self.assertEqual(result["schedule"]["credits"], 24)
+        self.assertTrue(result["schedule"]["feasible"])
+        self.assertTrue(any("得到通過獨立驗證的 24 學分課表" in item.value for item in app.info))
+
     def test_default_demo_follow_up_and_reset(self):
         app = AppTest.from_file("app.py").run(timeout=15)
         self.assertFalse(app.exception)

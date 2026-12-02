@@ -5,3 +5,5 @@ documents
 README.md
 .env
 exports
+experiments
+replay

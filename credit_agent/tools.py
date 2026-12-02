@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from decimal import Decimal
+from functools import cache
 from itertools import combinations
 from unicodedata import normalize
 
@@ -259,21 +260,27 @@ def _remaining_credit_totals(ranked: list[Offering], catalog: dict[str, Course],
     return totals[::-1]
 
 
-def draft_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
-                   preferences: Preferences) -> tuple[list[str], list[dict]]:
-    """Greedy baseline. A3 can try another ordering after validation feedback."""
+def _rank_credit_candidates(available: list[Offering], rules: RuleSet, audit: Audit,
+                            preferences: Preferences) -> list[Offering]:
     category_gaps = {c["key"]: c["missing"] for c in audit.report["categories"]}
     missing = {c["course_id"] for c in audit.report["missing_required"]}
     catalog = rules.catalog
-    selected, skipped, seen = [], [], set()
-    total = ZERO
     credit_candidates = [item for item in available if catalog[item.course_id].credits
                          and rules.categories[catalog[item.course_id].category].counts]
-    ranked = sorted(credit_candidates, key=lambda item: (
+    return sorted(credit_candidates, key=lambda item: (
         not (preferences.prioritize_required and item.course_id in missing),
         not bool(category_gaps.get(catalog[item.course_id].category)),
         item.section_id,
     ))
+
+
+def draft_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
+                   preferences: Preferences) -> tuple[list[str], list[dict]]:
+    """Produce the original greedy draft."""
+    ranked = _rank_credit_candidates(available, rules, audit, preferences)
+    catalog = rules.catalog
+    selected, skipped, seen = [], [], set()
+    total = ZERO
     minimum, maximum = preferences.credit_range
     possible_totals = _remaining_credit_totals(ranked, catalog, maximum) if minimum == maximum else None
     for index, item in enumerate(ranked):
@@ -294,6 +301,71 @@ def draft_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
         seen.add(item.course_id)
         total = proposed
     return [item.section_id for item in selected], skipped
+
+
+REPLAN_NODE_LIMIT = 5_000
+
+
+@dataclass(frozen=True)
+class ReplanSearch:
+    status: str
+    candidate_sections: tuple[str, ...] | None
+    visited_nodes: int
+    node_limit: int
+
+    def summary(self) -> dict:
+        return {"status": self.status, "candidate_sections": list(self.candidate_sections or ()),
+                "visited_nodes": self.visited_nodes, "node_limit": self.node_limit}
+
+
+def replan_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
+                    preferences: Preferences, effective_minimum: Decimal, *,
+                    node_limit: int = REPLAN_NODE_LIMIT) -> ReplanSearch:
+    """Try alternative eligible combinations within a deterministic search budget."""
+    ranked = _rank_credit_candidates(available, rules, audit, preferences)
+    catalog = rules.catalog
+    _, maximum = preferences.credit_range
+    suffix_totals = _remaining_credit_totals(ranked, catalog, maximum)
+    selected: list[int] = []
+    used_courses: set[str] = set()
+    visited_nodes = 0
+    limit_reached = False
+
+    @cache
+    def overlaps(left: int, right: int) -> bool:
+        return bool(conflicts(ranked[left], ranked[right], catalog))
+
+    def visit(index: int, total: Decimal) -> tuple[str, ...] | None:
+        nonlocal visited_nodes, limit_reached
+        if visited_nodes >= node_limit:
+            limit_reached = True
+            return None
+        visited_nodes += 1
+        if total >= effective_minimum:
+            return tuple(ranked[i].section_id for i in selected)
+        if index == len(ranked):
+            return None
+        # Suffix totals ignore time conflicts and prior selections, so they are a safe pruning bound.
+        if not any(effective_minimum - total <= credit <= maximum - total
+                   for credit in suffix_totals[index]):
+            return None
+
+        item = ranked[index]
+        proposed = total + catalog[item.course_id].credits
+        if (proposed <= maximum and item.course_id not in used_courses
+                and not any(overlaps(other, index) for other in selected)):
+            selected.append(index)
+            used_courses.add(item.course_id)
+            candidate = visit(index + 1, proposed)
+            used_courses.remove(item.course_id)
+            selected.pop()
+            if candidate is not None or limit_reached:
+                return candidate
+        return visit(index + 1, total)
+
+    candidate = visit(0, ZERO)
+    status = "found" if candidate is not None else "node_limit" if limit_reached else "search_exhausted"
+    return ReplanSearch(status, candidate, visited_nodes, node_limit)
 
 
 def validate_schedule(ids: list[str], offerings: dict[str, Offering], rules: RuleSet,

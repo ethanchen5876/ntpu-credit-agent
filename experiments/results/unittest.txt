@@ -18,12 +18,20 @@ test_real_snapshot_and_credit_total (test_agent.AgentTests.test_real_snapshot_an
 test_shared_limit_and_common_sublimit (test_agent.AgentTests.test_shared_limit_and_common_sublimit) ... ok
 test_total_met_but_required_course_missing (test_agent.AgentTests.test_total_met_but_required_course_missing) ... ok
 test_transcript_deduplicates_and_gates_transfer (test_agent.AgentTests.test_transcript_deduplicates_and_gates_transfer) ... ok
-test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-11-19 13:06:33.480 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-02 15:47:20.955 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-11-19 13:06:34.198 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-02 15:47:21.485 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
+test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-02 15:47:21.673 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_candidate_rejected_by_independent_validator (test_replan.ReplanTests.test_candidate_rejected_by_independent_validator) ... ok
+test_credit_range_swaps_section_without_duplicating_course (test_replan.ReplanTests.test_credit_range_swaps_section_without_duplicating_course) ... ok
+test_exact_credit_shortfall_recovered_and_independently_verified (test_replan.ReplanTests.test_exact_credit_shortfall_recovered_and_independently_verified) ... ok
+test_exhausted_search_leaves_invalid_draft_and_no_projection (test_replan.ReplanTests.test_exhausted_search_leaves_invalid_draft_and_no_projection) ... ok
+test_incompatible_limit_and_explicit_validation_do_not_trigger_replan (test_replan.ReplanTests.test_incompatible_limit_and_explicit_validation_do_not_trigger_replan) ... ok
+test_node_limit_stops_search (test_replan.ReplanTests.test_node_limit_stops_search) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 0.948s
+Ran 29 tests in 0.825s
 
 OK

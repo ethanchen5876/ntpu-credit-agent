@@ -1,0 +1,64 @@
+{
+  "version": "a3-paired-20-v1",
+  "official_data": "沿用作業二 114 入學課規、115-1 官方開課快照及去識別示範修課紀錄。資料來源見 data/SOURCES.md。",
+  "synthetic_data": "合成班別以 X 流水號標示。沿用課規目錄的永久課號與學分，時段、先修及年級條件僅供實驗。",
+  "fixtures": {
+    "wide_overlap": [
+      ["X1501", "TU99U30001", "1@09:00-12:00@all"],
+      ["X1502", "TU99U30002", "1@09:00-10:00@all"],
+      ["X1503", "TU99U30003", "1@10:00-11:00@all"],
+      ["X1504", "TU01U30002", "1@11:00-12:00@all"]
+    ],
+    "alternate_section": [
+      ["X1601", "TU99U30001", "1@09:00-11:00@all"],
+      ["X1602", "TU99U30001", "2@09:00-10:00@all"],
+      ["X1603", "TU99U30002", "1@09:00-10:00@all"],
+      ["X1604", "TU99U30003", "1@10:00-11:00@all"]
+    ],
+    "alternate_weeks": [
+      ["X1701", "TU99U30001", "1@09:00-10:00@all;2@09:00-10:00@all"],
+      ["X1702", "TU99U30002", "1@09:00-10:00@odd"],
+      ["X1703", "TU99U30003", "1@09:00-10:00@even"],
+      ["X1704", "TU01U30002", "2@09:00-10:00@all"]
+    ],
+    "adjacent": [
+      ["X1801", "TU99U30001", "1@09:00-10:00@all"],
+      ["X1802", "TU99U30002", "1@10:00-11:00@all"],
+      ["X1803", "TU99U30003", "1@11:00-12:00@all"]
+    ],
+    "impossible_overlap": [
+      ["X1901", "TU99U30001", "1@09:00-11:00@all"],
+      ["X1902", "TU99U30002", "1@09:30-11:30@all"],
+      ["X1903", "TU99U30003", "1@10:00-12:00@all"]
+    ],
+    "ineligible": [
+      ["X2001", "TU99U30001", "1@09:00-10:00@all"],
+      ["X2002", "TU99U30002", "2@09:00-10:00@?"],
+      ["X2003", "TU99U30003", "3@09:00-10:00@all", "TU99U30004>=60"],
+      ["X2004", "TU99U30005", "4@09:00-10:00@all", "", "2"],
+      ["X2005", "TU01U30004", "5@13:30-14:30@all"]
+    ]
+  },
+  "cases": [
+    {"id":"E01","title":"避開週一上午，恰好 24 學分","purpose":"官方快照重排","question":"規劃 24 學分，避開週一上午","expected":{"status":"ok","credits":24,"blocked":[[1,"00:00","12:00"]],"witness":["U2296","U2037","U2286","U2287","U2345","U3556","U3147","U4201","U4029"]}},
+    {"id":"E02","title":"避開週一全天，恰好 22 學分","purpose":"官方快照重排","question":"規劃 22 學分，避開週一全天","expected":{"status":"ok","credits":22,"blocked":[[1,"00:00","24:00"]],"witness":["U2296","U2037","U2286","U2287","U2345","U3147","U4028","U4029","U4112"]}},
+    {"id":"E03","title":"避開週二全天，恰好 21 學分","purpose":"官方快照重排","question":"規劃 21 學分，避開週二全天","expected":{"status":"ok","credits":21,"blocked":[[2,"00:00","24:00"]],"witness":["U2296","U2037","U2287","U2345","U3087","U3147","U4201","U4029"]}},
+    {"id":"E04","title":"避開週三上午，恰好 24 學分","purpose":"官方快照重排","question":"規劃 24 學分，避開週三上午","expected":{"status":"ok","credits":24,"blocked":[[3,"00:00","12:00"]],"witness":["U2296","U2037","U2286","U2345","U3556","U3087","U3147","U4201","U4029"]}},
+    {"id":"E05","title":"避開週四全天，恰好 23 學分","purpose":"官方快照重排","question":"規劃 23 學分，避開週四全天","expected":{"status":"ok","credits":23,"blocked":[[4,"00:00","24:00"]],"witness":["U2296","U2286","U2287","U3556","U3087","U3147","U4201","U4029","U4112"]}},
+    {"id":"E06","title":"示範課表的 18 學分","purpose":"可行草案回歸","question":"規劃 115-1 課表，最多 18 學分，避開週五下午，優先必修","expected":{"status":"ok","credits":18,"blocked":[[5,"12:00","18:00"]],"projection":58,"witness":["U2037","U2286","U2287","U2296","U2345","U3556","U4010"],"max_replans":0}},
+    {"id":"E07","title":"追問 20 學分並沿用避排","purpose":"可行草案與狀態回歸","setup":"demo","question":"幫我規劃20學分的課表","expected":{"status":"ok","credits":20,"blocked":[[5,"12:00","18:00"]],"projection":60,"revision":2,"witness":["U2037","U2286","U2287","U2296","U2345","U3556","U4010","U4112"],"max_replans":0}},
+    {"id":"E08","title":"追問上限低於法定下限","purpose":"互斥條件停止","setup":"demo","question":"改成最多 15 學分","expected":{"status":"blocked_schedule","issues":["LIMIT_INCOMPATIBLE"],"blocked":[[5,"12:00","18:00"]],"revision":2,"max_replans":0}},
+    {"id":"E09","title":"指定的兩班衝堂","purpose":"人工指定班別維持原樣","question":"驗證 U2287、U3270","expected":{"status":"blocked_schedule","issues":["TIME_CONFLICT"],"selected":["U2287","U3270"],"max_replans":0}},
+    {"id":"E10","title":"指定班別先修不足","purpose":"先修檢核回歸","question":"驗證 U3063","expected":{"status":"blocked_schedule","issues":["PREREQUISITE"],"prerequisite":"TU01U30046","selected":["U3063"],"max_replans":0}},
+    {"id":"E11","title":"目前採計與畢業差額","purpose":"學分檢核回歸","question":"我還缺哪些畢業要求？","expected":{"status":"ok","audit_total":40,"audit_remaining":92,"max_replans":0}},
+    {"id":"E12","title":"程式能力規章引用","purpose":"規章查詢回歸","question":"請查 CPE 規章","expected":{"status":"ok","rule":"CS-CPE","max_replans":0}},
+    {"id":"E13","title":"未收錄學期","purpose":"官方快照範圍回歸","question":"請規劃 115-2 的課表","expected":{"status":"needs_action","error":"TERM_UNAVAILABLE","max_replans":0}},
+    {"id":"E14","title":"修課 CSV 缺學分欄位","purpose":"輸入資料錯誤回歸","transcript":"bad_header","question":"我還缺哪些畢業要求？","expected":{"status":"needs_action","error":"CSV_FIELDS","max_replans":0}},
+    {"id":"E15","title":"第一班擋住三個相鄰班","purpose":"合成衝堂重排","fixture":"wide_overlap","question":"規劃 9 學分的課表","expected":{"status":"ok","credits":9,"witness":["X1502","X1503","X1504"]}},
+    {"id":"E16","title":"同課改班後仍可修滿","purpose":"合成換班重排","fixture":"alternate_section","question":"規劃 9 學分的課表","expected":{"status":"ok","credits":9,"witness":["X1602","X1603","X1604"]}},
+    {"id":"E17","title":"多節課與單雙週交錯","purpose":"合成週次重排","fixture":"alternate_weeks","question":"規劃 9 學分的課表","expected":{"status":"ok","credits":9,"witness":["X1702","X1703","X1704"]}},
+    {"id":"E18","title":"相鄰時段可以同修","purpose":"合成可行草案對照","fixture":"adjacent","question":"規劃 9 學分的課表","expected":{"status":"ok","credits":9,"witness":["X1801","X1802","X1803"],"max_replans":0}},
+    {"id":"E19","title":"班別兩兩衝堂，無法修滿","purpose":"合成無解停止","fixture":"impossible_overlap","question":"規劃 9 學分的課表","expected":{"status":"blocked_schedule","issues":["CREDIT_MIN"]}},
+    {"id":"E20","title":"週次、先修、年級與避排篩選","purpose":"合成硬限制回歸","fixture":"ineligible","question":"規劃 9 學分，避開週五下午","expected":{"status":"blocked_schedule","issues":["CREDIT_MIN"],"blocked":[[5,"12:00","18:00"]],"excluded":["TIME_UNKNOWN","PREREQUISITE","YEAR_RESTRICTION","BLOCKED_TIME"]}}
+  ]
+}

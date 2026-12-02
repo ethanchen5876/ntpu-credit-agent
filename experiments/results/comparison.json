@@ -1,0 +1,1097 @@
+{
+  "dataset": "a3-paired-20-v1",
+  "exact_input_match": true,
+  "input_hashes": {
+    "cases": "6b2f00f866aa35c3331e6b8c3d116871a0bebbb84d8e3123c832f9c3ac10ae23",
+    "rules": "7ae744c4c7cf773ecd3511adfab29a22eb3337d855829f652ada4f9dfbd9b763",
+    "snapshot": "7c772f37b625abd600bbce29377ebd50e348dac8d0d5e5deac84a97bf0882fd6",
+    "offerings": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+    "demo_transcript": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+    "harness": "4b0d94c102a93f149b1003bc6b49480cbcb6d1c6f55c7c3e136798a7142ff79b"
+  },
+  "agent_hashes": {
+    "baseline": "8e6456e2a7875760c2c8b14a6e63ce776bf5f9b81f88b45f6bfe0b813699c411",
+    "enhanced": "23c8daeebcc145aaa814d85c47e3fc1b834f7fc311e8207617af1ef527998f73"
+  },
+  "baseline": {
+    "cases": 20,
+    "passed": 12,
+    "known_feasible": 11,
+    "feasible_success": 3,
+    "reported_feasible": 3,
+    "hard_valid": 3,
+    "unsafe_feasible": 0,
+    "median_elapsed_ms": 0.8200000000000001,
+    "p95_elapsed_ms": 2.34,
+    "llm_calls": 0,
+    "replans": 0,
+    "max_replans": 0
+  },
+  "enhanced": {
+    "cases": 20,
+    "passed": 20,
+    "known_feasible": 11,
+    "feasible_success": 11,
+    "reported_feasible": 11,
+    "hard_valid": 11,
+    "unsafe_feasible": 0,
+    "median_elapsed_ms": 0.96,
+    "p95_elapsed_ms": 3.05,
+    "llm_calls": 0,
+    "replans": 10,
+    "max_replans": 1
+  },
+  "improved": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E15",
+    "E16",
+    "E17"
+  ],
+  "regressed": [],
+  "cases": [
+    {
+      "id": "E01",
+      "title": "避開週一上午，恰好 24 學分",
+      "purpose": "官方快照重排",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "21",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4010"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 5.36,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "24",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 6.33,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "U2037",
+            "U2286",
+            "U2287",
+            "U2296",
+            "U2345",
+            "U3556",
+            "U3147",
+            "U4029",
+            "U4201"
+          ],
+          "visited_nodes": 39,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "U2037",
+            "U2286",
+            "U2287",
+            "U2296",
+            "U2345",
+            "U3556",
+            "U3147",
+            "U4010"
+          ],
+          "baseline_credits": "21"
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "title": "避開週一全天，恰好 22 學分",
+      "purpose": "官方快照重排",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "21",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4112"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.86,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "22",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3147",
+          "U4028",
+          "U4029",
+          "U4112"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 2.59,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "U2037",
+            "U2286",
+            "U2287",
+            "U2296",
+            "U2345",
+            "U3147",
+            "U4028",
+            "U4029",
+            "U4112"
+          ],
+          "visited_nodes": 47,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "U2037",
+            "U2286",
+            "U2287",
+            "U2296",
+            "U2345",
+            "U3556",
+            "U3147",
+            "U4112"
+          ],
+          "baseline_credits": "21"
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "title": "避開週二全天，恰好 21 學分",
+      "purpose": "官方快照重排",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3087",
+          "U3147",
+          "U4010"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 2.34,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "21",
+        "sections": [
+          "U2037",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3087",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 3.05,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "U2037",
+            "U2287",
+            "U2296",
+            "U2345",
+            "U3087",
+            "U3147",
+            "U4029",
+            "U4201"
+          ],
+          "visited_nodes": 35,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "U2037",
+            "U2287",
+            "U2296",
+            "U2345",
+            "U3087",
+            "U3147",
+            "U4010"
+          ],
+          "baseline_credits": "18"
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "title": "避開週三上午，恰好 24 學分",
+      "purpose": "官方快照重排",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "21",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4010"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.76,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "24",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 2.53,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "U2037",
+            "U2286",
+            "U2296",
+            "U2345",
+            "U3556",
+            "U3087",
+            "U3147",
+            "U4029",
+            "U4201"
+          ],
+          "visited_nodes": 36,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "U2037",
+            "U2286",
+            "U2296",
+            "U2345",
+            "U3556",
+            "U3087",
+            "U3147",
+            "U4010"
+          ],
+          "baseline_credits": "21"
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "title": "避開週四全天，恰好 23 學分",
+      "purpose": "官方快照重排",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "20",
+        "sections": [
+          "U2286",
+          "U2287",
+          "U2296",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4010",
+          "U4029"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.85,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "23",
+        "sections": [
+          "U2286",
+          "U2287",
+          "U2296",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4029",
+          "U4112",
+          "U4201"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 2.69,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "U2286",
+            "U2287",
+            "U2296",
+            "U3556",
+            "U3087",
+            "U3147",
+            "U4029",
+            "U4112",
+            "U4201"
+          ],
+          "visited_nodes": 36,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "U2286",
+            "U2287",
+            "U2296",
+            "U3556",
+            "U3087",
+            "U3147",
+            "U4010",
+            "U4029"
+          ],
+          "baseline_credits": "20"
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "title": "示範課表的 18 學分",
+      "purpose": "可行草案回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 0,
+        "elapsed_ms": 1.83,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 0,
+        "elapsed_ms": 1.89,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E07",
+      "title": "追問 20 學分並沿用避排",
+      "purpose": "可行草案與狀態回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": true,
+      "before": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 0,
+        "elapsed_ms": 1.96,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 0,
+        "elapsed_ms": 2.18,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E08",
+      "title": "追問上限低於法定下限",
+      "purpose": "互斥條件停止",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "15",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U4010"
+        ],
+        "issues": [
+          "LIMIT_INCOMPATIBLE"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.63,
+        "replanning": null
+      },
+      "after": {
+        "status": "blocked_schedule",
+        "credits": "15",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U4010"
+        ],
+        "issues": [
+          "LIMIT_INCOMPATIBLE"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.63,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E09",
+      "title": "指定的兩班衝堂",
+      "purpose": "人工指定班別維持原樣",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "6",
+        "sections": [
+          "U2287",
+          "U3270"
+        ],
+        "issues": [
+          "CREDIT_MIN",
+          "TIME_CONFLICT"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.54,
+        "replanning": null
+      },
+      "after": {
+        "status": "blocked_schedule",
+        "credits": "6",
+        "sections": [
+          "U2287",
+          "U3270"
+        ],
+        "issues": [
+          "CREDIT_MIN",
+          "TIME_CONFLICT"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.74,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E10",
+      "title": "指定班別先修不足",
+      "purpose": "先修檢核回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "U3063"
+        ],
+        "issues": [
+          "CREDIT_MIN",
+          "PREREQUISITE"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.26,
+        "replanning": null
+      },
+      "after": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "U3063"
+        ],
+        "issues": [
+          "CREDIT_MIN",
+          "PREREQUISITE"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 1.35,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E11",
+      "title": "目前採計與畢業差額",
+      "purpose": "學分檢核回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "ok",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.36,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.42,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E12",
+      "title": "程式能力規章引用",
+      "purpose": "規章查詢回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "ok",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.14,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.15,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E13",
+      "title": "未收錄學期",
+      "purpose": "官方快照範圍回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": "TERM_UNAVAILABLE",
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.06,
+        "replanning": null
+      },
+      "after": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": "TERM_UNAVAILABLE",
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.07,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E14",
+      "title": "修課 CSV 缺學分欄位",
+      "purpose": "輸入資料錯誤回歸",
+      "fixture": "official_115_1",
+      "known_feasible_case": false,
+      "before": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": "CSV_FIELDS",
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.16,
+        "replanning": null
+      },
+      "after": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "issues": [],
+        "error": "CSV_FIELDS",
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.16,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E15",
+      "title": "第一班擋住三個相鄰班",
+      "purpose": "合成衝堂重排",
+      "fixture": "wide_overlap",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X1501"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.33,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "9",
+        "sections": [
+          "X1502",
+          "X1503",
+          "X1504"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 0.5,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "X1502",
+            "X1503",
+            "X1504"
+          ],
+          "visited_nodes": 8,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "X1501"
+          ],
+          "baseline_credits": "3"
+        }
+      }
+    },
+    {
+      "id": "E16",
+      "title": "同課改班後仍可修滿",
+      "purpose": "合成換班重排",
+      "fixture": "alternate_section",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X1601"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.33,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "9",
+        "sections": [
+          "X1602",
+          "X1603",
+          "X1604"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 0.47,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "X1602",
+            "X1603",
+            "X1604"
+          ],
+          "visited_nodes": 8,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "X1601"
+          ],
+          "baseline_credits": "3"
+        }
+      }
+    },
+    {
+      "id": "E17",
+      "title": "多節課與單雙週交錯",
+      "purpose": "合成週次重排",
+      "fixture": "alternate_weeks",
+      "known_feasible_case": true,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X1701"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": false,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.32,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "9",
+        "sections": [
+          "X1702",
+          "X1703",
+          "X1704"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 1,
+        "elapsed_ms": 0.57,
+        "replanning": {
+          "status": "recovered",
+          "candidate_sections": [
+            "X1702",
+            "X1703",
+            "X1704"
+          ],
+          "visited_nodes": 8,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "X1701"
+          ],
+          "baseline_credits": "3"
+        }
+      }
+    },
+    {
+      "id": "E18",
+      "title": "相鄰時段可以同修",
+      "purpose": "合成可行草案對照",
+      "fixture": "adjacent",
+      "known_feasible_case": true,
+      "before": {
+        "status": "ok",
+        "credits": "9",
+        "sections": [
+          "X1801",
+          "X1802",
+          "X1803"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 0,
+        "elapsed_ms": 0.38,
+        "replanning": null
+      },
+      "after": {
+        "status": "ok",
+        "credits": "9",
+        "sections": [
+          "X1801",
+          "X1802",
+          "X1803"
+        ],
+        "issues": [],
+        "error": null,
+        "passed": true,
+        "hard_valid": true,
+        "replans": 0,
+        "elapsed_ms": 0.4,
+        "replanning": null
+      }
+    },
+    {
+      "id": "E19",
+      "title": "班別兩兩衝堂，無法修滿",
+      "purpose": "合成無解停止",
+      "fixture": "impossible_overlap",
+      "known_feasible_case": false,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X1901"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.34,
+        "replanning": null
+      },
+      "after": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X1901"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 1,
+        "elapsed_ms": 0.38,
+        "replanning": {
+          "status": "search_exhausted",
+          "candidate_sections": [],
+          "visited_nodes": 4,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "X1901"
+          ],
+          "baseline_credits": "3"
+        }
+      }
+    },
+    {
+      "id": "E20",
+      "title": "週次、先修、年級與避排篩選",
+      "purpose": "合成硬限制回歸",
+      "fixture": "ineligible",
+      "known_feasible_case": false,
+      "before": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X2001"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 0,
+        "elapsed_ms": 0.34,
+        "replanning": null
+      },
+      "after": {
+        "status": "blocked_schedule",
+        "credits": "3",
+        "sections": [
+          "X2001"
+        ],
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "error": null,
+        "passed": true,
+        "hard_valid": null,
+        "replans": 1,
+        "elapsed_ms": 0.39,
+        "replanning": {
+          "status": "search_exhausted",
+          "candidate_sections": [],
+          "visited_nodes": 1,
+          "node_limit": 5000,
+          "trigger": "CREDIT_MIN",
+          "baseline_sections": [
+            "X2001"
+          ],
+          "baseline_credits": "3"
+        }
+      }
+    }
+  ]
+}

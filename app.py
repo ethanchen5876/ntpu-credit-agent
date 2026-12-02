@@ -169,6 +169,16 @@ def schedule_panel(result: dict) -> None:
                         f"適用下限 {schedule['effective_minimum']}｜設定上限 {preferences['maximum']}")
     st.caption(f"{credit_condition}｜條件版本 {result['revision']}｜"
                f"{'、'.join(preferences['blocked']) or '未設定避開時段'}")
+    if replan := result.get("replanning"):
+        if replan["status"] == "recovered":
+            st.info(f"初稿為 {replan['baseline_credits']} 學分。重新組合班別後，"
+                    f"得到通過獨立驗證的 {schedule['credits']} 學分課表。")
+        elif replan["status"] == "node_limit":
+            st.info(f"重排已達 {replan['node_limit']} 個搜尋節點的上限。請調整選課條件。")
+        elif replan["status"] == "search_exhausted":
+            st.info("已搜尋符合既定限制的班別組合。請調整選課條件後再試。")
+        else:
+            st.info("重排草案未通過獨立驗證。請依草案的驗證原因調整。")
     if schedule["classes"]:
         rows = []
         for item in schedule["classes"]:

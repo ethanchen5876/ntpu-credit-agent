@@ -21,8 +21,8 @@ from .data import (
 )
 from .llm import RouteModel
 from .tools import (
-    Preferences, audit_credits, draft_schedule, find_offerings, lookup_rules,
-    mentions_rule_id, normalized, validate_schedule,
+    REPLAN_NODE_LIMIT, Preferences, audit_credits, draft_schedule, find_offerings, lookup_rules,
+    mentions_rule_id, normalized, replan_schedule, validate_schedule,
 )
 
 INTENT_TERMS = {
@@ -256,11 +256,37 @@ class Agent:
                 lambda value: {"section_ids": value[0], "skipped_conflicts": len(value[1])},
             )
             result["excluded"] = excluded + skipped
-        run.step("decision", "用獨立檢查重新驗證整份課表")
-        schedule = run.tool("validate_schedule", {"section_ids": selected, **preferences.summary()},
-                            lambda: validate_schedule(selected, enrolled, rules, session.profile, audit, preferences),
+        def validate(ids: list[str]) -> dict:
+            return run.tool("validate_schedule", {"section_ids": ids, **preferences.summary()},
+                            lambda: validate_schedule(ids, enrolled, rules, session.profile, audit, preferences),
                             lambda value: {"feasible": value["feasible"], "credits": value["credits"],
                                            "issues": [item["code"] for item in value["issues"]]})
+
+        run.step("decision", "用獨立檢查重新驗證整份課表")
+        schedule = validate(selected)
+        if task == "plan" and {issue["code"] for issue in schedule["issues"]} == {"CREDIT_MIN"}:
+            minimum = schedule["effective_minimum"]
+            run.step("decision", "第一版只差學分，保留條件並搜尋其他班別組合",
+                     trigger="CREDIT_MIN", current_credits=schedule["credits"], effective_minimum=minimum)
+            result["replans"] += 1
+            search = run.tool(
+                "replan_schedule", {"eligible_sections": len(available), "effective_minimum": minimum,
+                                    "node_limit": REPLAN_NODE_LIMIT, **preferences.summary()},
+                lambda: replan_schedule(available, rules, audit, preferences, minimum, node_limit=REPLAN_NODE_LIMIT),
+                lambda value: value.summary(),
+            )
+            replanning = result["replanning"] = {
+                **search.summary(), "trigger": "CREDIT_MIN", "baseline_sections": selected,
+                "baseline_credits": schedule["credits"],
+            }
+            if search.candidate_sections is not None:
+                run.step("decision", "對重排候選課表再執行獨立驗證")
+                candidate = validate(list(search.candidate_sections))
+                replanning["status"] = "recovered" if candidate["feasible"] else "validation_failed"
+                if candidate["feasible"]:
+                    schedule = candidate
+                    result["excluded"] = excluded
+
         result["schedule"] = schedule
         session.last_task, session.last_sections = task, selected if task == "validate" else []
         if schedule["feasible"]:
@@ -275,7 +301,12 @@ class Agent:
         else:
             run.step("decision", "有未滿足條件，保留草案與原因並結束本次排課")
             result["status"] = "blocked_schedule"
-            result["message"] = "草案未通過。請依驗證結果調整限制或班別。"
+            status = result.get("replanning", {}).get("status")
+            result["message"] = {
+                "node_limit": "重排已達搜尋上限，尚未找到符合條件的課表。",
+                "search_exhausted": "目前候選班別無法組成符合條件的課表。請依驗證結果調整限制或班別。",
+                "validation_failed": "重排候選課表未通過獨立驗證。請依驗證結果調整限制或班別。",
+            }.get(status, "草案未通過。請依驗證結果調整限制或班別。")
 
     def _check_term(self, text: str) -> None:
         requested = re.findall(r"(?<!\d)(\d{3})[-年學年度]+(?:第)?([12])(?:學期)?(?!\d)", text)

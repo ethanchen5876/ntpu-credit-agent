@@ -1,0 +1,7105 @@
+{
+  "variant": "enhanced",
+  "dataset": "a3-paired-20-v1",
+  "python_version": "3.12.16",
+  "input_hashes": {
+    "cases": "6b2f00f866aa35c3331e6b8c3d116871a0bebbb84d8e3123c832f9c3ac10ae23",
+    "rules": "7ae744c4c7cf773ecd3511adfab29a22eb3337d855829f652ada4f9dfbd9b763",
+    "snapshot": "7c772f37b625abd600bbce29377ebd50e348dac8d0d5e5deac84a97bf0882fd6",
+    "offerings": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+    "demo_transcript": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+    "harness": "4b0d94c102a93f149b1003bc6b49480cbcb6d1c6f55c7c3e136798a7142ff79b"
+  },
+  "agent_sha256": "23c8daeebcc145aaa814d85c47e3fc1b834f7fc311e8207617af1ef527998f73",
+  "metrics": {
+    "cases": 20,
+    "passed": 20,
+    "known_feasible": 11,
+    "feasible_success": 11,
+    "reported_feasible": 11,
+    "hard_valid": 11,
+    "unsafe_feasible": 0,
+    "median_elapsed_ms": 0.96,
+    "p95_elapsed_ms": 3.05,
+    "llm_calls": 0,
+    "replans": 10,
+    "max_replans": 1
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "title": "避開週一上午，恰好 24 學分",
+      "purpose": "官方快照重排",
+      "question": "規劃 24 學分，避開週一上午",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "71806a87bc5a7f67deaa95f866ed2f3597260096942d60be05f39ade535e078d",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 24,
+        "blocked": [
+          [
+            1,
+            "00:00",
+            "12:00"
+          ]
+        ],
+        "witness": [
+          "U2296",
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4201",
+          "U4029"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "24",
+      "sections": [
+        "U2037",
+        "U2286",
+        "U2287",
+        "U2296",
+        "U2345",
+        "U3556",
+        "U3147",
+        "U4029",
+        "U4201"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 6.33,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "visited_nodes": 39,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4010"
+        ],
+        "baseline_credits": "21"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "21",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "71806a87bc5a7f67deaa95f866ed2f3597260096942d60be05f39ade535e078d"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-ELECTIVE",
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.98
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.95
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.1
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 1.24
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週一 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 23,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "YEAR_RESTRICTION": 5,
+              "BLOCKED_TIME": 9,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週一 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3147",
+              "U4010"
+            ],
+            "skipped_conflicts": 30
+          },
+          "elapsed_ms": 0.42
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3147",
+              "U4010"
+            ],
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週一 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "21",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "21",
+          "effective_minimum": "24"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "effective_minimum": "24",
+            "node_limit": 5000,
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週一 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3147",
+              "U4029",
+              "U4201"
+            ],
+            "visited_nodes": 39,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.41
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3147",
+              "U4029",
+              "U4201"
+            ],
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週一 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "24",
+            "issues": []
+          },
+          "elapsed_ms": 0.12
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 9
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "64"
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 24 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "避開週一全天，恰好 22 學分",
+      "purpose": "官方快照重排",
+      "question": "規劃 22 學分，避開週一全天",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "5f7d6f448fff29f2b9cd865258ca80a459dfd351fa205a8ac6453af41113a48d",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 22,
+        "blocked": [
+          [
+            1,
+            "00:00",
+            "24:00"
+          ]
+        ],
+        "witness": [
+          "U2296",
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2345",
+          "U3147",
+          "U4028",
+          "U4029",
+          "U4112"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "22",
+      "sections": [
+        "U2037",
+        "U2286",
+        "U2287",
+        "U2296",
+        "U2345",
+        "U3147",
+        "U4028",
+        "U4029",
+        "U4112"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 2.59,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3147",
+          "U4028",
+          "U4029",
+          "U4112"
+        ],
+        "visited_nodes": 47,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4112"
+        ],
+        "baseline_credits": "21"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "21",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "5f7d6f448fff29f2b9cd865258ca80a459dfd351fa205a8ac6453af41113a48d"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.15
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.99
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "22",
+            "maximum": "22",
+            "blocked": [
+              "週一 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "22"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 20,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "YEAR_RESTRICTION": 5,
+              "BLOCKED_TIME": 22,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.13
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 20,
+            "minimum": "22",
+            "maximum": "22",
+            "blocked": [
+              "週一 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "22"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3147",
+              "U4112"
+            ],
+            "skipped_conflicts": 26
+          },
+          "elapsed_ms": 0.3
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3147",
+              "U4112"
+            ],
+            "minimum": "22",
+            "maximum": "22",
+            "blocked": [
+              "週一 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "22"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "21",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "21",
+          "effective_minimum": "22"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 20,
+            "effective_minimum": "22",
+            "node_limit": 5000,
+            "minimum": "22",
+            "maximum": "22",
+            "blocked": [
+              "週一 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "22"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3147",
+              "U4028",
+              "U4029",
+              "U4112"
+            ],
+            "visited_nodes": 47,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.33
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3147",
+              "U4028",
+              "U4029",
+              "U4112"
+            ],
+            "minimum": "22",
+            "maximum": "22",
+            "blocked": [
+              "週一 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "22"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "22",
+            "issues": []
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 9
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "62"
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 22 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "避開週二全天，恰好 21 學分",
+      "purpose": "官方快照重排",
+      "question": "規劃 21 學分，避開週二全天",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "405a47b01a1209591a077f6961405a0366c7150153ebc586df949b6ca565d56d",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 21,
+        "blocked": [
+          [
+            2,
+            "00:00",
+            "24:00"
+          ]
+        ],
+        "witness": [
+          "U2296",
+          "U2037",
+          "U2287",
+          "U2345",
+          "U3087",
+          "U3147",
+          "U4201",
+          "U4029"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "21",
+      "sections": [
+        "U2037",
+        "U2287",
+        "U2296",
+        "U2345",
+        "U3087",
+        "U3147",
+        "U4029",
+        "U4201"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 3.05,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "U2037",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3087",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "visited_nodes": 35,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "U2037",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3087",
+          "U3147",
+          "U4010"
+        ],
+        "baseline_credits": "18"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "18",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "405a47b01a1209591a077f6961405a0366c7150153ebc586df949b6ca565d56d"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.15
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 1.62
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "21",
+            "maximum": "21",
+            "blocked": [
+              "週二 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "21"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 20,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "YEAR_RESTRICTION": 5,
+              "BLOCKED_TIME": 16,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 20,
+            "minimum": "21",
+            "maximum": "21",
+            "blocked": [
+              "週二 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "21"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3087",
+              "U3147",
+              "U4010"
+            ],
+            "skipped_conflicts": 27
+          },
+          "elapsed_ms": 0.26
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3087",
+              "U3147",
+              "U4010"
+            ],
+            "minimum": "21",
+            "maximum": "21",
+            "blocked": [
+              "週二 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "21"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "18",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "18",
+          "effective_minimum": "21"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 20,
+            "effective_minimum": "21",
+            "node_limit": 5000,
+            "minimum": "21",
+            "maximum": "21",
+            "blocked": [
+              "週二 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "21"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "U2037",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3087",
+              "U3147",
+              "U4029",
+              "U4201"
+            ],
+            "visited_nodes": 35,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.31
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3087",
+              "U3147",
+              "U4029",
+              "U4201"
+            ],
+            "minimum": "21",
+            "maximum": "21",
+            "blocked": [
+              "週二 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "21"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "21",
+            "issues": []
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 8
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "61"
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 21 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "避開週三上午，恰好 24 學分",
+      "purpose": "官方快照重排",
+      "question": "規劃 24 學分，避開週三上午",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "acee4d5a7e41c9b79dcefe88c45c387ed7f104236afba1b84f446e55c8a04320",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 24,
+        "blocked": [
+          [
+            3,
+            "00:00",
+            "12:00"
+          ]
+        ],
+        "witness": [
+          "U2296",
+          "U2037",
+          "U2286",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4201",
+          "U4029"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "24",
+      "sections": [
+        "U2037",
+        "U2286",
+        "U2296",
+        "U2345",
+        "U3556",
+        "U3087",
+        "U3147",
+        "U4029",
+        "U4201"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 2.53,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "visited_nodes": 36,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4010"
+        ],
+        "baseline_credits": "21"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "21",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "acee4d5a7e41c9b79dcefe88c45c387ed7f104236afba1b84f446e55c8a04320"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-ELECTIVE",
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.93
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週三 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 21,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "YEAR_RESTRICTION": 5,
+              "BLOCKED_TIME": 12,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.13
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 21,
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週三 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4010"
+            ],
+            "skipped_conflicts": 24
+          },
+          "elapsed_ms": 0.32
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4010"
+            ],
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週三 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "21",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "21",
+          "effective_minimum": "24"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 21,
+            "effective_minimum": "24",
+            "node_limit": 5000,
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週三 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "U2037",
+              "U2286",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4029",
+              "U4201"
+            ],
+            "visited_nodes": 36,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.36
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4029",
+              "U4201"
+            ],
+            "minimum": "24",
+            "maximum": "24",
+            "blocked": [
+              "週三 00:00–12:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "24"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "24",
+            "issues": []
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 9
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "64"
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 24 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "避開週四全天，恰好 23 學分",
+      "purpose": "官方快照重排",
+      "question": "規劃 23 學分，避開週四全天",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "c5a0724e954b8901703d11359ec41ea58b22873bbad09612b3982f13fdbbdb00",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 23,
+        "blocked": [
+          [
+            4,
+            "00:00",
+            "24:00"
+          ]
+        ],
+        "witness": [
+          "U2296",
+          "U2286",
+          "U2287",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4201",
+          "U4029",
+          "U4112"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "23",
+      "sections": [
+        "U2286",
+        "U2287",
+        "U2296",
+        "U3556",
+        "U3087",
+        "U3147",
+        "U4029",
+        "U4112",
+        "U4201"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 2.69,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "U2286",
+          "U2287",
+          "U2296",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4029",
+          "U4112",
+          "U4201"
+        ],
+        "visited_nodes": 36,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "U2286",
+          "U2287",
+          "U2296",
+          "U3556",
+          "U3087",
+          "U3147",
+          "U4010",
+          "U4029"
+        ],
+        "baseline_credits": "20"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "20",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "c5a0724e954b8901703d11359ec41ea58b22873bbad09612b3982f13fdbbdb00"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.1
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.1
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 1.05
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "23",
+            "maximum": "23",
+            "blocked": [
+              "週四 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "23"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 16,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "BLOCKED_TIME": 55,
+              "REVIEW_OFFERING": 15,
+              "YEAR_RESTRICTION": 5,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.23
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 16,
+            "minimum": "23",
+            "maximum": "23",
+            "blocked": [
+              "週四 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "23"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2286",
+              "U2287",
+              "U2296",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4010",
+              "U4029"
+            ],
+            "skipped_conflicts": 16
+          },
+          "elapsed_ms": 0.25
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2286",
+              "U2287",
+              "U2296",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4010",
+              "U4029"
+            ],
+            "minimum": "23",
+            "maximum": "23",
+            "blocked": [
+              "週四 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "23"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "20",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "20",
+          "effective_minimum": "23"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 16,
+            "effective_minimum": "23",
+            "node_limit": 5000,
+            "minimum": "23",
+            "maximum": "23",
+            "blocked": [
+              "週四 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "23"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "U2286",
+              "U2287",
+              "U2296",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4029",
+              "U4112",
+              "U4201"
+            ],
+            "visited_nodes": 36,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.29
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2286",
+              "U2287",
+              "U2296",
+              "U3556",
+              "U3087",
+              "U3147",
+              "U4029",
+              "U4112",
+              "U4201"
+            ],
+            "minimum": "23",
+            "maximum": "23",
+            "blocked": [
+              "週四 00:00–24:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "23"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "23",
+            "issues": []
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 9
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "63"
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 23 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "示範課表的 18 學分",
+      "purpose": "可行草案回歸",
+      "question": "規劃 115-1 課表，最多 18 學分，避開週五下午，優先必修",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "1244429013ddfa52a8ed51006738c0d402b810db4ac136549e7bdc7c3a3db3e0",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 18,
+        "blocked": [
+          [
+            5,
+            "12:00",
+            "18:00"
+          ]
+        ],
+        "projection": 58,
+        "witness": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "projection": true
+      },
+      "status": "ok",
+      "credits": "18",
+      "sections": [
+        "U2037",
+        "U2286",
+        "U2287",
+        "U2296",
+        "U2345",
+        "U3556",
+        "U4010"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 1.89,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": {
+        "feasible": true,
+        "credits": "18",
+        "issues": []
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "1244429013ddfa52a8ed51006738c0d402b810db4ac136549e7bdc7c3a3db3e0"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-GROUP",
+              "CS-REQUIRED",
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 1.03
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 23,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "BLOCKED_TIME": 12,
+              "YEAR_RESTRICTION": 5,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.12
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010"
+            ],
+            "skipped_conflicts": 3
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010"
+            ],
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "18",
+            "issues": []
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 7
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "58"
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 26,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 18 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "追問 20 學分並沿用避排",
+      "purpose": "可行草案與狀態回歸",
+      "question": "幫我規劃20學分的課表",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "6c8c306639b781188c772e5ef8e9d9824cbc096dbb05f6e4fdd579695489caf0",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "credits": 20,
+        "blocked": [
+          [
+            5,
+            "12:00",
+            "18:00"
+          ]
+        ],
+        "projection": 60,
+        "revision": 2,
+        "witness": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "unchanged_blocked_periods": true,
+        "projection": true,
+        "revision": true
+      },
+      "status": "ok",
+      "credits": "20",
+      "sections": [
+        "U2037",
+        "U2286",
+        "U2287",
+        "U2296",
+        "U2345",
+        "U3556",
+        "U4010",
+        "U4112"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 2.18,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": {
+        "feasible": true,
+        "credits": "20",
+        "issues": []
+      },
+      "setup_trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "01e3a179ceeebd1052e804029b0992221009474134456088c45fa2b3797ca094"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "CS-GROUP",
+              "CS-REQUIRED",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.98
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 23,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "BLOCKED_TIME": 12,
+              "YEAR_RESTRICTION": 5,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.12
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010"
+            ],
+            "skipped_conflicts": 3
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010"
+            ],
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "18",
+            "issues": []
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 7
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "58"
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 26,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 18 學分。",
+          "status": "ok"
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "6c8c306639b781188c772e5ef8e9d9824cbc096dbb05f6e4fdd579695489caf0"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 1,
+          "revision": 2,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.99
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "20",
+            "maximum": "20",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "20"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 23,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "BLOCKED_TIME": 12,
+              "YEAR_RESTRICTION": 5,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "minimum": "20",
+            "maximum": "20",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "20"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010",
+              "U4112"
+            ],
+            "skipped_conflicts": 22
+          },
+          "elapsed_ms": 0.35
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010",
+              "U4112"
+            ],
+            "minimum": "20",
+            "maximum": "20",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "20"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "20",
+            "issues": []
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 8
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "60"
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 26,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 20 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "追問上限低於法定下限",
+      "purpose": "互斥條件停止",
+      "question": "改成最多 15 學分",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "4dd2c75899b1813451519879ac7c8d43d5617f5cea18995dcdcf8ff1d61fcbf9",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "blocked_schedule",
+        "issues": [
+          "LIMIT_INCOMPATIBLE"
+        ],
+        "blocked": [
+          [
+            5,
+            "12:00",
+            "18:00"
+          ]
+        ],
+        "revision": 2,
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "unchanged_blocked_periods": true,
+        "revision": true,
+        "issue_codes": true
+      },
+      "status": "blocked_schedule",
+      "credits": "15",
+      "sections": [
+        "U2037",
+        "U2286",
+        "U2287",
+        "U2296",
+        "U2345",
+        "U4010"
+      ],
+      "issues": [
+        "LIMIT_INCOMPATIBLE"
+      ],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 1.63,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": {
+        "feasible": false,
+        "credits": "15",
+        "issues": [
+          "LIMIT_INCOMPATIBLE"
+        ]
+      },
+      "setup_trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "01e3a179ceeebd1052e804029b0992221009474134456088c45fa2b3797ca094"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "CS-GROUP",
+              "CS-REQUIRED",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.98
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 23,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "BLOCKED_TIME": 12,
+              "YEAR_RESTRICTION": 5,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.12
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010"
+            ],
+            "skipped_conflicts": 3
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U3556",
+              "U4010"
+            ],
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "18",
+            "issues": []
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 7
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "58"
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 26,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 18 學分。",
+          "status": "ok"
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "4dd2c75899b1813451519879ac7c8d43d5617f5cea18995dcdcf8ff1d61fcbf9"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 1,
+          "revision": 2,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.96
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 48,
+            "minimum": "12",
+            "maximum": "15",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 23,
+            "excluded_reasons": {
+              "ALREADY_COMPLETED": 10,
+              "REVIEW_OFFERING": 15,
+              "BLOCKED_TIME": 12,
+              "YEAR_RESTRICTION": 5,
+              "PREREQUISITE": 1
+            }
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 23,
+            "minimum": "12",
+            "maximum": "15",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U4010"
+            ],
+            "skipped_conflicts": 2
+          },
+          "elapsed_ms": 0.05
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2037",
+              "U2286",
+              "U2287",
+              "U2296",
+              "U2345",
+              "U4010"
+            ],
+            "minimum": "12",
+            "maximum": "15",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "15",
+            "issues": [
+              "LIMIT_INCOMPATIBLE"
+            ]
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "有未滿足條件，保留草案與原因並結束本次排課"
+        },
+        {
+          "step": 24,
+          "event": "result",
+          "message": "草案未通過。請依驗證結果調整限制或班別。",
+          "status": "blocked_schedule"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "指定的兩班衝堂",
+      "purpose": "人工指定班別維持原樣",
+      "question": "驗證 U2287、U3270",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "8da9a3ca0168b5ce6ee5bc23fdf70277eac56f83ee18aa79bee4bdc86572ec35",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "blocked_schedule",
+        "issues": [
+          "TIME_CONFLICT"
+        ],
+        "selected": [
+          "U2287",
+          "U3270"
+        ],
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "selected": true,
+        "issue_codes": true
+      },
+      "status": "blocked_schedule",
+      "credits": "6",
+      "sections": [
+        "U2287",
+        "U3270"
+      ],
+      "issues": [
+        "CREDIT_MIN",
+        "TIME_CONFLICT"
+      ],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 1.74,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": {
+        "feasible": false,
+        "credits": "6",
+        "issues": [
+          "TIME_CONFLICT",
+          "TIME_CONFLICT",
+          "TIME_CONFLICT",
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "8da9a3ca0168b5ce6ee5bc23fdf70277eac56f83ee18aa79bee4bdc86572ec35"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行驗證指定課表工作流",
+          "task": "validate",
+          "previous_revision": 0,
+          "revision": 0,
+          "invalidated_previous_schedule": false
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.11
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.16
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.97
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U2287",
+              "U3270"
+            ],
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "6",
+            "issues": [
+              "TIME_CONFLICT",
+              "TIME_CONFLICT",
+              "TIME_CONFLICT",
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.04
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "有未滿足條件，保留草案與原因並結束本次排課"
+        },
+        {
+          "step": 18,
+          "event": "result",
+          "message": "草案未通過。請依驗證結果調整限制或班別。",
+          "status": "blocked_schedule"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "指定班別先修不足",
+      "purpose": "先修檢核回歸",
+      "question": "驗證 U3063",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "9aed937502f038649a41cf74ba056e14d5e8104619de30d6073092abc985e337",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "blocked_schedule",
+        "issues": [
+          "PREREQUISITE"
+        ],
+        "prerequisite": "TU01U30046",
+        "selected": [
+          "U3063"
+        ],
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "selected": true,
+        "issue_codes": true,
+        "prerequisite": true
+      },
+      "status": "blocked_schedule",
+      "credits": "3",
+      "sections": [
+        "U3063"
+      ],
+      "issues": [
+        "CREDIT_MIN",
+        "PREREQUISITE"
+      ],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 1.35,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": {
+        "feasible": false,
+        "credits": "3",
+        "issues": [
+          "PREREQUISITE",
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "9aed937502f038649a41cf74ba056e14d5e8104619de30d6073092abc985e337"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行驗證指定課表工作流",
+          "task": "validate",
+          "previous_revision": 0,
+          "revision": 0,
+          "invalidated_previous_schedule": false
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.15
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "內建校方快照"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 48
+          },
+          "elapsed_ms": 0.91
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "U3063"
+            ],
+            "minimum": "12",
+            "maximum": "18",
+            "blocked": [],
+            "prioritize_required": true
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "3",
+            "issues": [
+              "PREREQUISITE",
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.02
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "有未滿足條件，保留草案與原因並結束本次排課"
+        },
+        {
+          "step": 18,
+          "event": "result",
+          "message": "草案未通過。請依驗證結果調整限制或班別。",
+          "status": "blocked_schedule"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "title": "目前採計與畢業差額",
+      "purpose": "學分檢核回歸",
+      "question": "我還缺哪些畢業要求？",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "13fb43b11aaa58aaa7191d2207718db98f62cc8d1dc595c3adc7a7c4a97cde74",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "audit_total": 40,
+        "audit_remaining": 92,
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "audit_total": true,
+        "audit_remaining": true
+      },
+      "status": "ok",
+      "credits": null,
+      "sections": [],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 0.42,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": null,
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "13fb43b11aaa58aaa7191d2207718db98f62cc8d1dc595c3adc7a7c4a97cde74"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行學分檢核工作流",
+          "task": "audit",
+          "previous_revision": 0,
+          "revision": 0,
+          "invalidated_previous_schedule": false
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 21
+          },
+          "elapsed_ms": 0.18
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 21,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "40",
+            "status": "尚缺",
+            "required_missing": 16,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 12,
+          "event": "result",
+          "message": "目前採計 40／132 學分，檢核結果為尚缺。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "title": "程式能力規章引用",
+      "purpose": "規章查詢回歸",
+      "question": "請查 CPE 規章",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "390c1aceaeef3ffa1423864cfdf2a7a98cd4ef1904a3e6acbbce5223ef94bc73",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "ok",
+        "rule": "CS-CPE",
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "rule": true
+      },
+      "status": "ok",
+      "credits": null,
+      "sections": [],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 0.15,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": null,
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "390c1aceaeef3ffa1423864cfdf2a7a98cd4ef1904a3e6acbbce5223ef94bc73"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行規章查詢工作流",
+          "task": "rules",
+          "previous_revision": 0,
+          "revision": 0,
+          "invalidated_previous_schedule": false
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "GEN-DIM"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-CPE",
+              "CS-TOTAL",
+              "GEN-DIM"
+            ]
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 8,
+          "event": "result",
+          "message": "找到 3 則相關規章摘要。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "title": "未收錄學期",
+      "purpose": "官方快照範圍回歸",
+      "question": "請規劃 115-2 的課表",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "f3f9233a3d2e1199a39579a7e547925935292c0e5b6e4f1add5979baf47930fa",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
+      "expected": {
+        "status": "needs_action",
+        "error": "TERM_UNAVAILABLE",
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "error": true
+      },
+      "status": "needs_action",
+      "credits": null,
+      "sections": [],
+      "issues": [],
+      "error": "TERM_UNAVAILABLE",
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 0.07,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": null,
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "f3f9233a3d2e1199a39579a7e547925935292c0e5b6e4f1add5979baf47930fa"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 0,
+          "invalidated_previous_schedule": false
+        },
+        {
+          "step": 6,
+          "event": "decision",
+          "message": "資料或條件需要補正，停止目前工作流",
+          "code": "TERM_UNAVAILABLE"
+        },
+        {
+          "step": 7,
+          "event": "result",
+          "message": "目前收錄的校方開課快照是 115-1。",
+          "status": "needs_action"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "title": "修課 CSV 缺學分欄位",
+      "purpose": "輸入資料錯誤回歸",
+      "question": "我還缺哪些畢業要求？",
+      "fixture": "official_115_1",
+      "year_level": 2,
+      "input_sha256": "e849bfc16bf98b3062cef376f6f9d1d8db9004568940248c7dcf1632e5895524",
+      "offerings_sha256": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
+      "transcript_sha256": "b7377791b824848d83b0257b29e88a31d3ef0629f309811acf538013e1e9c64e",
+      "expected": {
+        "status": "needs_action",
+        "error": "CSV_FIELDS",
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "error": true
+      },
+      "status": "needs_action",
+      "credits": null,
+      "sections": [],
+      "issues": [],
+      "error": "CSV_FIELDS",
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 0.16,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": null,
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "e849bfc16bf98b3062cef376f6f9d1d8db9004568940248c7dcf1632e5895524"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行學分檢核工作流",
+          "task": "audit",
+          "previous_revision": 0,
+          "revision": 0,
+          "invalidated_previous_schedule": false
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL"
+            ]
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "error",
+          "error": {
+            "code": "CSV_FIELDS",
+            "message": "CSV 欄位有誤。必填欄位為 course_id、credits、status、term。",
+            "remedy": "使用 UTF-8 範本，移除姓名、學號等額外欄位。"
+          },
+          "elapsed_ms": 0.02
+        },
+        {
+          "step": 10,
+          "event": "decision",
+          "message": "資料或條件需要補正，停止目前工作流",
+          "code": "CSV_FIELDS"
+        },
+        {
+          "step": 11,
+          "event": "result",
+          "message": "CSV 欄位有誤。必填欄位為 course_id、credits、status、term。",
+          "status": "needs_action"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "title": "第一班擋住三個相鄰班",
+      "purpose": "合成衝堂重排",
+      "question": "規劃 9 學分的課表",
+      "fixture": "wide_overlap",
+      "year_level": 4,
+      "input_sha256": "0763e02659bae9eccc73eb8eda0c264c8ded1bb61a42745037c18367437908c7",
+      "offerings_sha256": "af483cb0299786091ca9a623e79329bc2faa25e1b365fe6c9ce455c223d69bf0",
+      "transcript_sha256": "c17f51ad26bdb4a5e60805c7ca064c0ddfa2f91dee78b299051ad34d2e6488e0",
+      "expected": {
+        "status": "ok",
+        "credits": 9,
+        "witness": [
+          "X1502",
+          "X1503",
+          "X1504"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "9",
+      "sections": [
+        "X1502",
+        "X1503",
+        "X1504"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 0.5,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "X1502",
+          "X1503",
+          "X1504"
+        ],
+        "visited_nodes": 8,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "X1501"
+        ],
+        "baseline_credits": "3"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "3",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "0763e02659bae9eccc73eb8eda0c264c8ded1bb61a42745037c18367437908c7"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 1
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 1,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "0",
+            "status": "尚缺",
+            "required_missing": 26,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "使用者匯入"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 4
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 4,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 4,
+            "excluded_reasons": {}
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 4,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "X1501"
+            ],
+            "skipped_conflicts": 3
+          },
+          "elapsed_ms": 0.05
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1501"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "3",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "3",
+          "effective_minimum": "9"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 4,
+            "effective_minimum": "9",
+            "node_limit": 5000,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "X1502",
+              "X1503",
+              "X1504"
+            ],
+            "visited_nodes": 8,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.05
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1502",
+              "X1503",
+              "X1504"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "9",
+            "issues": []
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 3
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "9"
+          },
+          "elapsed_ms": 0.04
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 9 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "title": "同課改班後仍可修滿",
+      "purpose": "合成換班重排",
+      "question": "規劃 9 學分的課表",
+      "fixture": "alternate_section",
+      "year_level": 4,
+      "input_sha256": "48ec675c6fcd019025f1b1471c10ae40b7ee498f29710ea58223b10f09ff8aa5",
+      "offerings_sha256": "a1bf2a7b01d9200d297cb661d34637da03ea8520026b0775ab32b33810eaa1d9",
+      "transcript_sha256": "c17f51ad26bdb4a5e60805c7ca064c0ddfa2f91dee78b299051ad34d2e6488e0",
+      "expected": {
+        "status": "ok",
+        "credits": 9,
+        "witness": [
+          "X1602",
+          "X1603",
+          "X1604"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "9",
+      "sections": [
+        "X1602",
+        "X1603",
+        "X1604"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 0.47,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "X1602",
+          "X1603",
+          "X1604"
+        ],
+        "visited_nodes": 8,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "X1601"
+        ],
+        "baseline_credits": "3"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "3",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "48ec675c6fcd019025f1b1471c10ae40b7ee498f29710ea58223b10f09ff8aa5"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 1
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 1,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "0",
+            "status": "尚缺",
+            "required_missing": 26,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "使用者匯入"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 4
+          },
+          "elapsed_ms": 0.07
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 4,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 4,
+            "excluded_reasons": {}
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 4,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "X1601"
+            ],
+            "skipped_conflicts": 2
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1601"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "3",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "3",
+          "effective_minimum": "9"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 4,
+            "effective_minimum": "9",
+            "node_limit": 5000,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "X1602",
+              "X1603",
+              "X1604"
+            ],
+            "visited_nodes": 8,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.04
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1602",
+              "X1603",
+              "X1604"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "9",
+            "issues": []
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 3
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "9"
+          },
+          "elapsed_ms": 0.04
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 9 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "title": "多節課與單雙週交錯",
+      "purpose": "合成週次重排",
+      "question": "規劃 9 學分的課表",
+      "fixture": "alternate_weeks",
+      "year_level": 4,
+      "input_sha256": "ac5e51644e22a6fd3cd2a86c56b21dc93cf653092f35a40af399482a71611091",
+      "offerings_sha256": "b5fa3216041d7d934d12bf96a6bcfbd20257b0e2b8d76217ae6a776b5f30ac1f",
+      "transcript_sha256": "c17f51ad26bdb4a5e60805c7ca064c0ddfa2f91dee78b299051ad34d2e6488e0",
+      "expected": {
+        "status": "ok",
+        "credits": 9,
+        "witness": [
+          "X1702",
+          "X1703",
+          "X1704"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true,
+        "replan_after_validation": true,
+        "replan_revalidated": true
+      },
+      "status": "ok",
+      "credits": "9",
+      "sections": [
+        "X1702",
+        "X1703",
+        "X1704"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 0.57,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "recovered",
+        "candidate_sections": [
+          "X1702",
+          "X1703",
+          "X1704"
+        ],
+        "visited_nodes": 8,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "X1701"
+        ],
+        "baseline_credits": "3"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "3",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "ac5e51644e22a6fd3cd2a86c56b21dc93cf653092f35a40af399482a71611091"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 1
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 1,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "0",
+            "status": "尚缺",
+            "required_missing": 26,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.05
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "使用者匯入"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 4
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 4,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 4,
+            "excluded_reasons": {}
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 4,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "X1701"
+            ],
+            "skipped_conflicts": 3
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1701"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "3",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "3",
+          "effective_minimum": "9"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 4,
+            "effective_minimum": "9",
+            "node_limit": 5000,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "found",
+            "candidate_sections": [
+              "X1702",
+              "X1703",
+              "X1704"
+            ],
+            "visited_nodes": 8,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.1
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "對重排候選課表再執行獨立驗證"
+        },
+        {
+          "step": 27,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1702",
+              "X1703",
+              "X1704"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 28,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "9",
+            "issues": []
+          },
+          "elapsed_ms": 0.02
+        },
+        {
+          "step": 29,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 30,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 3
+          }
+        },
+        {
+          "step": 31,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "9"
+          },
+          "elapsed_ms": 0.04
+        },
+        {
+          "step": 32,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 9 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "title": "相鄰時段可以同修",
+      "purpose": "合成可行草案對照",
+      "question": "規劃 9 學分的課表",
+      "fixture": "adjacent",
+      "year_level": 4,
+      "input_sha256": "1b3e1086622836b517cac82e1177ba8498bc1b616cd7c56e02a74844314664df",
+      "offerings_sha256": "74bc8a679e78dd8c3c2977b7e0dc0d113145ddedfd60cc15e8e5f6bba004ff3d",
+      "transcript_sha256": "c17f51ad26bdb4a5e60805c7ca064c0ddfa2f91dee78b299051ad34d2e6488e0",
+      "expected": {
+        "status": "ok",
+        "credits": 9,
+        "witness": [
+          "X1801",
+          "X1802",
+          "X1803"
+        ],
+        "max_replans": 0
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "feasible_schedule": true,
+        "target_credits": true,
+        "independent_validation": true
+      },
+      "status": "ok",
+      "credits": "9",
+      "sections": [
+        "X1801",
+        "X1802",
+        "X1803"
+      ],
+      "issues": [],
+      "error": null,
+      "known_feasible_case": true,
+      "hard_valid": true,
+      "reported_feasible": true,
+      "elapsed_ms": 0.4,
+      "llm_calls": 0,
+      "replans": 0,
+      "replanning": null,
+      "initial_validation": {
+        "feasible": true,
+        "credits": "9",
+        "issues": []
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "1b3e1086622836b517cac82e1177ba8498bc1b616cd7c56e02a74844314664df"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 1
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 1,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "0",
+            "status": "尚缺",
+            "required_missing": 26,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "使用者匯入"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 3
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 3,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 3,
+            "excluded_reasons": {}
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 3,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "X1801",
+              "X1802",
+              "X1803"
+            ],
+            "skipped_conflicts": 0
+          },
+          "elapsed_ms": 0.02
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1801",
+              "X1802",
+              "X1803"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": true,
+            "credits": "9",
+            "issues": []
+          },
+          "elapsed_ms": 0.02
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "草案通過，另算所有候選課通過後的學分"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "basis": "所有候選班別通過",
+            "added": 3
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "projected_total": "9"
+          },
+          "elapsed_ms": 0.04
+        },
+        {
+          "step": 26,
+          "event": "result",
+          "message": "課表通過已載明條件驗證，共 9 學分。",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "title": "班別兩兩衝堂，無法修滿",
+      "purpose": "合成無解停止",
+      "question": "規劃 9 學分的課表",
+      "fixture": "impossible_overlap",
+      "year_level": 4,
+      "input_sha256": "1bc830bfb65ce058bb75a58fda33dbde3a56675cb6b63fd1c186295022eba600",
+      "offerings_sha256": "0d8e8cd68db229609682fd740562e79d2117c7f5cb151a2ed851540d272552cb",
+      "transcript_sha256": "c17f51ad26bdb4a5e60805c7ca064c0ddfa2f91dee78b299051ad34d2e6488e0",
+      "expected": {
+        "status": "blocked_schedule",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "issue_codes": true,
+        "replan_after_validation": true
+      },
+      "status": "blocked_schedule",
+      "credits": "3",
+      "sections": [
+        "X1901"
+      ],
+      "issues": [
+        "CREDIT_MIN"
+      ],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 0.38,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "search_exhausted",
+        "candidate_sections": [],
+        "visited_nodes": 4,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "X1901"
+        ],
+        "baseline_credits": "3"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "3",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "1bc830bfb65ce058bb75a58fda33dbde3a56675cb6b63fd1c186295022eba600"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "OPEN1151",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 1
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 1,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "0",
+            "status": "尚缺",
+            "required_missing": 26,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "使用者匯入"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 3
+          },
+          "elapsed_ms": 0.06
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 3,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 3,
+            "excluded_reasons": {}
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 3,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "X1901"
+            ],
+            "skipped_conflicts": 2
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X1901"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "3",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "3",
+          "effective_minimum": "9"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 3,
+            "effective_minimum": "9",
+            "node_limit": 5000,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "search_exhausted",
+            "candidate_sections": [],
+            "visited_nodes": 4,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "有未滿足條件，保留草案與原因並結束本次排課"
+        },
+        {
+          "step": 27,
+          "event": "result",
+          "message": "目前候選班別無法組成符合條件的課表。請依驗證結果調整限制或班別。",
+          "status": "blocked_schedule"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "title": "週次、先修、年級與避排篩選",
+      "purpose": "合成硬限制回歸",
+      "question": "規劃 9 學分，避開週五下午",
+      "fixture": "ineligible",
+      "year_level": 4,
+      "input_sha256": "bd6c1ee03773b717d50931c0bc6a8239707db98af804dd19667f77b0b22355cb",
+      "offerings_sha256": "67cbe22795fab63ac45bf55b80f87a5fe2b1b2bf2e053eb16c0a0365ab9ba460",
+      "transcript_sha256": "c17f51ad26bdb4a5e60805c7ca064c0ddfa2f91dee78b299051ad34d2e6488e0",
+      "expected": {
+        "status": "blocked_schedule",
+        "issues": [
+          "CREDIT_MIN"
+        ],
+        "blocked": [
+          [
+            5,
+            "12:00",
+            "18:00"
+          ]
+        ],
+        "excluded": [
+          "TIME_UNKNOWN",
+          "PREREQUISITE",
+          "YEAR_RESTRICTION",
+          "BLOCKED_TIME"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "status": true,
+        "offline": true,
+        "replan_limit": true,
+        "no_projection": true,
+        "unchanged_blocked_periods": true,
+        "issue_codes": true,
+        "excluded_codes": true,
+        "replan_after_validation": true
+      },
+      "status": "blocked_schedule",
+      "credits": "3",
+      "sections": [
+        "X2001"
+      ],
+      "issues": [
+        "CREDIT_MIN"
+      ],
+      "error": null,
+      "known_feasible_case": false,
+      "hard_valid": null,
+      "reported_feasible": false,
+      "elapsed_ms": 0.39,
+      "llm_calls": 0,
+      "replans": 1,
+      "replanning": {
+        "status": "search_exhausted",
+        "candidate_sections": [],
+        "visited_nodes": 1,
+        "node_limit": 5000,
+        "trigger": "CREDIT_MIN",
+        "baseline_sections": [
+          "X2001"
+        ],
+        "baseline_credits": "3"
+      },
+      "initial_validation": {
+        "feasible": false,
+        "credits": "3",
+        "issues": [
+          "CREDIT_MIN"
+        ]
+      },
+      "setup_trace": null,
+      "trace": [
+        {
+          "step": 1,
+          "event": "input",
+          "message": "收到本次問題及資料設定",
+          "sha256": "bd6c1ee03773b717d50931c0bc6a8239707db98af804dd19667f77b0b22355cb"
+        },
+        {
+          "step": 2,
+          "event": "decision",
+          "message": "確認適用的課規版本，再決定要用哪些工具"
+        },
+        {
+          "step": 3,
+          "event": "tool_call",
+          "message": "match_rules",
+          "arguments": {
+            "department": "資工系學士班",
+            "admission_year": 114
+          }
+        },
+        {
+          "step": 4,
+          "event": "observation",
+          "message": "match_rules",
+          "status": "ok",
+          "output": {
+            "version": "NTPU-CSIE-114-20250410",
+            "course_count": 107
+          },
+          "elapsed_ms": 0.0
+        },
+        {
+          "step": 5,
+          "event": "decision",
+          "message": "執行排課工作流",
+          "task": "plan",
+          "previous_revision": 0,
+          "revision": 1,
+          "invalidated_previous_schedule": true
+        },
+        {
+          "step": 6,
+          "event": "tool_call",
+          "message": "lookup_rules",
+          "arguments": {
+            "version": "NTPU-CSIE-114-20250410",
+            "default_rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "event": "observation",
+          "message": "lookup_rules",
+          "status": "ok",
+          "output": {
+            "rule_ids": [
+              "CS-TOTAL",
+              "ENROLL-MIN",
+              "PREREQ-DATA",
+              "PREREQ-AI"
+            ]
+          },
+          "elapsed_ms": 0.09
+        },
+        {
+          "step": 8,
+          "event": "tool_call",
+          "message": "import_transcript",
+          "arguments": {
+            "format": "UTF-8 CSV"
+          }
+        },
+        {
+          "step": 9,
+          "event": "observation",
+          "message": "import_transcript",
+          "status": "ok",
+          "output": {
+            "rows": 1
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 10,
+          "event": "tool_call",
+          "message": "audit_credits",
+          "arguments": {
+            "row_count": 1,
+            "version": "NTPU-CSIE-114-20250410"
+          }
+        },
+        {
+          "step": 11,
+          "event": "observation",
+          "message": "audit_credits",
+          "status": "ok",
+          "output": {
+            "counted": "0",
+            "status": "尚缺",
+            "required_missing": 26,
+            "evidence_pending": 5
+          },
+          "elapsed_ms": 0.03
+        },
+        {
+          "step": 12,
+          "event": "tool_call",
+          "message": "import_offerings",
+          "arguments": {
+            "term": "115-1",
+            "input": "使用者匯入"
+          }
+        },
+        {
+          "step": 13,
+          "event": "observation",
+          "message": "import_offerings",
+          "status": "ok",
+          "output": {
+            "sections": 5
+          },
+          "elapsed_ms": 0.08
+        },
+        {
+          "step": 14,
+          "event": "decision",
+          "message": "已取得學分缺額，搜尋同學期班別並套用先修與時段條件"
+        },
+        {
+          "step": 15,
+          "event": "tool_call",
+          "message": "find_offerings",
+          "arguments": {
+            "sections": 5,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 16,
+          "event": "observation",
+          "message": "find_offerings",
+          "status": "ok",
+          "output": {
+            "eligible_sections": 1,
+            "excluded_reasons": {
+              "TIME_UNKNOWN": 1,
+              "PREREQUISITE": 1,
+              "YEAR_RESTRICTION": 1,
+              "BLOCKED_TIME": 1
+            }
+          },
+          "elapsed_ms": 0.02
+        },
+        {
+          "step": 17,
+          "event": "decision",
+          "message": "根據缺額與可用班別產生一份排序式草案"
+        },
+        {
+          "step": 18,
+          "event": "tool_call",
+          "message": "draft_schedule",
+          "arguments": {
+            "eligible_sections": 1,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 19,
+          "event": "observation",
+          "message": "draft_schedule",
+          "status": "ok",
+          "output": {
+            "section_ids": [
+              "X2001"
+            ],
+            "skipped_conflicts": 0
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 20,
+          "event": "decision",
+          "message": "用獨立檢查重新驗證整份課表"
+        },
+        {
+          "step": 21,
+          "event": "tool_call",
+          "message": "validate_schedule",
+          "arguments": {
+            "section_ids": [
+              "X2001"
+            ],
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 22,
+          "event": "observation",
+          "message": "validate_schedule",
+          "status": "ok",
+          "output": {
+            "feasible": false,
+            "credits": "3",
+            "issues": [
+              "CREDIT_MIN"
+            ]
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 23,
+          "event": "decision",
+          "message": "第一版只差學分，保留條件並搜尋其他班別組合",
+          "trigger": "CREDIT_MIN",
+          "current_credits": "3",
+          "effective_minimum": "9"
+        },
+        {
+          "step": 24,
+          "event": "tool_call",
+          "message": "replan_schedule",
+          "arguments": {
+            "eligible_sections": 1,
+            "effective_minimum": "9",
+            "node_limit": 5000,
+            "minimum": "9",
+            "maximum": "9",
+            "blocked": [
+              "週五 12:00–18:00"
+            ],
+            "prioritize_required": true,
+            "target_credits": "9"
+          }
+        },
+        {
+          "step": 25,
+          "event": "observation",
+          "message": "replan_schedule",
+          "status": "ok",
+          "output": {
+            "status": "search_exhausted",
+            "candidate_sections": [],
+            "visited_nodes": 1,
+            "node_limit": 5000
+          },
+          "elapsed_ms": 0.01
+        },
+        {
+          "step": 26,
+          "event": "decision",
+          "message": "有未滿足條件，保留草案與原因並結束本次排課"
+        },
+        {
+          "step": 27,
+          "event": "result",
+          "message": "目前候選班別無法組成符合條件的課表。請依驗證結果調整限制或班別。",
+          "status": "blocked_schedule"
+        }
+      ]
+    }
+  ]
+}
