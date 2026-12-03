@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import platform
 from decimal import Decimal
 from itertools import combinations
@@ -15,7 +16,6 @@ from statistics import median
 from credit_agent.__main__ import DEMO_QUESTION
 from credit_agent.agent import Agent, Session
 from credit_agent.data import DATA_DIR, Profile, dump_json
-from credit_agent.llm import RouteModel
 
 
 CASE_FILE = Path(__file__).with_name("cases.json")
@@ -242,7 +242,9 @@ def main():
     snapshot_bytes = (DATA_DIR / "snapshot.json").read_bytes()
     offerings_bytes = (DATA_DIR / "offerings.csv").read_bytes()
     transcript_bytes = (DATA_DIR / "demo_transcript.csv").read_bytes()
-    agent = Agent(model=RouteModel())
+    # The original baseline supports an optional network mode. Keep all paired runs local.
+    os.environ["AGENT_LLM"] = "0"
+    agent = Agent()
     inputs = (json.loads(rules_bytes), offerings_bytes, transcript_bytes)
     records = [run_one(case, dataset["fixtures"], agent, inputs) for case in dataset["cases"]]
     if len(records) != 20 or len({record["id"] for record in records}) != 20:

@@ -3,7 +3,6 @@ from unittest.mock import patch
 
 from credit_agent.agent import Agent, Session
 from credit_agent.data import DATA_DIR, Profile
-from credit_agent.llm import RouteModel
 from credit_agent.tools import ReplanSearch
 
 
@@ -26,7 +25,7 @@ def validation_trace(result: dict) -> list[dict]:
 class ReplanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.agent = Agent(model=RouteModel())
+        cls.agent = Agent()
         cls.sample = (DATA_DIR / "demo_transcript.csv").read_bytes()
 
     def run_plan(self, question=RECOVERABLE_REQUEST, year_level=2, offerings=None):

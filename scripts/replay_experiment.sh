@@ -8,7 +8,7 @@ output_dir="$(cd -- "$output_dir" && pwd)"
 
 baseline_image="localhost/ntpu-credit-agent:a2-baseline"
 enhanced_image="localhost/ntpu-credit-agent:0.3"
-container_args=(--rm --network none --env AGENT_LLM=0 --env AGENT_STATE_DB= --env PYTHONPATH=/app
+container_args=(--rm --network none --env AGENT_STATE_DB= --env PYTHONPATH=/app
     --volume "$project_dir/experiments:/experiments:ro" --volume "$output_dir:/evidence")
 
 podman run "${container_args[@]}" "$baseline_image" \

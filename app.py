@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from credit_agent.agent import Agent, Session
 from credit_agent.data import DATA_DIR, MAX_TRANSCRIPT_ROWS, Profile, TranscriptRow, dump_json, transcript_csv
 from credit_agent.reports import EVIDENCE_LABELS, export_payloads
+from credit_agent.timetable import timetable_html
 from credit_agent.__main__ import DEMO_QUESTION
 
 st.set_page_config(page_title="選課與畢業學分檢核", page_icon="🎓", layout="wide")
@@ -180,6 +181,7 @@ def schedule_panel(result: dict) -> None:
         else:
             st.info("重排草案未通過獨立驗證。請依草案的驗證原因調整。")
     if schedule["classes"]:
+        st.html(timetable_html(schedule["classes"], result["term"]))
         rows = []
         for item in schedule["classes"]:
             row = {"流水號": item["section_id"], "課程": item["title"], "學分": str(item["credits"]),
@@ -190,8 +192,9 @@ def schedule_panel(result: dict) -> None:
                 row["課程大綱"] = ("https://sea.cc.ntpu.edu.tw/pls/dev_stud/course_query.queryGuide?"
                                f"g_serial={item['section_id']}&g_year={year}&g_term={term}&show_info=part")
             rows.append(row)
-        st.dataframe(rows, column_config={"課程大綱": st.column_config.LinkColumn(display_text="校方大綱")},
-                     hide_index=True, use_container_width=True)
+        with st.expander("班別明細"):
+            st.dataframe(rows, column_config={"課程大綱": st.column_config.LinkColumn(display_text="校方大綱")},
+                         hide_index=True, use_container_width=True)
     for issue in schedule["issues"]:
         st.write(f"{issue['code']}｜{issue['message']} {issue['remedy']}")
     if result.get("excluded"):

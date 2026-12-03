@@ -14,6 +14,12 @@ class InterfaceTests(unittest.TestCase):
         self.assertEqual(result["schedule"]["credits"], 24)
         self.assertTrue(result["schedule"]["feasible"])
         self.assertTrue(any("得到通過獨立驗證的 24 學分課表" in item.value for item in app.info))
+        timetable = app.get("html")[0].proto.body
+        self.assertIn("115-1 週課表", timetable)
+        self.assertIn("星期五", timetable)
+        self.assertNotIn("星期六", timetable)
+        self.assertNotIn("星期日", timetable)
+        self.assertTrue(any(panel.label == "班別明細" for panel in app.expander))
 
     def test_default_demo_follow_up_and_reset(self):
         app = AppTest.from_file("app.py").run(timeout=15)

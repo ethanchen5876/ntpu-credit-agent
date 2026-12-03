@@ -4,12 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import URLError
 
 from credit_agent.__main__ import DEMO_QUESTION
 from credit_agent.agent import Agent, Session
 from credit_agent.data import DATA_DIR, Course, Profile, TranscriptRow, import_offerings, import_transcript, parse_meetings
-from credit_agent.llm import RouteModel
 from credit_agent.reports import export_report
 from credit_agent.tools import audit_credits, conflicts
 
@@ -17,7 +15,7 @@ from credit_agent.tools import audit_credits, conflicts
 class AgentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.agent = Agent(model=RouteModel())
+        cls.agent = Agent()
         cls.rules = cls.agent.rules
         cls.sample = (DATA_DIR / "demo_transcript.csv").read_bytes()
         cls.rows = import_transcript(cls.sample, cls.rules)
@@ -216,7 +214,7 @@ class AgentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             destination = Path(folder)
             database = destination / "state.sqlite3"
-            agent = Agent(database=database, model=RouteModel())
+            agent = Agent(database=database)
             result = agent.run(self.session(), DEMO_QUESTION, self.sample)
             md, raw = export_report(result, destination)
             report = json.loads(raw.read_text(encoding="utf-8"))
@@ -228,18 +226,14 @@ class AgentTests(unittest.TestCase):
             self.assertNotIn("TU99U30004", row)
             self.assertEqual(json.loads(row)["input_sha256"], report["input_sha256"])
 
-    def test_llm_transient_failure_is_bounded_and_private(self):
-        model = RouteModel(enabled=True, key="unused-test-key")
-        agent = Agent(model=model)
-        question = "畢業學分檢核 規章。私人資料 TEST-PRIVATE-2641"
-        with patch("credit_agent.llm.urlopen", side_effect=URLError("offline")) as mocked:
-            result = agent.run(self.session(), question, self.sample)
-        self.assertEqual(mocked.call_count, 2)
+    def test_local_routing_ignores_legacy_model_settings(self):
+        with patch.dict("os.environ", {"AGENT_LLM": "1", "OPENAI_API_KEY": "unused-test-key"}):
+            with patch("socket.socket.connect", side_effect=AssertionError("network call")) as connect:
+                result = Agent().run(self.session(), "畢業學分檢核 規章。", self.sample)
+                connect.assert_not_called()
+        self.assertEqual(result["task"], "audit")
         self.assertEqual(result["audit"]["total"], 40)
-        self.assertEqual(result["llm_calls"], 2)
-        outbound = mocked.call_args.args[0].data.decode()
-        self.assertNotIn("TEST-PRIVATE-2641", outbound)
-        self.assertNotIn("TU99U30004", outbound)
+        self.assertEqual(result["llm_calls"], 0)
         self.assertNotIn("unused-test-key", json.dumps(result, default=str))
 
 

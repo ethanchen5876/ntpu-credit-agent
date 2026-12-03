@@ -407,7 +407,8 @@ def validate_schedule(ids: list[str], offerings: dict[str, Offering], rules: Rul
         course = rules.catalog[item.course_id]
         classes.append({"section_id": item.section_id, "course_id": item.course_id, "title": course.title,
                         "credits": course.credits, "class_name": item.class_name,
-                        "meetings": [{"label": slot.label(), "weeks": sorted(slot.weeks)
+                        "meetings": [{"day": slot.day, "start": slot.start, "end": slot.end,
+                                      "label": slot.label(), "weeks": sorted(slot.weeks)
                                       if slot.weeks is not None else None} for slot in item.meetings],
                         "source": rules.source(course.source)})
     return {"feasible": not issues, "credits": credits, "official_minimum": official_minimum,

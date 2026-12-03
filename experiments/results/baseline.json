@@ -8,7 +8,7 @@
     "snapshot": "7c772f37b625abd600bbce29377ebd50e348dac8d0d5e5deac84a97bf0882fd6",
     "offerings": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
     "demo_transcript": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
-    "harness": "4b0d94c102a93f149b1003bc6b49480cbcb6d1c6f55c7c3e136798a7142ff79b"
+    "harness": "2c6f86637ae18cbd36a374ff27c5937be826823d7a3713cf398ab2116e8d2ba3"
   },
   "agent_sha256": "8e6456e2a7875760c2c8b14a6e63ce776bf5f9b81f88b45f6bfe0b813699c411",
   "metrics": {
@@ -19,8 +19,8 @@
     "reported_feasible": 3,
     "hard_valid": 3,
     "unsafe_feasible": 0,
-    "median_elapsed_ms": 0.8200000000000001,
-    "p95_elapsed_ms": 2.34,
+    "median_elapsed_ms": 0.95,
+    "p95_elapsed_ms": 2.66,
     "llm_calls": 0,
     "replans": 0,
     "max_replans": 0
@@ -86,7 +86,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 5.36,
+      "elapsed_ms": 6.56,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -128,7 +128,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -167,7 +167,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.93
+          "elapsed_ms": 1.08
         },
         {
           "step": 8,
@@ -185,7 +185,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 1.01
+          "elapsed_ms": 1.5
         },
         {
           "step": 10,
@@ -207,7 +207,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.09
+          "elapsed_ms": 0.12
         },
         {
           "step": 12,
@@ -226,7 +226,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.12
+          "elapsed_ms": 1.38
         },
         {
           "step": 14,
@@ -263,7 +263,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.17
+          "elapsed_ms": 0.16
         },
         {
           "step": 17,
@@ -303,7 +303,7 @@
             ],
             "skipped_conflicts": 30
           },
-          "elapsed_ms": 0.5
+          "elapsed_ms": 0.43
         },
         {
           "step": 20,
@@ -346,7 +346,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.09
+          "elapsed_ms": 0.1
         },
         {
           "step": 23,
@@ -421,7 +421,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 1.86,
+      "elapsed_ms": 1.89,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -463,7 +463,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -519,7 +519,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.15
         },
         {
           "step": 10,
@@ -560,7 +560,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.91
+          "elapsed_ms": 0.86
         },
         {
           "step": 14,
@@ -597,7 +597,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.13
         },
         {
           "step": 17,
@@ -637,7 +637,7 @@
             ],
             "skipped_conflicts": 26
           },
-          "elapsed_ms": 0.27
+          "elapsed_ms": 0.29
         },
         {
           "step": 20,
@@ -753,7 +753,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 2.34,
+      "elapsed_ms": 2.66,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -892,7 +892,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.44
+          "elapsed_ms": 1.74
         },
         {
           "step": 14,
@@ -968,7 +968,7 @@
             ],
             "skipped_conflicts": 27
           },
-          "elapsed_ms": 0.27
+          "elapsed_ms": 0.28
         },
         {
           "step": 20,
@@ -1085,7 +1085,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 1.76,
+      "elapsed_ms": 2.06,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -1166,7 +1166,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.09
+          "elapsed_ms": 0.13
         },
         {
           "step": 8,
@@ -1184,7 +1184,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.3
         },
         {
           "step": 10,
@@ -1206,7 +1206,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.08
         },
         {
           "step": 12,
@@ -1225,7 +1225,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.86
+          "elapsed_ms": 0.93
         },
         {
           "step": 14,
@@ -1262,7 +1262,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.11
         },
         {
           "step": 17,
@@ -1420,7 +1420,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 1.85,
+      "elapsed_ms": 1.9,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -1500,7 +1500,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.1
         },
         {
           "step": 8,
@@ -1518,7 +1518,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.16
         },
         {
           "step": 10,
@@ -1540,7 +1540,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 12,
@@ -1559,7 +1559,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.95
+          "elapsed_ms": 0.92
         },
         {
           "step": 14,
@@ -1596,7 +1596,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.21
+          "elapsed_ms": 0.2
         },
         {
           "step": 17,
@@ -1636,7 +1636,7 @@
             ],
             "skipped_conflicts": 16
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.21
         },
         {
           "step": 20,
@@ -1679,7 +1679,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.08
         },
         {
           "step": 23,
@@ -1753,7 +1753,7 @@
       "known_feasible_case": true,
       "hard_valid": true,
       "reported_feasible": true,
-      "elapsed_ms": 1.83,
+      "elapsed_ms": 1.87,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -1834,7 +1834,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.11
+          "elapsed_ms": 0.1
         },
         {
           "step": 8,
@@ -1874,7 +1874,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.09
         },
         {
           "step": 12,
@@ -1893,7 +1893,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.94
+          "elapsed_ms": 1.01
         },
         {
           "step": 14,
@@ -2103,7 +2103,7 @@
       "known_feasible_case": true,
       "hard_valid": true,
       "reported_feasible": true,
-      "elapsed_ms": 1.96,
+      "elapsed_ms": 2.05,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -2183,7 +2183,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.11
         },
         {
           "step": 8,
@@ -2201,7 +2201,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.17
         },
         {
           "step": 10,
@@ -2223,7 +2223,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 12,
@@ -2242,7 +2242,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.9
+          "elapsed_ms": 1.05
         },
         {
           "step": 14,
@@ -2278,7 +2278,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.11
+          "elapsed_ms": 0.12
         },
         {
           "step": 17,
@@ -2355,7 +2355,7 @@
             "credits": "18",
             "issues": []
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 23,
@@ -2475,7 +2475,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.16
         },
         {
           "step": 10,
@@ -2497,7 +2497,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.09
         },
         {
           "step": 12,
@@ -2516,7 +2516,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.93
+          "elapsed_ms": 0.95
         },
         {
           "step": 14,
@@ -2658,7 +2658,7 @@
           "output": {
             "projected_total": "60"
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 26,
@@ -2720,7 +2720,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 1.63,
+      "elapsed_ms": 1.7,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -2820,7 +2820,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.16
         },
         {
           "step": 10,
@@ -2842,7 +2842,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.07
         },
         {
           "step": 12,
@@ -2861,7 +2861,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.12
+          "elapsed_ms": 0.96
         },
         {
           "step": 14,
@@ -2897,7 +2897,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.11
+          "elapsed_ms": 0.21
         },
         {
           "step": 17,
@@ -2935,7 +2935,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.06
         },
         {
           "step": 20,
@@ -2974,7 +2974,7 @@
             "credits": "18",
             "issues": []
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.06
         },
         {
           "step": 23,
@@ -2998,7 +2998,7 @@
           "output": {
             "projected_total": "58"
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.07
         },
         {
           "step": 26,
@@ -3134,7 +3134,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.94
+          "elapsed_ms": 1.02
         },
         {
           "step": 14,
@@ -3306,7 +3306,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 1.54,
+      "elapsed_ms": 1.69,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3389,7 +3389,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.12
         },
         {
           "step": 8,
@@ -3407,7 +3407,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.18
         },
         {
           "step": 10,
@@ -3429,7 +3429,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 12,
@@ -3448,7 +3448,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.88
+          "elapsed_ms": 0.91
         },
         {
           "step": 14,
@@ -3544,7 +3544,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 1.26,
+      "elapsed_ms": 1.43,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3625,7 +3625,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 8,
@@ -3643,7 +3643,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.15
         },
         {
           "step": 10,
@@ -3665,7 +3665,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.08
         },
         {
           "step": 12,
@@ -3684,7 +3684,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 0.86
+          "elapsed_ms": 0.97
         },
         {
           "step": 14,
@@ -3765,7 +3765,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.36,
+      "elapsed_ms": 0.4,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3833,7 +3833,7 @@
               "CS-TOTAL"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 8,
@@ -3851,7 +3851,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.16
         },
         {
           "step": 10,
@@ -3873,7 +3873,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 12,
@@ -3913,7 +3913,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.14,
+      "elapsed_ms": 0.15,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4025,7 +4025,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.06,
+      "elapsed_ms": 0.07,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4185,7 +4185,7 @@
               "CS-TOTAL"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 8,
@@ -4260,7 +4260,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.33,
+      "elapsed_ms": 0.36,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4341,7 +4341,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 8,
@@ -4381,7 +4381,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.04
         },
         {
           "step": 12,
@@ -4400,7 +4400,7 @@
           "output": {
             "sections": 4
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 14,
@@ -4460,7 +4460,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.04
+          "elapsed_ms": 0.03
         },
         {
           "step": 20,
@@ -4548,7 +4548,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.33,
+      "elapsed_ms": 0.47,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4629,7 +4629,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.11
         },
         {
           "step": 8,
@@ -4647,7 +4647,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.1
         },
         {
           "step": 10,
@@ -4669,7 +4669,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.04
         },
         {
           "step": 12,
@@ -4688,7 +4688,7 @@
           "output": {
             "sections": 4
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.07
         },
         {
           "step": 14,
@@ -4748,7 +4748,7 @@
             ],
             "skipped_conflicts": 2
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.03
         },
         {
           "step": 20,
@@ -4836,7 +4836,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.32,
+      "elapsed_ms": 0.38,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4917,7 +4917,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 8,
@@ -4935,7 +4935,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.03
         },
         {
           "step": 10,
@@ -4976,7 +4976,7 @@
           "output": {
             "sections": 4
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.08
         },
         {
           "step": 14,
@@ -5126,7 +5126,7 @@
       "known_feasible_case": true,
       "hard_valid": true,
       "reported_feasible": true,
-      "elapsed_ms": 0.38,
+      "elapsed_ms": 0.42,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -5205,7 +5205,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.09
         },
         {
           "step": 8,
@@ -5223,7 +5223,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.03
         },
         {
           "step": 10,
@@ -5264,7 +5264,7 @@
           "output": {
             "sections": 3
           },
-          "elapsed_ms": 0.04
+          "elapsed_ms": 0.05
         },
         {
           "step": 14,
@@ -5326,7 +5326,7 @@
             ],
             "skipped_conflicts": 0
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.02
         },
         {
           "step": 20,
@@ -5360,7 +5360,7 @@
             "credits": "9",
             "issues": []
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.02
         },
         {
           "step": 23,
@@ -5384,7 +5384,7 @@
           "output": {
             "projected_total": "9"
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.08
         },
         {
           "step": 26,
@@ -5430,7 +5430,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.34,
+      "elapsed_ms": 0.46,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -5511,7 +5511,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.19
         },
         {
           "step": 8,
@@ -5529,7 +5529,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.04
         },
         {
           "step": 10,
@@ -5570,7 +5570,7 @@
           "output": {
             "sections": 3
           },
-          "elapsed_ms": 0.05
+          "elapsed_ms": 0.06
         },
         {
           "step": 14,
@@ -5730,7 +5730,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.34,
+      "elapsed_ms": 0.41,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -5810,7 +5810,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.11
         },
         {
           "step": 8,
@@ -5828,7 +5828,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.04
         },
         {
           "step": 10,
@@ -5869,7 +5869,7 @@
           "output": {
             "sections": 5
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.08
         },
         {
           "step": 14,

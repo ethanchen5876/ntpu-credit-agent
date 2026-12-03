@@ -7,7 +7,7 @@ test_general_education_credits_and_dimensions_are_independent (test_agent.AgentT
 test_invalid_csv_is_actionable (test_agent.AgentTests.test_invalid_csv_is_actionable) ... ok
 test_known_terms_at_two_schedule_endpoints (test_agent.AgentTests.test_known_terms_at_two_schedule_endpoints) ... ok
 test_learning_gate_and_retrieval_source (test_agent.AgentTests.test_learning_gate_and_retrieval_source) ... ok
-test_llm_transient_failure_is_bounded_and_private (test_agent.AgentTests.test_llm_transient_failure_is_bounded_and_private) ... ok
+test_local_routing_ignores_legacy_model_settings (test_agent.AgentTests.test_local_routing_ignores_legacy_model_settings) ... ok
 test_missing_year (test_agent.AgentTests.test_missing_year) ... ok
 test_negative_unknown_and_personal_fields (test_agent.AgentTests.test_negative_unknown_and_personal_fields) ... ok
 test_no_future_offerings (test_agent.AgentTests.test_no_future_offerings) ... ok
@@ -18,11 +18,11 @@ test_real_snapshot_and_credit_total (test_agent.AgentTests.test_real_snapshot_an
 test_shared_limit_and_common_sublimit (test_agent.AgentTests.test_shared_limit_and_common_sublimit) ... ok
 test_total_met_but_required_course_missing (test_agent.AgentTests.test_total_met_but_required_course_missing) ... ok
 test_transcript_deduplicates_and_gates_transfer (test_agent.AgentTests.test_transcript_deduplicates_and_gates_transfer) ... ok
-test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-02 15:47:20.955 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-03 08:53:03.022 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-02 15:47:21.485 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-03 08:53:03.572 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-02 15:47:21.673 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-03 08:53:03.774 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_candidate_rejected_by_independent_validator (test_replan.ReplanTests.test_candidate_rejected_by_independent_validator) ... ok
 test_credit_range_swaps_section_without_duplicating_course (test_replan.ReplanTests.test_credit_range_swaps_section_without_duplicating_course) ... ok
@@ -30,8 +30,16 @@ test_exact_credit_shortfall_recovered_and_independently_verified (test_replan.Re
 test_exhausted_search_leaves_invalid_draft_and_no_projection (test_replan.ReplanTests.test_exhausted_search_leaves_invalid_draft_and_no_projection) ... ok
 test_incompatible_limit_and_explicit_validation_do_not_trigger_replan (test_replan.ReplanTests.test_incompatible_limit_and_explicit_validation_do_not_trigger_replan) ... ok
 test_node_limit_stops_search (test_replan.ReplanTests.test_node_limit_stops_search) ... ok
+test_courses_without_times_remain_visible_separately (test_timetable.TimetableTests.test_courses_without_times_remain_visible_separately) ... ok
+test_dynamic_values_cannot_inject_html (test_timetable.TimetableTests.test_dynamic_values_cannot_inject_html) ... ok
+test_evening_and_nonstandard_times_preserve_their_actual_ranges (test_timetable.TimetableTests.test_evening_and_nonstandard_times_preserve_their_actual_ranges) ... ok
+test_legacy_meeting_labels_still_place_courses (test_timetable.TimetableTests.test_legacy_meeting_labels_still_place_courses) ... ok
+test_real_schedule_conflict_preserves_both_courses (test_timetable.TimetableTests.test_real_schedule_conflict_preserves_both_courses) ... ok
+test_shared_cell_preserves_all_sections_and_disambiguates_weeks (test_timetable.TimetableTests.test_shared_cell_preserves_all_sections_and_disambiguates_weeks) ... ok
+test_standard_rows_render_five_days_and_keep_multiple_periods (test_timetable.TimetableTests.test_standard_rows_render_five_days_and_keep_multiple_periods) ... ok
+test_weekend_meetings_appear_separately_with_time_and_weeks (test_timetable.TimetableTests.test_weekend_meetings_appear_separately_with_time_and_weeks) ... ok
 
 ----------------------------------------------------------------------
-Ran 29 tests in 0.825s
+Ran 37 tests in 0.869s
 
 OK

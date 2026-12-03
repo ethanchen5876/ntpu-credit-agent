@@ -19,7 +19,6 @@ from .data import (
     DATA_DIR, DAY_NAMES, InputError, Profile, Slot, TranscriptRow, dump_json,
     import_offerings, import_transcript, load_rules, load_snapshot, match_rules,
 )
-from .llm import RouteModel
 from .tools import (
     REPLAN_NODE_LIMIT, Preferences, audit_credits, draft_schedule, find_offerings, lookup_rules,
     mentions_rule_id, normalized, replan_schedule, validate_schedule,
@@ -129,13 +128,11 @@ class Run:
 
 
 class Agent:
-    def __init__(self, data_dir: Path = DATA_DIR, database: Path | None = None,
-                 model: RouteModel | None = None):
+    def __init__(self, data_dir: Path = DATA_DIR, database: Path | None = None):
         self.rules = load_rules(data_dir)
         self.snapshot = load_snapshot(data_dir)
         self.public_offerings = (data_dir / "offerings.csv").read_bytes()
         self.database = database
-        self.model = model if model is not None else RouteModel.from_environment()
 
     def run(self, session: Session, question: str, transcript: bytes | None = None,
             offerings: bytes | None = None) -> dict:
@@ -183,7 +180,7 @@ class Agent:
         preferences, changed = preference_update(text, session.preferences)
         section_ids = list(dict.fromkeys(re.findall(r"(?<![a-z0-9])[a-z]\d{4}(?![a-z0-9])", text)))
         section_ids = [value.upper() for value in section_ids]
-        task = self._route(run, session, text, changed, section_ids)
+        task = self._route(session, text, changed, section_ids)
         result["task"] = task
         old_revision = session.revision
         if preferences != session.preferences:
@@ -316,36 +313,24 @@ class Agent:
             raise InputError("TERM_UNAVAILABLE", f"目前收錄的校方開課快照是 {self.snapshot.term}。",
                              f"請指定 {self.snapshot.term} 試排。其他學期須先建檔。")
 
-    def _route(self, run: Run, session: Session, text: str, changed: bool, sections: list[str]) -> str:
-        signals = {task: [word for word in words if word in text] for task, words in INTENT_TERMS.items()}
+    def _route(self, session: Session, text: str, changed: bool, sections: list[str]) -> str:
+        signals = {task: any(word in text for word in words) for task, words in INTENT_TERMS.items()}
         if text.startswith("驗證") or (sections and signals["validate"]):
-            local = "validate"
-        elif changed and not signals["plan"] and not signals["validate"] and session.last_task:
-            local = session.last_task
-        elif signals["plan"] and not (signals["courses"] and not changed and not signals["audit"]):
-            local = "plan"
-        elif signals["courses"]:
-            local = "courses"
-        elif changed:
-            local = "plan"
-        elif signals["audit"]:
-            local = "audit"
-        elif signals["rules"] or any(mentions_rule_id(key, text) for key in self.rules.references):
-            local = "rules"
-        else:
-            raise InputError("NEED_INTENT", "請指出要查規章、檢核學分、查開課或規劃課表。",
-                             "例如「我還缺哪些畢業要求？」或「查詢開課」。")
-        # Explicit scheduling and validation intent stays in the controller.
-        options = [local]
-        if local in {"audit", "rules"} and signals["audit"] and signals["rules"]:
-            options = ["audit", "rules"]
-        if self.model.enabled:
-            route, calls, error = self.model.choose(options, signals, local)
-            run.result["llm_calls"] = calls
-            run.step("observation", "OpenAI 意圖判斷" if not error else "模型不可用，使用本地意圖判斷",
-                     task=route, calls=calls, model=self.model.model, model_error=error)
-            return route
-        return local
+            return "validate"
+        if changed and not signals["plan"] and not signals["validate"] and session.last_task:
+            return session.last_task
+        if signals["plan"] and not (signals["courses"] and not changed and not signals["audit"]):
+            return "plan"
+        if signals["courses"]:
+            return "courses"
+        if changed:
+            return "plan"
+        if signals["audit"]:
+            return "audit"
+        if signals["rules"] or any(mentions_rule_id(key, text) for key in self.rules.references):
+            return "rules"
+        raise InputError("NEED_INTENT", "請指出要查規章、檢核學分、查開課或規劃課表。",
+                         "例如「我還缺哪些畢業要求？」或「查詢開課」。")
 
 
 def write_summary(database: Path, summary: dict) -> None:
