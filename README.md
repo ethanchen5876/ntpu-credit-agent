@@ -104,6 +104,19 @@ podman run --rm --network none -v "$PWD/replay:/evidence" localhost/ntpu-credit-
   python -m scripts.final_cases --out /evidence
 ```
 
+### 選用的保留班別與學分交叉測試
+
+此組分開評估 16 至 24 學分、三種保留設定、十一種避排設定。每組保留與避排條件開新會話，連續修改目標學分。以原始 CSV 獨立核對成功的課表，且要求互斥案例回報指定班別落在避排時段、沒有預估。
+
+```bash
+mkdir -p replay
+podman run --rm --network none -e PYTHONPATH=/app -v "$PWD/experiments:/cases:ro" \
+  localhost/ntpu-credit-agent:1.0 python /cases/sweep.py > replay/sweep.json
+head -n 10 replay/sweep.json
+```
+
+預期有 279 張課表通過核對，另有 18 組須停止，failed 應等於 0。[交叉測試資料與實際輸出](experiments/results/sweep.json)
+
 ### 選用的跨版本實驗
 
 期末版驗收可獨立執行。若要對照作業二的固定原版，請在同一目錄額外執行下列步驟。基準在 20 案中有 8 案初稿不足，應保留這些失敗作為比較。重跑的時間與執行編號會變動。

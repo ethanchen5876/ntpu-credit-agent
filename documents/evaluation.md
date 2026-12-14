@@ -5,6 +5,7 @@
 | 測試組 | 輸入與判準 | 留存的執行資料 |
 | --- | --- | --- |
 | 期末 T01-T24 | [輸入、構造方式與預期值](../scripts/final_cases.py) | [各案輸入、預期、實際、結果與逐輪追蹤](../experiments/results/final.json) |
+| 延伸 S001-S297 | [交叉測試程式](../experiments/sweep.py) | [目標、實際課表與逐案檢查](../experiments/results/sweep.json) |
 | 作業二 A01-A10 | [原始回歸案例](../scripts/run_cases.py) | [各案與錯誤碼](../experiments/results/legacy.json) |
 | 排課對照 E01-E20 | [資料集](../experiments/cases.json) 與 [獨立評分器](../experiments/run_cases.py) | [基準](../experiments/results/baseline.json)、[期末](../experiments/results/enhanced.json)、[配對](../experiments/results/comparison.json) |
 | 單元與 Streamlit | [測試程式](../tests/) | [逐項紀錄](../experiments/results/unittest.txt) |
@@ -15,6 +16,10 @@
 T01-T20 沿用原規劃的檢核題目。T21-T24 加測實際使用時的中英文數字、帶學期的完整問句、保留班別與引用查詢。T21-T23 共用一個 Session，其中 T23 含兩輪。其他案例按腳本重新建立會話。T02、T03、T04、T05、T06、T07、T08、T11-T13、T17、T19、T20 等使用合成、增補或故意錯誤的資料，其中 T04、T07、T20 只修改測試中的規則副本。T15 與 T16 同樣使用真實班別，分別要求保留可行班別與互斥班別。
 
 每列 `expected` 和 `actual` 的欄位順序見同一 ID 的 `record` 呼叫。所有輪次都要符合本機執行、至多一次重排及失敗時不提供預估等限制。遇到缺資料或互斥時，正確攔截也屬於符合預期。延遲是各輪 Agent.run 內部計時，不含啟動、初始化、頁面、匯出或落盤。p50 取中位數，p95 取排序後第 ceil(0.95 × n) 筆。超過單工具 1 秒、p95 30 秒或單次 60 秒，腳本會回傳非零狀態。
+
+## 交叉測試
+
+S001-S297 是額外的參數化驗證。使用相同示範履歷，在每次新會話中指定不保留、保留 U3270 或保留 U2287，再選擇不避排或任一平日的上午或下午。每組連續要求 16 至 24 學分。目標共 9 種，保留設定 3 種，時段設定 11 種。兩個可保留的班別都在週三上午，因此預先指定 18 組為互斥案例。其他 279 組要求實際排出精確學分，並透過獨立評分器從 CSV 重算。每案的 failed_checks 為空陣列表示所有檢查通過。這批組合只反映固定學籍與快照，彼此也非獨立抽樣。執行方式見 README。
 
 ## 排課對照
 
