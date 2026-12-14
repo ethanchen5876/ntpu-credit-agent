@@ -264,7 +264,8 @@ def main():
         print(row["id"], "PASS" if row["passed"] else f"FAIL ({failed})",
               f"status={row['status']} credits={row['credits']} replans={row['replans']}")
     print(dump_json(result["metrics"]))
+    return int(args.variant == "enhanced" and not all(row["passed"] for row in records))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

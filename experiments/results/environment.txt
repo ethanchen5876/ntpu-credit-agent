@@ -1,9 +1,46 @@
-2026-12-03 (Asia/Taipei)
-Windows + WSL2 Ubuntu, x86_64
 podman version 4.9.3
+x86_64
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+9328393770b95aacc63d2ca6e1656ae0af31f9f6c6b6024c039b290ad51a9f38
 Python 3.12.16
-Baseline GitHub commit fa6e1834569934431835dc69b93c3019b41e8b83
-Baseline image 91875af9f17e767a5bc1c3d86c0da1124c868ffa23a0f09a8f8896225f525088
-Enhanced image 2dbd2c81dc5854bebfcb3bd6cd6ed3a3a6cab9d8eb412eda93f363ecd2e92090
-Both variants ran sequentially in Podman offline, with zero LLM calls and no external services.
-A01-A10 regression passed from the enhanced image.
+No broken requirements found.
+altair==5.5.0
+annotated-types==0.8.0
+attrs==26.1.0
+blinker==1.9.0
+cachetools==6.2.6
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+gitdb==4.0.12
+GitPython==3.2.1
+idna==3.20
+Jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+MarkupSafe==3.0.4
+narwhals==2.29.0
+numpy==2.5.5
+packaging==25.0
+pandas==2.3.3
+pillow==11.3.0
+protobuf==6.33.6
+pyarrow==26.0.1
+pydantic==2.11.7
+pydantic_core==2.33.2
+pydeck==0.9.3
+python-dateutil==4.0.0
+pytz==2026.6
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+smmap==5.0.3
+streamlit==1.48.1
+tenacity==9.2.1
+toml==0.10.2
+tornado==6.6.1
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+watchdog==6.0.0

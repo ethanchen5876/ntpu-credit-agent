@@ -1,41 +1,59 @@
 # 選課與畢業學分檢核 Agent
 
-AI Agent 課程指定作業 3
+[期末專案 1.0.0](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4) · [資料來源](data/SOURCES.md) · [工具契約](documents/tools.md) · [測試索引](documents/evaluation.md)
 
-這個 Agent 依國立臺北大學資訊工程學系 **114 學年度入學課規**檢查畢業學分，並使用 **115 學年度第 1 學期**官方開課快照試排。可從 Streamlit 問問題、匯入去識別修課資料、查看工具追蹤，以及下載 Markdown 與 JSON。
+從已修清單找出畢業缺額，保留已選班別後補齊指定學分。系統會檢核先修、週次與避排時段，只有通過獨立驗證的方案才顯示通過後的預估。所有計算與資料處理均在 Podman 中進行。目標導向 Agent 採 Python 狀態機，無需模型、API 金鑰或校務帳密。
 
-- 課規版本為 `NTPU-CSIE-114-20250410`。畢業總學分 132、系必修 64、系選修至少 24。系統另查向度分布、核心選修與非學分門檻。[資工系 114 入學專業科目規劃表](https://www.csie.ntpu.edu.tw/uploads/file/dat_202504151527295407.pdf)
-- 截至 2026-11-19，校方開放查詢至 115-1。內建快照含資工系學士班查詢的 36 筆資料與六向度各 2 筆通識班別，共 48 筆。公告停開或有限制的班別仍可查詢，試排會依條件排除。[資料來源與核對紀錄](data/SOURCES.md)
-- 示範修課紀錄為測試資料。系所認定、開課異動、名額與加簽以校方為準。
+使用國立臺北大學資訊工程學系 114 入學課規及 **115-1 固定快照**（2026-11-19）。48 筆含資工系查詢結果 36 筆及通識 12 筆，含停開和待核班別。僅供規劃，正式認定、選課資格與名額以校方審查為準。請使用去識別資料。
 
-## 作業三改進
+## 系統需求、安裝與相依性
 
-Agent 先產生初稿並獨立驗證。若自動試排只因學分不足而未通過，Agent 會在原有條件下搜尋另一個班別組合，最多重排一次。搜尋後的草案仍須通過獨立驗證，才會提供課表及預估畢業學分。班別、課規和學籍仍採相同的資料版本，可在「執行追蹤」核對初稿、驗證問題、搜尋及再次驗證。
+Linux 或 Windows 的 WSL2 Ubuntu，建議 4 核心、8 GB 記憶體。需要 Bash、Git、Podman、瀏覽器，首次建置需存取 Docker Hub 與 PyPI。映像使用 Python 3.12 slim、Pydantic 2.11.7、Streamlit 1.48.1 及內建 SQLite。直接相依在 [requirements.txt](requirements.txt)，本次完整版本見 [environment.txt](experiments/results/environment.txt)。主機無須安裝 Python。
 
-## 用 Podman 啟動
-
-使用 Linux 或 Windows 的 WSL2 Ubuntu 搭配 Podman，建議 4 核心、8 GB RAM。Windows 請先在 PowerShell 輸入 `wsl -d Ubuntu`，後續指令從 Ubuntu 終端執行。本次已實測 Windows 上的 WSL2 Ubuntu。第一次建置需連線下載 Python 基底與套件。內建課規、課表、檢核與試排可離線執行。
-
-WSL2 Ubuntu 尚未安裝 Podman 時，在 Ubuntu 終端安裝。已安裝者可直接在專案目錄建置。
+Windows 請在 PowerShell 執行 `wsl -d Ubuntu`，以下命令在 **Ubuntu 的 Bash** 執行。若尚未安裝 WSL，可用系統管理員 PowerShell 執行 `wsl --install -d Ubuntu`，依 Windows 提示重新開機並完成帳號設定。建議從 Linux 家目錄開始。已有專案者可直接在專案根目錄建置。
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y podman
+sudo apt-get install -y git podman
+podman --version
+git clone --branch assignment-4 --single-branch https://github.com/ethanchen5876/ntpu-credit-agent.git ntpu-final
+cd ntpu-final
 ```
+
+## 環境變數與設定
+
+| 環境變數 | 映像預設值 | 說明 |
+| --- | --- | --- |
+| `AGENT_DATA_DIR` | `/app/data` | 版本一致的 rules.json、snapshot.json、offerings.csv、catalog.csv 與 demo_transcript.csv，改用其他目錄時請唯讀掛載 |
+| `AGENT_STATE_DB` | `/state/agent.sqlite3` | SQLite 執行摘要，命名卷可跨重新建立容器保留。命令加 `-e AGENT_STATE_DB=` 可停用 |
+
+預設值可直接執行。會話中的修課清單與偏好留在記憶體，重設不會刪除已寫入的去識別摘要。下載的 Markdown、JSON 或 CSV 含個人輸入的課程與狀態，請自行保管。
+
+## 建置、執行與預期輸出
 
 ```bash
-podman build --layers -t ntpu-credit-agent:0.3 .
-podman run --rm --name ntpu-credit-agent-a3 -p 127.0.0.1:8502:8501 \
-  -v ntpu-credit-agent-a3-state:/state ntpu-credit-agent:0.3
+podman build --layers -t localhost/ntpu-credit-agent:1.0 .
+podman run -d --name ntpu-credit-agent-a4 -p 127.0.0.1:8503:8501 \
+  -v ntpu-credit-agent-a4-state:/state localhost/ntpu-credit-agent:1.0
 ```
 
-開啟 [localhost:8502](http://localhost:8502)，使用預填示範問題按下「執行」。應看到目前採計 **40／132 學分**、**18 學分**候選課表與 **58 學分**的通過後預估。「課表與開課」會以週一至週五、日間第 1 至 9 節及晚間顯示週課表，窄畫面可橫向捲動。試排若含週末班別，會在課表下方列出實際上課時段。展開「班別明細」可查學分與校方大綱。規章引用與工具追蹤可從各自頁籤查看。
+開啟 [localhost:8503](http://localhost:8503)，示範模式不用準備資料。按「執行」後，主頁顯示通過驗證的 **18 學分**課表，「學分檢核」顯示目前 **40／132**，候選課都通過後預估 **58**。週課表顯示週一至週五，第 1 至 9 節與晚間，另列週末及未定時段。可展開班別明細查大綱，切換規章來源及執行追蹤。
 
-在一個新的示範會話輸入「規劃 24 學分，避開週一上午」來看重排。作業二的初稿只有 21 學分，作業三會搜尋另一個組合並獨立驗證 24 學分草案。可在「課表與開課」看到初稿與通過驗證的總學分。
+| 試用方式 | 預期行為 |
+| --- | --- |
+| 展開「快速試排」，目標 20，保留 U3270，避開週五下午，按「依條件試排」 | 目標含保留的 3 學分，合計 20，預估 60。表單依本次全部欄位設定，空清單會清除舊限制 |
+| 接著輸入「改成十六學分」 | 保留 U3270 與週五避排，總計 16，預估 56。文字追問只改指定條件 |
+| 輸入「規劃 20 學分，保留 U2287、U3270」 | 回報 TIME_CONFLICT，保留原選擇，停止且不顯示預估。可輸入「清除保留班別」或重新指定整份清單 |
+| 輸入「規劃 24 學分，保留 U2287，避開週一上午」 | 初稿 21，重排一次，通過 24 學分，預估 64。新避排清單取代舊清單 |
+| 輸入「改成最多 15 學分」 | 示範大二下限為 16，回報 LIMIT_INCOMPATIBLE，撤下預估 |
 
-同一會話可輸入「幫我規劃 20 學分的課表」，以恰好 20 學分為目標重算。示範紀錄可得到通過驗證的 20 學分課表。接著輸入「改成最多 18 學分」可恢復範圍試排，已設定的避排時段會一併套用。
+一般文字支援「週五下午不要排課」、「避開週三上午，避開週五下午」、「清除避開時段」、「優先必修」、「不優先必修」、「規劃二十學分」、「16 至 20 學分」等句型。每個避排時段請各寫一次「避開」。確認結果下方的目標、條件版本、避排與保留班別。查特定班別可用「查詢開課 U3063」。保留或驗證班別請用一個英文字母加四位數的流水號。
 
-輸入「改成最多 15 學分」時，示範大二學籍的一般下限為 16 學分，系統會回報 `LIMIT_INCOMPATIBLE` 並撤下舊預估。按「執行」或使用 `Ctrl+Enter` 送出每個問題。
+```bash
+podman logs ntpu-credit-agent-a4
+podman stop ntpu-credit-agent-a4
+podman start ntpu-credit-agent-a4
+```
 
 ## 操作與資料格式
 
@@ -64,55 +82,48 @@ TU01U30046,114-2,3,transfer_pending,,
 - `prerequisites` 可用 `TU99U30004>=60;TU01U30046`，分號表示兩項皆須達成。只有課號時檢查通過或核准抵免。
 - `permitted_years` 可填 `3;4`，留空代表未錄入年級限制。`review` 用於停開、特殊限修或採計對照未確認。使用內建課表可從班別表開啟校方大綱。
 
-## 命令列與驗證
+## 命令列與測試
+
+在原專案目錄執行。測試容器以 `--network none` 運作，不會使用正在執行的網頁資料卷。
 
 ```bash
-podman run --rm --network none ntpu-credit-agent:0.3 python -m credit_agent --demo
-podman run --rm --network none ntpu-credit-agent:0.3 \
-  python -m credit_agent --demo --json -q "驗證 U3063"
-podman run --rm --network none ntpu-credit-agent:0.3 \
-  python -m unittest discover -s tests -v
-mkdir -p replay
-podman run --rm --network none -v "$PWD/replay:/evidence" ntpu-credit-agent:0.3 \
-  python -m scripts.run_cases --out /evidence
+podman run --rm --network none localhost/ntpu-credit-agent:1.0 python -m credit_agent --demo
+podman run --rm --network none localhost/ntpu-credit-agent:1.0 \
+  python -m credit_agent --demo -q "規劃 20 學分，保留 U3270" -q "改成十六學分" --json
+bash scripts/verify.sh
 ```
 
-CLI 支援同次重複 `--question` 保留條件、`--transcript`、`--offerings` 匯入掛載的 CSV、`--out` 匯出 Markdown／JSON。執行成功退出碼為 0，條件不符或草案未通過為 2，匯出目錄寫入失敗為 3。
+首個命令輸出示範 Markdown，第二個命令輸出同一會話兩輪 JSON。可加 `-v "$PWD/replay:/evidence"` 在映像名稱前，再於命令末尾加 `--out /evidence` 匯出兩種格式。CSV 需掛載後用 `--transcript` 或 `--offerings` 指定容器內路徑。更多參數見 `python -m credit_agent --help`。退出碼 0 成功、2 條件未通過或參數錯誤、3 寫檔失敗。
 
-`scripts.run_cases` 保留作業二的 10 個驗收案例，供功能回歸。因此命令所產生的資料夾可用來檢查原有功能。前後版實驗使用另一組固定的 20 個案例及共用的執行程式，方法見下節。
-
-## 重跑作業二與作業三的對照實驗
-
-在作業三儲存庫根目錄執行。以下指令取得已評閱的作業二 `main` 快照，使用 Podman 分別建置兩版，在無網路的容器中以相同資料、案例和評分方式重跑。
+驗證腳本會跑單元與 Streamlit 測試、A01-A10、T01-T24、E01-E20，以及拋棄式容器重啟檢查。成功會看到 `OK`、各組的 `PASS` 和 `PASS all checks`。產物在 `replay/`，不會覆寫 [本次原始結果](experiments/results/)。只跑單一組可使用以下命令。
 
 ```bash
-git clone --branch main https://github.com/ethanchen5876/ntpu-credit-agent.git ../ntpu-credit-agent-a2
-git -C ../ntpu-credit-agent-a2 checkout --detach fa6e1834569934431835dc69b93c3019b41e8b83
-podman build --layers -t ntpu-credit-agent:a2-baseline ../ntpu-credit-agent-a2
-podman build --layers -t ntpu-credit-agent:0.3 .
+mkdir -p replay
+podman run --rm --network none localhost/ntpu-credit-agent:1.0 python -m unittest discover -s tests -v
+podman run --rm --network none -v "$PWD/replay:/evidence" localhost/ntpu-credit-agent:1.0 \
+  python -m scripts.final_cases --out /evidence
+```
+
+### 選用的跨版本實驗
+
+期末版驗收可獨立執行。若要對照作業二的固定原版，請在同一目錄額外執行下列步驟。基準在 20 案中有 8 案初稿不足，應保留這些失敗作為比較。重跑的時間與執行編號會變動。
+
+```bash
+git clone --branch main --single-branch https://github.com/ethanchen5876/ntpu-credit-agent.git ../ntpu-a2-baseline
+git -C ../ntpu-a2-baseline checkout --detach fa6e1834569934431835dc69b93c3019b41e8b83
+podman build --layers -t localhost/ntpu-credit-agent:a2-baseline ../ntpu-a2-baseline
 bash scripts/replay_experiment.sh
 ```
 
-若本機已有作業二的確切快照，可直接以該快照目錄作為 Podman 建置路徑。重跑產物寫到 `replay/`。[資料、指標與實驗紀錄](documents/evaluation.md)
+## 除錯建議
 
-## 設定與技術
-
-| 設定 | 用途 |
+| 狀況 | 處理 |
 | --- | --- |
-| `AGENT_DATA_DIR` | 課規、課表與隨附範例目錄。預設使用映像內的 `/app/data` |
-| `AGENT_STATE_DB` | SQLite 執行摘要路徑。映像預設 `/state/agent.sqlite3`，可掛載命名卷 |
-
-作業三全程使用本機 Python Agent Logic，包含意圖辨識、課規核對和依驗證結果重排。`llm_calls` 固定為 0，供前後版對照。SQLite 只保存執行摘要、版本、耗時和雜湊。報告依使用者操作輸出逐筆去識別結果。
-
-受控工作流依序確認課規、檢索條文、檢核學分、篩選班別、產生草案並獨立驗證。自動試排會按驗證結果決定是否重排。條文檢索使用人工核對的摘要與關鍵詞，同一課規版本的資料可重現。[工作流與工具契約](documents/tools.md)
-
-## 常見狀況
-
-| 狀況 | 處理方式 |
-| --- | --- |
-| 埠 8502 已使用 | 將 `-p 127.0.0.1:8502:8501` 的左側埠改為 8503，瀏覽器使用相同埠 |
-| Podman 無法取得依賴 | 首次建置確認可下載 Python 映像與 PyPI 套件，再重跑建置 |
-| 課規不符 | 確認系所、入學年度和版本。其他學籍需先建檔 |
-| `UNKNOWN_COURSE` | 用永久課號或目錄內對照代碼。外系及未收錄課程先確認採計依據 |
-| 課表未通過 | 查看原因。可調整班別、補齊先修認定或重設限制後再驗證 |
-| 需要其他學期 | 等校方公開該學期資料後，更新快照、來源與測試基準 |
+| Windows 命令、掛載路徑或換行錯誤 | 在 Ubuntu Bash 重新 clone 並進入含 Containerfile 的目錄，避免直接在 PowerShell 執行 Bash 變數與換行符 |
+| 建置失敗 | 用 `podman info` 檢查環境，確認可下載 Python 基底與 PyPI 套件，再執行 `podman build --no-cache -t localhost/ntpu-credit-agent:1.0 .` |
+| 埠或名稱已使用 | 用 `podman ps -a` 查看，原容器可直接 start，另一份可改用不同名稱、卷及 8504:8501 |
+| 網頁尚未開啟 | 稍候幾秒後檢查 `podman logs ntpu-credit-agent-a4` 及 [健康檢查](http://localhost:8503/_stcore/health)，預期 ok |
+| 課規不符、學期未收錄 | 核對資工系、114 入學及 115-1。其他版本需另建完整課規與開課資料 |
+| UNKNOWN_COURSE 或 CSV_FIELDS | 下載範本及課號對照，用永久課號，不填姓名、學號，另存 UTF-8 |
+| 不符合預期或草案未通過 | 讀取條件摘要、違規碼與排除原因，核對先修與避排。指定精確目標可用快速試排 |
+| SQLite 摘要無法寫入 | 確認命名卷可寫，或以空 AGENT_STATE_DB 停用摘要，學分結果仍可下載 |

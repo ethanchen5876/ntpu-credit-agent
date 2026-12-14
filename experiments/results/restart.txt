@@ -1,0 +1,4 @@
+Streamlit health = ok
+Streamlit health = ok
+PASS single SQLite summary survived restart with the same run_id and 12 allowed keys
+PASS clean session, 48 sections, 40 current, 20 scheduled, 60 projected

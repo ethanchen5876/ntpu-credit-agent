@@ -130,6 +130,86 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(result["error"]["code"], "CREDIT_RANGE")
             self.assertNotIn("schedule", result)
 
+    def test_exact_credit_clause_in_complete_planning_request(self):
+        question = ("我還缺哪些畢業要求？請規劃 115-1 的課表，{credits}學分，"
+                    "週五下午不要排課，優先安排缺少的必修。")
+        shared_session = self.session()
+        for credits, session, revision in ((16, self.session(), 1), (20, self.session(), 1),
+                                           (16, shared_session, 1), (20, shared_session, 2)):
+            with self.subTest(credits=credits, revision=revision):
+                result = self.run_agent(question.format(credits=credits), session=session)
+                self.assertEqual(result["task"], "plan")
+                self.assertEqual(result["revision"], revision)
+                self.assertEqual(result["preferences"], {
+                    "minimum": credits, "maximum": credits, "target_credits": credits,
+                    "blocked": ["週五 12:00–18:00"], "prioritize_required": True,
+                })
+                self.assertTrue(result["schedule"]["feasible"])
+                self.assertEqual(result["schedule"]["credits"], credits)
+
+    def test_completed_credit_mention_does_not_set_scheduling_target(self):
+        audit_question = "我已修 40 學分，還缺哪些畢業要求？"
+        audit = self.run_agent(audit_question)
+        self.assertEqual(audit["task"], "audit")
+        self.assertEqual(audit["audit"]["total"], 40)
+        self.assertNotIn("target_credits", audit["preferences"])
+        self.assertEqual(audit["revision"], 0)
+
+        plan = self.run_agent(audit_question + "請規劃 115-1 的課表，週五下午不要排課。")
+        self.assertEqual(plan["task"], "plan")
+        self.assertNotIn("target_credits", plan["preferences"])
+        self.assertTrue(plan["schedule"]["feasible"])
+        self.assertEqual(plan["schedule"]["credits"], 18)
+
+        plan = self.run_agent("已修總計，40學分。請規劃 115-1 的課表，16學分。")
+        self.assertEqual(plan["preferences"]["target_credits"], 16)
+        self.assertTrue(plan["schedule"]["feasible"])
+
+    def test_chinese_exact_credit_request_keeps_previous_blocked_time(self):
+        session = self.session()
+        first = self.run_agent(session=session)
+        fixed = self.run_agent("幫我規劃二十學分課表", session=session)
+        self.assertEqual(fixed["revision"], first["revision"] + 1)
+        self.assertEqual(fixed["preferences"]["blocked"], first["preferences"]["blocked"])
+        self.assertEqual(fixed["preferences"]["target_credits"], 20)
+        self.assertTrue(fixed["schedule"]["feasible"])
+        self.assertEqual(fixed["schedule"]["credits"], 20)
+        self.assertEqual(fixed["projection"]["total"], 60)
+
+    def test_chinese_credit_ranges_apply_existing_official_minimum(self):
+        session = self.session()
+        self.run_agent(session=session)
+        fixed = self.run_agent("安排二十學分", session=session)
+        unavailable = self.run_agent("改成最多十五學分", session=session)
+        self.assertEqual(unavailable["revision"], fixed["revision"] + 1)
+        self.assertNotIn("target_credits", unavailable["preferences"])
+        self.assertEqual(unavailable["preferences"]["maximum"], 15)
+        self.assertEqual(unavailable["schedule"]["effective_minimum"], 16)
+        self.assertIn("LIMIT_INCOMPATIBLE", [issue["code"] for issue in unavailable["schedule"]["issues"]])
+        self.assertNotIn("projection", unavailable)
+        for question in ("改成十六至十八學分", "至少十六學分，最多十八學分"):
+            with self.subTest(question=question):
+                self.run_agent("安排二十學分", session=session)
+                restored = self.run_agent(question, session=session)
+                self.assertNotIn("target_credits", restored["preferences"])
+                self.assertEqual(restored["preferences"]["minimum"], 16)
+                self.assertEqual(restored["preferences"]["maximum"], 18)
+                self.assertEqual(restored["preferences"]["blocked"], fixed["preferences"]["blocked"])
+                self.assertTrue(restored["schedule"]["feasible"])
+                self.assertEqual(restored["schedule"]["credits"], 18)
+
+    def test_invalid_chinese_credit_limits_keep_the_previous_preferences(self):
+        session = self.session()
+        self.run_agent(session=session)
+        fixed = self.run_agent("安排二十學分", session=session)
+        for question in ("規劃四十一學分", "規劃二十至十八學分", "規劃一百二十學分課表"):
+            with self.subTest(question=question):
+                result = self.run_agent(question, session=session)
+                self.assertEqual(result["error"]["code"], "CREDIT_RANGE")
+                self.assertNotIn("schedule", result)
+                self.assertEqual(result["revision"], fixed["revision"])
+                self.assertEqual(result["preferences"], fixed["preferences"])
+
     def test_prerequisite_and_schedule_conflict_in_official_sections(self):
         cases = [("驗證 U3063", "PREREQUISITE"), ("驗證 U2287、U3270", "TIME_CONFLICT"),
                  ("驗證 U3269", "REVIEW_OFFERING"), ("驗證 U9999", "UNKNOWN_SECTION")]

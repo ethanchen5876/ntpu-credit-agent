@@ -4,6 +4,21 @@ from streamlit.testing.v1 import AppTest
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_full_question_uses_the_credit_target_clause(self):
+        app = AppTest.from_file("app.py").run(timeout=15)
+        for credits in (16, 20):
+            with self.subTest(credits=credits):
+                question = (f"我還缺哪些畢業要求？請規劃 115-1 的課表，{credits}學分，"
+                            "週五下午不要排課，優先安排缺少的必修。")
+                app.text_area[0].set_value(question)
+                app.button[0].click().run(timeout=15)
+                self.assertFalse(app.exception)
+                result = app.session_state["result"]
+                self.assertTrue(result["schedule"]["feasible"])
+                self.assertEqual(result["schedule"]["credits"], credits)
+                self.assertEqual(result["preferences"]["blocked"], ["週五 12:00–18:00"])
+                self.assertTrue(any(f"目標 {credits} 學分" in item.value for item in app.caption))
+
     def test_replanning_explains_the_validated_alternative(self):
         app = AppTest.from_file("app.py").run(timeout=15)
         app.text_area[0].set_value("規劃 24 學分，避開週一上午")
@@ -29,12 +44,13 @@ class InterfaceTests(unittest.TestCase):
         self.assertTrue(app.session_state["result"]["schedule"]["feasible"])
         self.assertEqual(app.metric[0].value, "40／132 學分")
         self.assertEqual(app.metric[2].value, "58 學分")
-        app.text_area[0].set_value("幫我規劃20學分的課表")
+        app.text_area[0].set_value("幫我規劃二十學分課表")
         app.button[0].click().run(timeout=15)
         self.assertFalse(app.exception)
         result = app.session_state["result"]
         self.assertTrue(result["schedule"]["feasible"])
         self.assertEqual(result["schedule"]["credits"], 20)
+        self.assertEqual(result["preferences"]["target_credits"], 20)
         self.assertEqual(app.tabs[0].label, "課表與開課")
         app.text_area[0].set_value("改成最多 15 學分")
         app.button[0].click().run(timeout=15)

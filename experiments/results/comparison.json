@@ -7,11 +7,11 @@
     "snapshot": "7c772f37b625abd600bbce29377ebd50e348dac8d0d5e5deac84a97bf0882fd6",
     "offerings": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
     "demo_transcript": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
-    "harness": "2c6f86637ae18cbd36a374ff27c5937be826823d7a3713cf398ab2116e8d2ba3"
+    "harness": "8d35ce159883981a544b31b8fe9d5c97ce0ae985bbe1d7c46d8e6dd50777e2b6"
   },
   "agent_hashes": {
     "baseline": "8e6456e2a7875760c2c8b14a6e63ce776bf5f9b81f88b45f6bfe0b813699c411",
-    "enhanced": "d9d5979322ff6315ce779e4bc30f8b707d3a86705cef7e37af7e12728cd776ce"
+    "enhanced": "88d0ee479ed432e7491eac86ce8e303c894554794917164d419d36f4ac710296"
   },
   "baseline": {
     "cases": 20,
@@ -21,8 +21,8 @@
     "reported_feasible": 3,
     "hard_valid": 3,
     "unsafe_feasible": 0,
-    "median_elapsed_ms": 0.95,
-    "p95_elapsed_ms": 2.66,
+    "median_elapsed_ms": 1.04,
+    "p95_elapsed_ms": 2.97,
     "llm_calls": 0,
     "replans": 0,
     "max_replans": 0
@@ -35,8 +35,8 @@
     "reported_feasible": 11,
     "hard_valid": 11,
     "unsafe_feasible": 0,
-    "median_elapsed_ms": 1.46,
-    "p95_elapsed_ms": 3.92,
+    "median_elapsed_ms": 1.2149999999999999,
+    "p95_elapsed_ms": 2.92,
     "llm_calls": 0,
     "replans": 10,
     "max_replans": 1
@@ -79,7 +79,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 6.56,
+        "elapsed_ms": 5.37,
         "replanning": null
       },
       "after": {
@@ -101,7 +101,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 9.04,
+        "elapsed_ms": 8.9,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -158,7 +158,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 1.89,
+        "elapsed_ms": 2.39,
         "replanning": null
       },
       "after": {
@@ -180,7 +180,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 3.92,
+        "elapsed_ms": 2.92,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -236,7 +236,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 2.66,
+        "elapsed_ms": 2.97,
         "replanning": null
       },
       "after": {
@@ -257,7 +257,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 3.37,
+        "elapsed_ms": 2.77,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -312,7 +312,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 2.06,
+        "elapsed_ms": 2.53,
         "replanning": null
       },
       "after": {
@@ -334,7 +334,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 3.43,
+        "elapsed_ms": 2.83,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -391,7 +391,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 1.9,
+        "elapsed_ms": 2.21,
         "replanning": null
       },
       "after": {
@@ -413,7 +413,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 3.15,
+        "elapsed_ms": 2.71,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -467,7 +467,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 0,
-        "elapsed_ms": 1.87,
+        "elapsed_ms": 1.8,
         "replanning": null
       },
       "after": {
@@ -487,7 +487,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 0,
-        "elapsed_ms": 3.05,
+        "elapsed_ms": 2.08,
         "replanning": null
       }
     },
@@ -515,7 +515,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 0,
-        "elapsed_ms": 2.05,
+        "elapsed_ms": 2.03,
         "replanning": null
       },
       "after": {
@@ -536,7 +536,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 0,
-        "elapsed_ms": 2.63,
+        "elapsed_ms": 2.38,
         "replanning": null
       }
     },
@@ -564,7 +564,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 1.7,
+        "elapsed_ms": 1.85,
         "replanning": null
       },
       "after": {
@@ -585,7 +585,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 2.33,
+        "elapsed_ms": 2.07,
         "replanning": null
       }
     },
@@ -610,7 +610,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 1.69,
+        "elapsed_ms": 1.92,
         "replanning": null
       },
       "after": {
@@ -628,7 +628,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 2.55,
+        "elapsed_ms": 2.79,
         "replanning": null
       }
     },
@@ -652,7 +652,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 1.43,
+        "elapsed_ms": 1.58,
         "replanning": null
       },
       "after": {
@@ -669,7 +669,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 2.01,
+        "elapsed_ms": 1.63,
         "replanning": null
       }
     },
@@ -688,7 +688,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.4,
+        "elapsed_ms": 0.46,
         "replanning": null
       },
       "after": {
@@ -700,7 +700,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.63,
+        "elapsed_ms": 0.47,
         "replanning": null
       }
     },
@@ -719,7 +719,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.15,
+        "elapsed_ms": 0.17,
         "replanning": null
       },
       "after": {
@@ -731,7 +731,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.21,
+        "elapsed_ms": 0.18,
         "replanning": null
       }
     },
@@ -750,7 +750,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.07,
+        "elapsed_ms": 0.14,
         "replanning": null
       },
       "after": {
@@ -781,7 +781,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.16,
+        "elapsed_ms": 0.2,
         "replanning": null
       },
       "after": {
@@ -793,7 +793,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.25,
+        "elapsed_ms": 0.22,
         "replanning": null
       }
     },
@@ -816,7 +816,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.36,
+        "elapsed_ms": 0.4,
         "replanning": null
       },
       "after": {
@@ -832,7 +832,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 0.91,
+        "elapsed_ms": 0.58,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -869,7 +869,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.47,
+        "elapsed_ms": 0.36,
         "replanning": null
       },
       "after": {
@@ -885,7 +885,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 0.62,
+        "elapsed_ms": 0.55,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -922,7 +922,7 @@
         "passed": false,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.38,
+        "elapsed_ms": 0.48,
         "replanning": null
       },
       "after": {
@@ -938,7 +938,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 1,
-        "elapsed_ms": 0.76,
+        "elapsed_ms": 0.8,
         "replanning": {
           "status": "recovered",
           "candidate_sections": [
@@ -975,7 +975,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 0,
-        "elapsed_ms": 0.42,
+        "elapsed_ms": 0.5,
         "replanning": null
       },
       "after": {
@@ -991,7 +991,7 @@
         "passed": true,
         "hard_valid": true,
         "replans": 0,
-        "elapsed_ms": 0.45,
+        "elapsed_ms": 0.5,
         "replanning": null
       }
     },
@@ -1014,7 +1014,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.46,
+        "elapsed_ms": 0.34,
         "replanning": null
       },
       "after": {
@@ -1030,7 +1030,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 1,
-        "elapsed_ms": 0.44,
+        "elapsed_ms": 0.51,
         "replanning": {
           "status": "search_exhausted",
           "candidate_sections": [],
@@ -1063,7 +1063,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 0,
-        "elapsed_ms": 0.41,
+        "elapsed_ms": 0.36,
         "replanning": null
       },
       "after": {
@@ -1079,7 +1079,7 @@
         "passed": true,
         "hard_valid": null,
         "replans": 1,
-        "elapsed_ms": 0.48,
+        "elapsed_ms": 0.61,
         "replanning": {
           "status": "search_exhausted",
           "candidate_sections": [],

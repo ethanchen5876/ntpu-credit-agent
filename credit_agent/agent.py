@@ -33,11 +33,22 @@ INTENT_TERMS = {
 }
 INTENT_NAMES = {"audit": "學分檢核", "rules": "規章查詢", "courses": "開課查詢",
                 "plan": "排課", "validate": "驗證指定課表"}
-CREDIT_AMOUNT = r"(-?\d+(?:\.\d{1,2})?)"
+CREDIT_DIGITS = dict(zip("零一二三四五六七八九", range(10), strict=True)) | {"〇": 0, "兩": 2}
+CREDIT_SHORT_TENS = {"廿": 20, "卅": 30, "卌": 40}
+CREDIT_CHARACTERS = "".join(CREDIT_DIGITS) + "十廿卅卌百千萬億點負"
+ARABIC_AMOUNT = r"-?\d+(?:\.\d{1,2})?"
+CREDIT_AMOUNT = rf"({ARABIC_AMOUNT}|-?[{CREDIT_CHARACTERS}]+)"
+CREDIT_BOUNDARY = rf"(?<![\d.{CREDIT_CHARACTERS}])"
+EXACT_CREDIT_CLAUSE = re.compile(
+    rf"(?:^|[,;:])(?:恰好|剛好|正好|目標(?:為|是)?)?{CREDIT_AMOUNT}學分(?=$|[,;:])"
+)
 DAY = r"(?:週|周|星期|禮拜)([一二三四五六日天1-7])(上午|早上|下午|晚上|全天)?"
 AVOID = r"(?:不要排課|不要排|不排課|不排|避開|禁排)"
 DAY_WINDOWS = {"上午": (0, 720), "早上": (0, 720), "下午": (720, 1080),
                "晚上": (1080, 1440), "全天": (0, 1440), "": (0, 1440)}
+SECTION = r"[a-z]\d{4}"
+SECTION_LIST = rf"{SECTION}(?:(?:、|,|和|及|與)?{SECTION})*"
+PIN = re.compile(rf"(?:保留|必選|固定)(?:班別)?[:]?({SECTION_LIST})(?![a-z0-9])")
 
 
 @dataclass
@@ -50,12 +61,38 @@ class Session:
     recent: deque = field(default_factory=lambda: deque(maxlen=5))
 
 
+def credit_number(value: str) -> Decimal:
+    if re.fullmatch(ARABIC_AMOUNT, value):
+        return Decimal(value)
+
+    negative = value.startswith(("負", "-"))
+    whole, point, fraction = (value[1:] if negative else value).partition("點")
+    tens = re.fullmatch(r"([一二兩三四五六七八九]?)十([一二兩三四五六七八九]?)", whole)
+    if whole and all(digit in CREDIT_DIGITS for digit in whole):
+        integer = "".join(str(CREDIT_DIGITS[digit]) for digit in whole)
+    elif tens:
+        integer = str(10 * CREDIT_DIGITS.get(tens[1], 1) + CREDIT_DIGITS.get(tens[2], 0))
+    elif whole[:1] in CREDIT_SHORT_TENS and whole[1:] in ("", *CREDIT_DIGITS):
+        integer = str(CREDIT_SHORT_TENS[whole[0]] + CREDIT_DIGITS.get(whole[1:], 0))
+    else:
+        raise InputError("CREDIT_RANGE", "學分限制需介於 0 至 40，請確認數字。",
+                         "例如「規劃二十學分」或「十六至十八學分」。")
+
+    sign = "-" if negative else ""
+    if not point:
+        return Decimal(sign + integer)
+    if not 1 <= len(fraction) <= 2 or any(digit not in CREDIT_DIGITS for digit in fraction):
+        raise InputError("CREDIT_RANGE", "學分小數最多可輸入兩位。", "例如「二十點五學分」。")
+    decimal_digits = "".join(str(CREDIT_DIGITS[digit]) for digit in fraction)
+    return Decimal(f"{sign}{integer}.{decimal_digits}")
+
+
 def preference_update(text: str, previous: Preferences) -> tuple[Preferences, bool]:
-    bounds = re.search(r"(?<![\d.])" + CREDIT_AMOUNT + r"(?:至|到|~|–|—|-)" + CREDIT_AMOUNT + r"學分", text)
+    bounds = re.search(CREDIT_BOUNDARY + CREDIT_AMOUNT + r"(?:至|到|~|–|—|-)" + CREDIT_AMOUNT + r"學分", text)
     lower = re.search(r"(?:至少|最少|下限(?:為|改成|改為)?)" + CREDIT_AMOUNT + r"學分", text)
     upper = re.search(r"(?:最多|至多|不超過|上限(?:為|改成|改為)?)" + CREDIT_AMOUNT + r"學分", text)
-    minimum = Decimal(lower[1]) if lower else Decimal(bounds[1]) if bounds else previous.minimum
-    maximum = Decimal(upper[1]) if upper else Decimal(bounds[2]) if bounds else previous.maximum
+    minimum = credit_number(lower[1]) if lower else credit_number(bounds[1]) if bounds else previous.minimum
+    maximum = credit_number(upper[1]) if upper else credit_number(bounds[2]) if bounds else previous.maximum
     has_range_change = bool(bounds or lower or upper)
     target = previous.target_credits
     exact = None
@@ -63,20 +100,38 @@ def preference_update(text: str, previous: Preferences) -> tuple[Preferences, bo
         target = None
     else:
         exact = (
-            re.search(r"(?:規劃|安排|排出?|想修|要修|改成|改為|調整成|調整為)(?:一份|一個)?"
+            re.search(r"(?:規劃|安排|排出?|想修|要修|希望修|改成|改為|調整成|調整為|課表|目標(?:為|是)?)(?:一份|一個)?"
                       + CREDIT_AMOUNT + r"學分", text)
-            or re.search(r"(?<![\d.-])" + CREDIT_AMOUNT + r"學分(?:的)?課表", text)
+            or re.search(rf"(?<![\d.\-大第{CREDIT_CHARACTERS}])" + CREDIT_AMOUNT + r"學分(?:的)?課表", text)
             or re.fullmatch(CREDIT_AMOUNT + r"學分[。！？!?]?", text)
         )
+        if exact is None:
+            for sentence in re.split(r"[。!?]", text):
+                if any(term in sentence for term in INTENT_TERMS["plan"]):
+                    exact = EXACT_CREDIT_CLAUSE.search(sentence)
+                    if exact:
+                        break
         if exact:
-            target = Decimal(exact[1])
+            target = credit_number(exact[1])
+    if any(term in text for term in INTENT_TERMS["plan"]) or changed_credit_only(text):
+        # Never silently reuse an old credit limit when a new amount is ambiguous.
+        amounts = re.sub(r"(?:已修|取得|已採計|已通過)(?:總計|共)?[,：:]?" + CREDIT_AMOUNT + "學分", "", text)
+        amounts = re.sub(CREDIT_BOUNDARY + CREDIT_AMOUNT + r"(?:至|到|~|–|—|-)" + CREDIT_AMOUNT + "學分",
+                         "", amounts)
+        other = re.findall(CREDIT_AMOUNT + "學分", amounts)
+        if (len(other) > int(bool(lower)) + int(bool(upper)) + int(bool(exact))
+                or (bounds and (lower or upper))
+                or re.search(r"[\d一二三四五六七八九十](?:或|、|/)" + CREDIT_AMOUNT + "學分", text)):
+            raise InputError("CREDIT_AMBIGUOUS", "無法確認唯一的學分目標。",
+                             "請指定「規劃 20 學分」或「規劃 16 至 20 學分」，也可以使用快速試排。")
     if not 0 <= minimum <= maximum <= 40 or (target is not None and not 0 <= target <= 40):
         raise InputError("CREDIT_RANGE", "學分限制需介於 0 至 40，且下限不能大於上限。",
                          "請重述學分條件，例如「規劃 20 學分」或「16 至 18 學分」。")
 
     clear = "取消避開時段" in text or "清除避開時段" in text
-    matches = re.findall(AVOID + DAY + "|" + DAY + AVOID, text)
-    if re.search(AVOID, text) and not matches and not clear:
+    avoid_text = text.replace("取消避開時段", "").replace("清除避開時段", "")
+    matches = re.findall(AVOID + DAY + "|" + DAY + AVOID, avoid_text)
+    if len(re.findall(AVOID, avoid_text)) != len(matches) or (clear and matches):
         raise InputError("CONSTRAINT_UNSUPPORTED", "目前無法確認你要避開的時段。",
                          "請使用「避開週五下午」或「星期三不要排課」這類句型。")
     slots = []
@@ -90,10 +145,27 @@ def preference_update(text: str, previous: Preferences) -> tuple[Preferences, bo
     priority_change = bool(re.search(r"優先(?:安排)?(?:缺少的)?必修", text))
     if priority_change:
         priority = "不優先" not in text
-    updated = replace(previous, minimum=minimum, maximum=maximum,
+    pinned = previous.pinned
+    unpin = "清除保留班別" in text or "取消保留班別" in text
+    pin_text = text.replace("清除保留班別", "").replace("取消保留班別", "")
+    pin_groups = PIN.findall(pin_text)
+    if (len(re.findall("保留|必選|固定", pin_text)) != len(pin_groups) or (pin_groups and unpin)
+            or (pin_groups and re.search(r"[、,和及與][a-z]\d", PIN.sub("", pin_text)))):
+        raise InputError("PIN_FORMAT", "請指定要保留的班別流水號。",
+                         "例如「保留 U2287、U2296」或「清除保留班別」。")
+    if unpin:
+        pinned = ()
+    elif pin_groups:
+        pinned = tuple(dict.fromkeys(key.upper() for group in pin_groups for key in re.findall(SECTION, group)))
+    updated = replace(previous, minimum=minimum, maximum=maximum, pinned=pinned,
                       blocked=() if clear else tuple(slots) if matches else previous.blocked,
                       prioritize_required=priority, target_credits=target)
-    return updated, bool(has_range_change or exact or matches or clear or priority_change)
+    return updated, bool(has_range_change or exact or matches or clear or priority_change or pin_groups or unpin)
+
+
+def changed_credit_only(text: str) -> bool:
+    return bool(re.match(r"(?:改成|改為|調整成|調整為|目標)", text) or re.fullmatch(
+        rf"(?:{CREDIT_AMOUNT}(?:學分)?(?:或|、|/))?{CREDIT_AMOUNT}學分[。!?]?", text))
 
 
 def input_hash(question: str, session: Session, transcript: bytes | None, offerings: bytes | None) -> str:
@@ -108,6 +180,7 @@ def input_hash(question: str, session: Session, transcript: bytes | None, offeri
 class Run:
     def __init__(self, result: dict):
         self.result = result
+        self.deadline = time.monotonic() + 60
 
     def step(self, event: str, message: str, **payload) -> None:
         self.result["trace"].append({"step": len(self.result["trace"]) + 1, "event": event,
@@ -117,7 +190,11 @@ class Run:
         self.step("tool_call", name, arguments=arguments)
         started = time.perf_counter()
         try:
+            if time.monotonic() >= self.deadline:
+                raise InputError("TIME_BUDGET", "已達單題時間上限。", "縮小輸入後重新執行。")
             value = function()
+            if time.monotonic() >= self.deadline:
+                raise InputError("TIME_BUDGET", "工具執行逾時。", "縮小輸入後重新執行。")
         except InputError as error:
             self.step("observation", name, status="error", error=error.details(),
                       elapsed_ms=round((time.perf_counter() - started) * 1000, 2))
@@ -156,7 +233,7 @@ class Agent:
         result["elapsed_ms"] = round((time.perf_counter() - started) * 1000, 2)
         summary = {key: result[key] for key in ("run_id", "created_at", "rule_version", "term",
                                                "input_sha256", "status", "elapsed_ms", "llm_calls")}
-        summary.update(task=result.get("task"), revision=session.revision,
+        summary.update(task=result.get("task"), revision=session.revision, agent_version=__version__,
                        error_code=result.get("error", {}).get("code"))
         session.recent.append(summary)
         if self.database is not None:
@@ -178,10 +255,16 @@ class Agent:
                          lambda value: {"version": value.version, "course_count": len(value.catalog)})
         text = normalized(question)
         preferences, changed = preference_update(text, session.preferences)
-        section_ids = list(dict.fromkeys(re.findall(r"(?<![a-z0-9])[a-z]\d{4}(?![a-z0-9])", text)))
-        section_ids = [value.upper() for value in section_ids]
+        separated = re.sub(r"(?i)([a-z]\d{4})\s+(?=[a-z]\d{4})", r"\1、", question)
+        section_ids = list(dict.fromkeys(value.upper() for value in re.findall(
+            rf"(?<![a-z0-9]){SECTION}(?![a-z0-9])", normalized(separated))))
         task = self._route(session, text, changed, section_ids)
         result["task"] = task
+        if task in {"courses", "plan", "validate"}:
+            self._check_term(text)
+        if task == "plan" and set(section_ids) - set(preferences.pinned):
+            raise InputError("PIN_FORMAT", "請說明要保留或驗證哪些班別。",
+                             "例如「規劃 20 學分，保留 U2287」或「驗證 U2287、U2296」。")
         old_revision = session.revision
         if preferences != session.preferences:
             session.preferences = preferences
@@ -189,8 +272,6 @@ class Agent:
         run.step("decision", f"執行{INTENT_NAMES[task]}工作流", task=task,
                  previous_revision=old_revision, revision=session.revision,
                  invalidated_previous_schedule=old_revision != session.revision)
-        if task in {"courses", "plan", "validate"}:
-            self._check_term(text)
         defaults = (rules.total_rule_id, "GEN-DIM") if task == "rules" else (rules.total_rule_id,)
         if task in {"plan", "validate"}:
             defaults += ("ENROLL-MIN", "PREREQ-DATA", "PREREQ-AI")
@@ -223,7 +304,7 @@ class Agent:
         if task == "courses":
             found = [item for item in enrolled.values()
                      if item.section_id in section_ids or normalized(rules.catalog[item.course_id].title) in text]
-            if not found and section_ids:
+            if set(section_ids) - enrolled.keys():
                 raise InputError("UNKNOWN_SECTION", "查無指定流水號。",
                                  "請核對 115-1 的開課清單。")
             result["courses"] = [{"section_id": item.section_id, "course_id": item.course_id,
@@ -233,12 +314,27 @@ class Agent:
                                  for item in (found or list(enrolled.values()))]
             result["message"] = f"{self.snapshot.term} 開課清單有 {len(result['courses'])} 筆符合顯示條件。"
             return
+        def validate(ids: list[str]) -> dict:
+            return run.tool("validate_schedule", {"section_ids": ids, **preferences.summary()},
+                            lambda: validate_schedule(ids, enrolled, rules, session.profile, audit, preferences),
+                            lambda value: {"feasible": value["feasible"], "credits": value["credits"],
+                                           "issues": [item["code"] for item in value["issues"]]})
+
         if task == "validate":
             selected = section_ids or (session.last_sections if changed else [])
             if not selected:
                 raise InputError("SECTIONS_REQUIRED", "驗證課表需要開課流水號。",
                                  "例如「驗證 U2287、U2345」。")
         else:
+            if preferences.pinned:
+                run.step("decision", "先驗證保留班別，只允許尚待補足學分的組合進入試排")
+                fixed = validate(list(preferences.pinned))
+                if any(issue["code"] != "CREDIT_MIN" for issue in fixed["issues"]):
+                    session.last_task, session.last_sections = task, []
+                    result.update(status="blocked_schedule", schedule=fixed,
+                                  message="保留班別未通過驗證。請調整班別或條件後再試排。")
+                    run.step("decision", "保留班別與限制互斥，停止試排，保留原始選擇")
+                    return
             run.step("decision", "已取得學分缺額，搜尋同學期班別並套用先修與時段條件")
             available, excluded = run.tool(
                 "find_offerings", {"sections": len(enrolled), **preferences.summary()},
@@ -253,12 +349,6 @@ class Agent:
                 lambda value: {"section_ids": value[0], "skipped_conflicts": len(value[1])},
             )
             result["excluded"] = excluded + skipped
-        def validate(ids: list[str]) -> dict:
-            return run.tool("validate_schedule", {"section_ids": ids, **preferences.summary()},
-                            lambda: validate_schedule(ids, enrolled, rules, session.profile, audit, preferences),
-                            lambda value: {"feasible": value["feasible"], "credits": value["credits"],
-                                           "issues": [item["code"] for item in value["issues"]]})
-
         run.step("decision", "用獨立檢查重新驗證整份課表")
         schedule = validate(selected)
         if task == "plan" and {issue["code"] for issue in schedule["issues"]} == {"CREDIT_MIN"}:
@@ -317,6 +407,8 @@ class Agent:
         signals = {task: any(word in text for word in words) for task, words in INTENT_TERMS.items()}
         if text.startswith("驗證") or (sections and signals["validate"]):
             return "validate"
+        if any(word in text for word in ("保留", "必選", "固定")):
+            return "plan"
         if changed and not signals["plan"] and not signals["validate"] and session.last_task:
             return session.last_task
         if signals["plan"] and not (signals["courses"] and not changed and not signals["audit"]):

@@ -9,7 +9,10 @@ import streamlit as st
 from pydantic import ValidationError
 
 from credit_agent.agent import Agent, Session
-from credit_agent.data import DATA_DIR, MAX_TRANSCRIPT_ROWS, Profile, TranscriptRow, dump_json, transcript_csv
+from credit_agent.data import (
+    DATA_DIR, DAY_NAMES, MAX_TRANSCRIPT_ROWS, InputError, Profile, TranscriptRow,
+    dump_json, import_offerings, transcript_csv,
+)
 from credit_agent.reports import EVIDENCE_LABELS, export_payloads
 from credit_agent.timetable import timetable_html
 from credit_agent.__main__ import DEMO_QUESTION
@@ -152,17 +155,17 @@ def audit_panel(audit: dict, projection: dict | None) -> None:
 
 def schedule_panel(result: dict) -> None:
     if result.get("courses"):
-        st.dataframe([{"流水號": c["section_id"], "課程": c["title"], "班別": c["class_name"],
+        st.dataframe([{"流水號": c["section_id"], "課程": c["title"], "學分": str(c["credits"]), "班別": c["class_name"],
                        "時段": "、".join(c["meetings"]) or "待確認",
                        "備註": c["review"]} for c in result["courses"]],
                      hide_index=True, use_container_width=True)
     schedule = result.get("schedule")
     if not schedule:
         return
-    if schedule["feasible"]:
-        st.success(f"課表通過已載明條件，共 {schedule['credits']} 學分")
-    else:
+    if not schedule["feasible"]:
         st.warning(f"草案未通過，共 {schedule['credits']} 學分")
+        for issue in schedule["issues"]:
+            st.text(f"{issue['code']}｜{issue['message']} {issue['remedy']}")
     preferences = result["preferences"]
     target = preferences.get("target_credits")
     credit_condition = (f"目標 {target} 學分｜校方下限 {schedule['official_minimum']}"
@@ -170,6 +173,8 @@ def schedule_panel(result: dict) -> None:
                         f"適用下限 {schedule['effective_minimum']}｜設定上限 {preferences['maximum']}")
     st.caption(f"{credit_condition}｜條件版本 {result['revision']}｜"
                f"{'、'.join(preferences['blocked']) or '未設定避開時段'}")
+    if preferences.get("pinned"):
+        st.caption("保留班別　" + "、".join(preferences["pinned"]) + "　輸入「清除保留班別」可解除。")
     if replan := result.get("replanning"):
         if replan["status"] == "recovered":
             st.info(f"初稿為 {replan['baseline_credits']} 學分。重新組合班別後，"
@@ -195,8 +200,6 @@ def schedule_panel(result: dict) -> None:
         with st.expander("班別明細"):
             st.dataframe(rows, column_config={"課程大綱": st.column_config.LinkColumn(display_text="校方大綱")},
                          hide_index=True, use_container_width=True)
-    for issue in schedule["issues"]:
-        st.write(f"{issue['code']}｜{issue['message']} {issue['remedy']}")
     if result.get("excluded"):
         with st.expander("班別排除原因"):
             st.dataframe([{"流水號": "、".join(i["sections"]), "檢查": i["code"], "原因": i["message"]}
@@ -230,7 +233,9 @@ def sources_panel(result: dict) -> None:
     sources = {r["rule_id"]: r for r in result["rules"]}
     if "audit" in result:
         audit = result["audit"]
-        for entry in [audit["core"]] + audit["categories"] + audit["evidence"] + audit["missing_required"] + audit["pending"]:
+        for entry in ([audit["core"], audit["combined_cap"]] + audit["categories"] + audit["evidence"]
+                      + audit["missing_required"] + audit["pending"] + audit["detail"]
+                      + result.get("schedule", {}).get("classes", [])):
             source = entry["source"]
             sources.setdefault(source["rule_id"], source)
     st.caption(f"課規版本　{result['rule_version']}")
@@ -250,6 +255,36 @@ def trace_panel(result: dict, session: Session) -> None:
         st.json(dump_json(result["trace"]))
     with st.expander("本次會話最近五輪"):
         st.dataframe(list(session.recent), hide_index=True, use_container_width=True)
+
+
+def quick_plan(agent: Agent, offerings: bytes | None, key: str) -> str | None:
+    """Explicit form values replace the previous constraints, including empty lists."""
+    with st.expander("快速試排｜指定學分、保留班別與避開時段"):
+        try:
+            sections = import_offerings(agent.public_offerings if offerings is None else offerings,
+                                        agent.rules, agent.snapshot.term)
+        except InputError as exc:
+            st.error(f"{exc.code}｜{exc.message} {exc.remedy}")
+            return None
+        st.caption("這份表單會取代上一輪的排課條件。保留班別的學分已包含在目標內。")
+        with st.form("quick" + key):
+            left, right = st.columns([1, 3])
+            amount = left.number_input("目標學分", 1, 40, 18, key="amount" + key)
+            pinned = right.multiselect(
+                "保留班別", [code for code in sections if len(code) == 5 and code[0].isalpha()
+                         and code[0].isascii() and code[1:].isdigit()],
+                format_func=lambda code: f"{code}　{agent.rules.catalog[sections[code].course_id].title}",
+                placeholder="輸入課名或流水號，可複選", key="pinned" + key,
+            )
+            windows = st.multiselect("避開時段", [f"週{day}{part}" for day in DAY_NAMES
+                                               for part in ("全天", "上午", "下午", "晚上")],
+                                     placeholder="未選取時不限制時段", key="windows" + key)
+            priority = st.checkbox("優先安排缺少的必修", value=True, key="priority" + key)
+            if st.form_submit_button("依條件試排"):
+                return "，".join([f"規劃 {amount} 學分", "保留 " + "、".join(pinned) if pinned else "清除保留班別",
+                                   *([f"避開{window}" for window in windows] or ["清除避開時段"]),
+                                   "優先必修" if priority else "不優先必修"])
+    return None
 
 
 def main() -> None:
@@ -310,10 +345,16 @@ def main() -> None:
                                 placeholder="例如「我還缺哪些畢業要求？」或「幫我規劃 20 學分的課表」",
                                 max_chars=600, height=100, key=f"question{generation}")
         submitted = st.form_submit_button("執行", type="primary")
+    quick = quick_plan(agent, offerings, fingerprint + str(generation))
+    if quick:
+        question, submitted = quick, True
     if submitted:
         with st.spinner("執行課規與工具檢核"):
             st.session_state["result"] = agent.run(session, question, transcript, offerings)
+            st.session_state["form_query"] = quick
     if st.session_state["result"] is not None:
+        if st.session_state.get("form_query"):
+            st.caption("本次使用快速試排　" + st.session_state["form_query"])
         result_panels(st.session_state["result"], session)
 
 

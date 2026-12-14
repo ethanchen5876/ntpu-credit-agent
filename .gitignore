@@ -4,5 +4,9 @@ __pycache__/
 .env
 *.sqlite*
 exports/
-/documents/assignment-*-report.pdf
+*.pdf
+*.docx
+*.zip
+*-report.md
+comparison.md
 /replay/

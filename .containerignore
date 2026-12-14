@@ -7,3 +7,6 @@ README.md
 exports
 experiments
 replay
+*.pdf
+*.docx
+*.zip

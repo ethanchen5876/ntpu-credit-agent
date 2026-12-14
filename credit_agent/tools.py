@@ -153,6 +153,7 @@ class Preferences:
     blocked: tuple[Slot, ...] = ()
     prioritize_required: bool = True
     target_credits: Decimal | None = None
+    pinned: tuple[str, ...] = ()
 
     @property
     def credit_range(self) -> tuple[Decimal, Decimal]:
@@ -167,6 +168,8 @@ class Preferences:
                   "prioritize_required": self.prioritize_required}
         if self.target_credits is not None:
             result["target_credits"] = self.target_credits
+        if self.pinned:
+            result["pinned"] = list(self.pinned)
         return result
 
 
@@ -274,13 +277,23 @@ def _rank_credit_candidates(available: list[Offering], rules: RuleSet, audit: Au
     ))
 
 
+def _split_candidates(available, rules, audit, preferences):
+    """Seed both planners with the same validated, immutable set of sections."""
+    by_id = {item.section_id: item for item in available}
+    fixed = [by_id[key] for key in preferences.pinned]
+    taken = {item.course_id for item in fixed}
+    remaining = [item for item in available if item.course_id not in taken
+                 and not any(conflicts(base, item, rules.catalog) for base in fixed)]
+    total = sum((rules.catalog[item.course_id].credits for item in fixed), ZERO)
+    return fixed, total, _rank_credit_candidates(remaining, rules, audit, preferences)
+
+
 def draft_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
                    preferences: Preferences) -> tuple[list[str], list[dict]]:
-    """Produce the original greedy draft."""
-    ranked = _rank_credit_candidates(available, rules, audit, preferences)
+    """Complete the fixed sections with a ranked greedy draft."""
+    selected, total, ranked = _split_candidates(available, rules, audit, preferences)
     catalog = rules.catalog
-    selected, skipped, seen = [], [], set()
-    total = ZERO
+    skipped, seen = [], {item.course_id for item in selected}
     minimum, maximum = preferences.credit_range
     possible_totals = _remaining_credit_totals(ranked, catalog, maximum) if minimum == maximum else None
     for index, item in enumerate(ranked):
@@ -322,7 +335,7 @@ def replan_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
                     preferences: Preferences, effective_minimum: Decimal, *,
                     node_limit: int = REPLAN_NODE_LIMIT) -> ReplanSearch:
     """Try alternative eligible combinations within a deterministic search budget."""
-    ranked = _rank_credit_candidates(available, rules, audit, preferences)
+    fixed, initial, ranked = _split_candidates(available, rules, audit, preferences)
     catalog = rules.catalog
     _, maximum = preferences.credit_range
     suffix_totals = _remaining_credit_totals(ranked, catalog, maximum)
@@ -342,7 +355,7 @@ def replan_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
             return None
         visited_nodes += 1
         if total >= effective_minimum:
-            return tuple(ranked[i].section_id for i in selected)
+            return tuple(item.section_id for item in fixed) + tuple(ranked[i].section_id for i in selected)
         if index == len(ranked):
             return None
         # Suffix totals ignore time conflicts and prior selections, so they are a safe pruning bound.
@@ -363,7 +376,7 @@ def replan_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
                 return candidate
         return visit(index + 1, total)
 
-    candidate = visit(0, ZERO)
+    candidate = visit(0, initial)
     status = "found" if candidate is not None else "node_limit" if limit_reached else "search_exhausted"
     return ReplanSearch(status, candidate, visited_nodes, node_limit)
 
@@ -371,6 +384,10 @@ def replan_schedule(available: list[Offering], rules: RuleSet, audit: Audit,
 def validate_schedule(ids: list[str], offerings: dict[str, Offering], rules: RuleSet,
                       profile: Profile, audit: Audit, preferences: Preferences) -> dict:
     issues, selected, seen = [], [], set()
+    absent = tuple(key for key in preferences.pinned if key not in ids)
+    if absent:
+        issues.append(finding("PIN_MISSING", "缺少指定保留的班別 " + "、".join(absent) + "。",
+                              "加入指定班別，或輸入「清除保留班別」再試。", absent))
     for section in ids:
         item = offerings.get(section)
         if item is None:

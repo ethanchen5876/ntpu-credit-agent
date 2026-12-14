@@ -40,7 +40,7 @@ def compare(before, after):
 
 def markdown(result):
     before, after = result["baseline"], result["enhanced"]
-    lines = ["# 配對實驗結果", "", "| 指標 | 作業二基準 | 作業三改進 |", "| --- | ---: | ---: |"]
+    lines = ["# 配對實驗結果", "", "| 指標 | 作業二基準 | 期末版 |", "| --- | ---: | ---: |"]
     for label, value, total in (("整體預期一致", "passed", "cases"),
                                 ("已知有解案例成功", "feasible_success", "known_feasible"),
                                 ("回報可行方案通過獨立檢查", "hard_valid", "reported_feasible")):

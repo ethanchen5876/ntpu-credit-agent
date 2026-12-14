@@ -1,9 +1,14 @@
 test_adjacent_odd_even_unknown_weeks (test_agent.AgentTests.test_adjacent_odd_even_unknown_weeks) ... ok
+test_chinese_credit_ranges_apply_existing_official_minimum (test_agent.AgentTests.test_chinese_credit_ranges_apply_existing_official_minimum) ... ok
+test_chinese_exact_credit_request_keeps_previous_blocked_time (test_agent.AgentTests.test_chinese_exact_credit_request_keeps_previous_blocked_time) ... ok
+test_completed_credit_mention_does_not_set_scheduling_target (test_agent.AgentTests.test_completed_credit_mention_does_not_set_scheduling_target) ... ok
 test_credit_floor_invalidates_previous_projection (test_agent.AgentTests.test_credit_floor_invalidates_previous_projection) ... ok
 test_english_same_term_and_full_year_evidence (test_agent.AgentTests.test_english_same_term_and_full_year_evidence) ... ok
+test_exact_credit_clause_in_complete_planning_request (test_agent.AgentTests.test_exact_credit_clause_in_complete_planning_request) ... ok
 test_exact_credit_request_and_follow_up_range (test_agent.AgentTests.test_exact_credit_request_and_follow_up_range) ... ok
 test_export_and_sqlite_keep_only_summary_in_log (test_agent.AgentTests.test_export_and_sqlite_keep_only_summary_in_log) ... ok
 test_general_education_credits_and_dimensions_are_independent (test_agent.AgentTests.test_general_education_credits_and_dimensions_are_independent) ... ok
+test_invalid_chinese_credit_limits_keep_the_previous_preferences (test_agent.AgentTests.test_invalid_chinese_credit_limits_keep_the_previous_preferences) ... ok
 test_invalid_csv_is_actionable (test_agent.AgentTests.test_invalid_csv_is_actionable) ... ok
 test_known_terms_at_two_schedule_endpoints (test_agent.AgentTests.test_known_terms_at_two_schedule_endpoints) ... ok
 test_learning_gate_and_retrieval_source (test_agent.AgentTests.test_learning_gate_and_retrieval_source) ... ok
@@ -18,11 +23,26 @@ test_real_snapshot_and_credit_total (test_agent.AgentTests.test_real_snapshot_an
 test_shared_limit_and_common_sublimit (test_agent.AgentTests.test_shared_limit_and_common_sublimit) ... ok
 test_total_met_but_required_course_missing (test_agent.AgentTests.test_total_met_but_required_course_missing) ... ok
 test_transcript_deduplicates_and_gates_transfer (test_agent.AgentTests.test_transcript_deduplicates_and_gates_transfer) ... ok
-test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-03 08:53:03.022 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-14 11:24:28.502 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-03 08:53:03.572 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_full_question_uses_the_credit_target_clause (test_app.InterfaceTests.test_full_question_uses_the_credit_target_clause) ... 2026-12-14 11:24:29.311 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-03 08:53:03.774 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-14 11:24:29.414 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-14 11:24:29.655 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_budget_checked_after_tool (test_final.FinalTests.test_budget_checked_after_tool) ... ok
+test_clear_pin_and_followup (test_final.FinalTests.test_clear_pin_and_followup) ... ok
+test_input_size_boundaries (test_final.FinalTests.test_input_size_boundaries) ... ok
+test_invalid_constraint_preserves_state (test_final.FinalTests.test_invalid_constraint_preserves_state) ... ok
+test_pin_survives_replan_and_export (test_final.FinalTests.test_pin_survives_replan_and_export) ... ok
+test_pins_never_removed_to_meet_goal (test_final.FinalTests.test_pins_never_removed_to_meet_goal) ... ok
+test_second_validation_checks_pins (test_final.FinalTests.test_second_validation_checks_pins) ... ok
+test_session_and_sqlite_isolation (test_final.FinalTests.test_session_and_sqlite_isolation) ... ok
+test_ui_idle_timeout (test_final.FinalTests.test_ui_idle_timeout) ... 2026-12-14 11:24:29.780 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 11:24:29.845 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_ui_quick_form_and_clear (test_final.FinalTests.test_ui_quick_form_and_clear) ... 2026-12-14 11:24:29.870 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_candidate_rejected_by_independent_validator (test_replan.ReplanTests.test_candidate_rejected_by_independent_validator) ... ok
 test_credit_range_swaps_section_without_duplicating_course (test_replan.ReplanTests.test_credit_range_swaps_section_without_duplicating_course) ... ok
@@ -40,6 +60,6 @@ test_standard_rows_render_five_days_and_keep_multiple_periods (test_timetable.Ti
 test_weekend_meetings_appear_separately_with_time_and_weeks (test_timetable.TimetableTests.test_weekend_meetings_appear_separately_with_time_and_weeks) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.869s
+Ran 53 tests in 1.663s
 
 OK

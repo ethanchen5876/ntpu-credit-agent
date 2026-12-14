@@ -60,10 +60,18 @@ def markdown_report(result: dict) -> str:
                   f"{'、'.join(c['meetings']) or '待確認'} |" for c in result["courses"]]
     if "schedule" in result:
         schedule = result["schedule"]
+        prefs = result["preferences"]
         verdict = "通過已載明條件" if schedule["feasible"] else "草案未通過"
         lines += ["", "## 課表驗證", "",
                   f"**{verdict}**｜{schedule['credits']} 學分｜適用下限 {schedule['effective_minimum']} 學分"
-                  f"｜設定上限 {result['preferences']['maximum']} 學分", ""]
+                  f"｜設定上限 {prefs['maximum']} 學分", "",
+                  f"保留班別　{'、'.join(prefs.get('pinned', [])) or '無'}　"
+                  f"避開時段　{'、'.join(prefs['blocked']) or '無'}", ""]
+        if "target_credits" in prefs:
+            lines += [f"指定目標 {prefs['target_credits']} 學分。", ""]
+        if replan := result.get("replanning"):
+            lines += [f"初稿 {replan['baseline_credits']} 學分，重排結果 {replan['status']}，"
+                      f"搜尋 {replan['visited_nodes']} 個節點。", ""]
         lines += [f"- {c['title']}（{c['section_id']}，{c['credits']} 學分）　"
                   f"{'、'.join(m['label'] for m in c['meetings']) or '時段待確認'}。" for c in schedule["classes"]]
         if schedule["issues"]:

@@ -1,4 +1,22 @@
-# 實驗資料與指標
+# 驗收指令與資料索引
+
+先在專案根目錄依 [README](../README.md) 建置。執行 `bash scripts/verify.sh` 只需期末版映像。各測試組有重疊情境，請分開判讀，勿合併為不重複的樣本總數。
+
+| 測試組 | 輸入與判準 | 留存的執行資料 |
+| --- | --- | --- |
+| 期末 T01-T24 | [輸入、構造方式與預期值](../scripts/final_cases.py) | [各案輸入、預期、實際、結果與逐輪追蹤](../experiments/results/final.json) |
+| 作業二 A01-A10 | [原始回歸案例](../scripts/run_cases.py) | [各案與錯誤碼](../experiments/results/legacy.json) |
+| 排課對照 E01-E20 | [資料集](../experiments/cases.json) 與 [獨立評分器](../experiments/run_cases.py) | [基準](../experiments/results/baseline.json)、[期末](../experiments/results/enhanced.json)、[配對](../experiments/results/comparison.json) |
+| 單元與 Streamlit | [測試程式](../tests/) | [逐項紀錄](../experiments/results/unittest.txt) |
+| 部署及重啟 | [暫用容器與卷](../scripts/check_restart.sh) | [重啟紀錄](../experiments/results/restart.txt)、[執行環境](../experiments/results/environment.txt) |
+
+## 期末案例判讀
+
+T01-T20 沿用原規劃的檢核題目。T21-T24 加測實際使用時的中英文數字、帶學期的完整問句、保留班別與引用查詢。T21-T23 共用一個 Session，其中 T23 含兩輪。其他案例按腳本重新建立會話。T02、T03、T04、T05、T06、T07、T08、T11-T13、T17、T19、T20 等使用合成、增補或故意錯誤的資料，其中 T04、T07、T20 只修改測試中的規則副本。T15 與 T16 同樣使用真實班別，分別要求保留可行班別與互斥班別。
+
+每列 `expected` 和 `actual` 的欄位順序見同一 ID 的 `record` 呼叫。所有輪次都要符合本機執行、至多一次重排及失敗時不提供預估等限制。遇到缺資料或互斥時，正確攔截也屬於符合預期。延遲是各輪 Agent.run 內部計時，不含啟動、初始化、頁面、匯出或落盤。p50 取中位數，p95 取排序後第 ceil(0.95 × n) 筆。超過單工具 1 秒、p95 30 秒或單次 60 秒，腳本會回傳非零狀態。
+
+## 排課對照
 
 作業二基準是已評閱的 `main` 快照 `fa6e1834569934431835dc69b93c3019b41e8b83`。兩版使用相同的國立臺北大學資工系 114 入學課規、115-1 開課快照、學籍設定、修課資料、案例檔及評分程式。比對程式逐項檢查兩版輸入雜湊。[校方資料來源](../data/SOURCES.md)
 
@@ -18,7 +36,7 @@
 | 延遲 | 各案最後一輪 `Agent.run` 的中位數與第 95 百分位，採單次配對量測及最近名次法計算 p95 |
 | 模型與重排次數 | 20 案最後一輪的模型呼叫及重排總數，另追蹤每案最大重排數 |
 
-每案開新會話。指定追問的案例先跑示範首輪，再量測本輪。作業二使用原版的本機模式，作業三以本機 Python Agent Logic 完成。同一支程式以 `--network none` 在同一台 Windows 的 WSL2 Ubuntu 依序測量兩版。延遲包含匯入、工具決策及結果組裝，排除容器啟動及頁面渲染。這組案例刻意納入初稿學分不足的情境，結果適用於本次固定測試集。
+每案開新會話。指定追問的案例先跑示範首輪，再量測本輪。作業二使用原版的本機模式，期末版以本機 Python Agent Logic 完成。同一支程式以 `--network none` 在同一台 Windows 的 WSL2 Ubuntu 依序測量兩版。延遲包含匯入、工具決策及結果組裝，排除容器啟動及頁面渲染。這組案例刻意納入初稿學分不足的情境，結果適用於本次固定測試集。
 
 ## 重現與證據
 
