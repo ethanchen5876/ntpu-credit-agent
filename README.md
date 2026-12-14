@@ -1,6 +1,6 @@
 # 選課與畢業學分檢核 Agent
 
-[期末專案 1.1.0](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4-llm) · [資料來源](data/SOURCES.md) · [工具契約](documents/tools.md) · [測試索引](documents/evaluation.md)
+[期末專案 1.1.1](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4-llm) · [資料來源](data/SOURCES.md) · [工具契約](documents/tools.md) · [測試索引](documents/evaluation.md)
 
 從已修清單找出畢業缺額，保留已選班別後補齊指定學分。系統會檢核先修、週次與避排時段，只有通過獨立驗證的方案才顯示通過後的預估。所有計算與資料處理均在 Podman 中進行。本版由本機 Qwen3-4B 解讀口語需求，Python 狀態機決定工具與停止時機。毋須 API 金鑰或校務帳密。另保留[原規則版](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4)。
 
@@ -61,6 +61,8 @@ podman start ntpu-credit-agent-llm
 
 ## 本機模型與規則模式
 
+「規劃 20 學分，避開週五」和「20學分，禮拜五不要排課」都會將週五整天留空。若只需要下午空堂，請輸入「避開週五下午」。調整時段時會沿用先前指定的學分。明確的避排指令按原文決定範圍，若模型提出原文沒有的星期，系統會要求確認並保留原條件。
+
 在新的示範會話輸入「這學期我想修二十個學分，禮拜五下午要打工，幫我排課」，預期目標 20、避開週五 12:00–18:00、實得 20。追問「改成十六學分」會保留原時段。遇到澄清請用明確句型或快速試排。側欄可關閉模型，表單一律直接走規則。不要輸入個人識別資料。
 
 模型只取得本輪問題和上一個任務名稱。JSON Schema 與 Pydantic 先檢查 task、credits、avoid、pin，再依原文明示的時段、數字與班別核對。學分、採計、先修、衝堂和預估全部由程式完成。語意仍可能誤判，請核對畫面採用的限制。服務無回應或資料格式錯誤時顯示規則備援。不確定時會請求澄清。模型輸出不具執行權。參數見 [local_llm.py](credit_agent/local_llm.py) 與 [啟動腳本](scripts/llm_server.sh)。
@@ -73,7 +75,9 @@ podman run --rm --network container:ntpu-qwen-local -e AGENT_STATE_DB= -e AGENT_
 bash scripts/language.sh
 ```
 
-第一個命令的 language.mode 應為 local、llm_calls 為 1。第二個應顯示 PASS 3 live Streamlit turns。第三個使用真實服務依序進行 36 組對照，結果在 replay/language.json。預期兩組各 36 筆，模型組 local 為 36。中斷後以 `bash scripts/language.sh --resume` 繼續，若輸入雜湊已變動，請省略 --resume 重新量測。服務不可用時測試會停止，不以規則冒充模型。不同硬體、版本及負載可能影響輸出與延遲。
+第一個命令的 language.mode 應為 local、llm_calls 為 1。第二個應顯示 PASS 8 live Streamlit turns，包含週五全天、僅下午及學分追問。第三個使用真實服務依序進行 36 組對照，結果在 replay/language.json。預期兩組各 36 筆，模型組 local 為 36。中斷後以 `bash scripts/language.sh --resume` 繼續，若輸入雜湊已變動，請省略 --resume 重新量測。服務不可用時測試會停止，不以規則冒充模型。不同硬體、版本及負載可能影響輸出與延遲。
+
+原始實驗紀錄 `experiments/results/` 對應 [1.1.0 固定提交](https://github.com/ethanchen5876/ntpu-credit-agent/tree/f3331391996d0d54e3a8b0343abd0456cfcbfaa6)。1.1.1 另加[時段回歸測試](tests/test_local_llm.py)與[真實網頁追問測試](scripts/llm_smoke.py)，保留原 36 題不變。
 
 服務停止後可依序執行 `podman start ntpu-qwen-local` 和 `podman start ntpu-credit-agent-llm`。需要停止時先停網頁再停模型。若只要規則版，可在建置後獨立使用以下命令。
 

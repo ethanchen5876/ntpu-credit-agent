@@ -72,6 +72,11 @@ def clarify():
                      "請說明任務與限制，例如「規劃 20 學分，避開週五下午」，或使用快速試排。")
 
 
+def clarify_time():
+    raise InputError("LLM_CLARIFY", "無法確認要避開的星期或時段，已保留原條件。",
+                     "請分別指定時段，例如「避開週五」代表全天，「避開週五下午」只限制下午。")
+
+
 def grounded_windows(text):
     allowed = {}
     for match in DAYPART.finditer(text):
@@ -85,8 +90,17 @@ def grounded_windows(text):
     return allowed
 
 
+def window_key(value):
+    # Model variants such as 5, 5ALL and 5DAY denote the same *candidate*.
+    # The text must independently confirm the day and time before use.
+    key = normalized(value).upper()
+    if re.fullmatch(r"[1-7](?:ALL|ALLDAY)?", key):
+        return key[0] + "DAY"
+    return key
+
+
 def interpret(parser, run, session, question, ids, route):
-    from .agent import credit_number, preference_update
+    from .agent import AVOID, credit_number, preference_update
     from time import perf_counter
 
     text = normalized(question)
@@ -113,7 +127,8 @@ def interpret(parser, run, session, question, ids, route):
     busy = bool(BUSY.search(text.replace("取消避開時段", "").replace("清除避開時段", "")))
     if busy and re.search(r"(?:第[二三四五六七八九2-9]節|\d+[:點]\d*|中午|傍晚)", text):
         clarify()
-    canonical = text.replace("個學分", "學分")
+    canonical = text.replace("個學分", "學分").replace("整天", "全天")
+    canonical = re.sub(rf"({DAYPART.pattern})都(?={AVOID})", r"\1", canonical)
     amounts = AMOUNT.findall(re.sub(r"(?:已修|取得|已通過)[共計]*" + AMOUNT.pattern, "", canonical))
     if len(amounts) > 1 and not RANGE.search(canonical):
         clarify()
@@ -133,9 +148,12 @@ def interpret(parser, run, session, question, ids, route):
         else:
             raise
         prefs, changed = preference_update(canonical, prev)
+    slots = tuple(dict.fromkeys(s for group in windows.values() for s in group))
+    # Require an explicit command this turn. A prior matching preference is not evidence.
+    explicit_avoid = bool(slots and re.search(AVOID, canonical) and set(prefs.blocked) == set(slots))
     if not parsed:
-        if busy and (not windows or set(prefs.blocked) != {s for group in windows.values() for s in group}):
-            clarify()
+        if busy and not explicit_avoid:
+            clarify_time()
         if amounts and not changed and "已修" not in text:
             clarify()
         return prefs, changed, route(session, text, changed, ids)
@@ -145,6 +163,9 @@ def interpret(parser, run, session, question, ids, route):
     except InputError:
         explicit = None
     task = parsed.task
+    if explicit_avoid and explicit in ("plan", "validate"):
+        # Standalone follow-ups like 避開週五 are sometimes classified as rules.
+        task = explicit
     if task == "clarify":
         clarify()
     if explicit == "validate" and ("驗證" in text or "衝堂" in text):
@@ -177,18 +198,26 @@ def interpret(parser, run, session, question, ids, route):
             clarify()
         prefs = replace(prefs, pinned=tuple(ids))
         changed = True
-    if busy and set(windows) == {"ALLFIRST"}:
+    keys = {window_key(value) for value in parsed.avoid}
+    if explicit_avoid:
+        # Use the exact intervals already parsed from the request. The model may
+        # omit a suffix, repeat a day, or enumerate parts of an entire day.
+        days = {str(s.day) for s in slots}
+        if any(not re.fullmatch(r"[1-7](?:AM|PM|EV|DAY|FIRST)", key) or key[0] not in days
+               for key in keys):
+            clarify_time()
+        prefs = replace(prefs, blocked=slots)
+        run.step("decision", "依原文明確指定的避排時段更新條件",
+                 blocked=[s.label() for s in slots])
+    elif busy and set(windows) == {"ALLFIRST"}:
         # A single explicit period always beats a model's broader morning interpretation.
         prefs, changed = replace(prefs, blocked=tuple(windows["ALLFIRST"])), True
-    elif parsed.avoid:
-        if not busy or any(key not in windows for key in parsed.avoid):
-            clarify()
-        if set(windows) != set(parsed.avoid):
-            clarify()
-        slots = tuple(dict.fromkeys(s for key in parsed.avoid for s in windows[key]))
+    elif keys:
+        if not busy or set(windows) != keys:
+            clarify_time()
         prefs, changed = replace(prefs, blocked=slots), True
     elif busy and (windows or re.search(r"打工|實習|沒空|上班|留空|留給", text)):
-        clarify()
+        clarify_time()
     elif windows and not re.search(r"有空|可以上課", text):
-        clarify()
+        clarify_time()
     return prefs, changed, task
