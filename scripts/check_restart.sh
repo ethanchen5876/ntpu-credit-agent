@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Disposable Streamlit instance. Only the container and volume created here are cleaned up.
 set -euo pipefail
-image="${1:-localhost/ntpu-credit-agent:1.0}"
+image="${1:-localhost/ntpu-credit-agent:1.1-llm}"
 volume="$(podman volume create)"
 id=""
 cleanup() {

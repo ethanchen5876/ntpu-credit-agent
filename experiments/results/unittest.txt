@@ -23,13 +23,13 @@ test_real_snapshot_and_credit_total (test_agent.AgentTests.test_real_snapshot_an
 test_shared_limit_and_common_sublimit (test_agent.AgentTests.test_shared_limit_and_common_sublimit) ... ok
 test_total_met_but_required_course_missing (test_agent.AgentTests.test_total_met_but_required_course_missing) ... ok
 test_transcript_deduplicates_and_gates_transfer (test_agent.AgentTests.test_transcript_deduplicates_and_gates_transfer) ... ok
-test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-14 11:24:28.502 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_default_demo_follow_up_and_reset (test_app.InterfaceTests.test_default_demo_follow_up_and_reset) ... 2026-12-14 12:53:20.913 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_full_question_uses_the_credit_target_clause (test_app.InterfaceTests.test_full_question_uses_the_credit_target_clause) ... 2026-12-14 11:24:29.311 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_full_question_uses_the_credit_target_clause (test_app.InterfaceTests.test_full_question_uses_the_credit_target_clause) ... 2026-12-14 12:53:21.555 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-14 11:24:29.414 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_manual_course_registration_uses_the_same_credit_check (test_app.InterfaceTests.test_manual_course_registration_uses_the_same_credit_check) ... 2026-12-14 12:53:21.643 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-14 11:24:29.655 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_replanning_explains_the_validated_alternative (test_app.InterfaceTests.test_replanning_explains_the_validated_alternative) ... 2026-12-14 12:53:21.844 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_budget_checked_after_tool (test_final.FinalTests.test_budget_checked_after_tool) ... ok
 test_clear_pin_and_followup (test_final.FinalTests.test_clear_pin_and_followup) ... ok
@@ -39,11 +39,23 @@ test_pin_survives_replan_and_export (test_final.FinalTests.test_pin_survives_rep
 test_pins_never_removed_to_meet_goal (test_final.FinalTests.test_pins_never_removed_to_meet_goal) ... ok
 test_second_validation_checks_pins (test_final.FinalTests.test_second_validation_checks_pins) ... ok
 test_session_and_sqlite_isolation (test_final.FinalTests.test_session_and_sqlite_isolation) ... ok
-test_ui_idle_timeout (test_final.FinalTests.test_ui_idle_timeout) ... 2026-12-14 11:24:29.780 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-2026-12-14 11:24:29.845 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_ui_idle_timeout (test_final.FinalTests.test_ui_idle_timeout) ... 2026-12-14 12:53:21.946 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 12:53:22.003 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_ui_quick_form_and_clear (test_final.FinalTests.test_ui_quick_form_and_clear) ... 2026-12-14 11:24:29.870 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_ui_quick_form_and_clear (test_final.FinalTests.test_ui_quick_form_and_clear) ... 2026-12-14 12:53:22.025 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
+test_conflict_retains_pin_and_no_projection (test_local_llm.LanguageBoundaryTests.test_conflict_retains_pin_and_no_projection) ... ok
+test_disagreement_and_ambiguity_do_not_mutate_state (test_local_llm.LanguageBoundaryTests.test_disagreement_and_ambiguity_do_not_mutate_state) ... ok
+test_empty_question_skips_model (test_local_llm.LanguageBoundaryTests.test_empty_question_skips_model) ... ok
+test_first_period_override (test_local_llm.LanguageBoundaryTests.test_first_period_override) ... ok
+test_malformed_response (test_local_llm.LanguageBoundaryTests.test_malformed_response) ... ok
+test_multi_turn (test_local_llm.LanguageBoundaryTests.test_multi_turn) ... ok
+test_no_imaginary_credit (test_local_llm.LanguageBoundaryTests.test_no_imaginary_credit) ... ok
+test_no_uploaded_data_in_request (test_local_llm.LanguageBoundaryTests.test_no_uploaded_data_in_request) ... ok
+test_number_cannot_override_explicit_target (test_local_llm.LanguageBoundaryTests.test_number_cannot_override_explicit_target) ... ok
+test_schema (test_local_llm.LanguageBoundaryTests.test_schema) ... ok
+test_timeout_and_safe_fallback (test_local_llm.LanguageBoundaryTests.test_timeout_and_safe_fallback) ... ok
+test_unknown_days_or_amounts_fail_closed (test_local_llm.LanguageBoundaryTests.test_unknown_days_or_amounts_fail_closed) ... ok
 test_candidate_rejected_by_independent_validator (test_replan.ReplanTests.test_candidate_rejected_by_independent_validator) ... ok
 test_credit_range_swaps_section_without_duplicating_course (test_replan.ReplanTests.test_credit_range_swaps_section_without_duplicating_course) ... ok
 test_exact_credit_shortfall_recovered_and_independently_verified (test_replan.ReplanTests.test_exact_credit_shortfall_recovered_and_independently_verified) ... ok
@@ -60,6 +72,6 @@ test_standard_rows_render_five_days_and_keep_multiple_periods (test_timetable.Ti
 test_weekend_meetings_appear_separately_with_time_and_weeks (test_timetable.TimetableTests.test_weekend_meetings_appear_separately_with_time_and_weeks) ... ok
 
 ----------------------------------------------------------------------
-Ran 53 tests in 1.663s
+Ran 65 tests in 1.387s
 
 OK

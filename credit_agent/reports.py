@@ -15,6 +15,9 @@ def markdown_report(result: dict) -> str:
         "",
         result["message"],
     ]
+    if language := result.get("language"):
+        mode = "本機 Qwen3-4B" if language["mode"] == "local" else "模型不可用，使用規則備援"
+        lines += ["", f"需求解析　{mode}｜{language['elapsed_ms']} ms"]
     if "error" in result:
         error = result["error"]
         lines += ["", f"處理方式（`{error['code']}`）　{error['remedy']}"]

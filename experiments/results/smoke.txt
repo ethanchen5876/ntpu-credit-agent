@@ -1,0 +1,4 @@
+課表通過已載明條件驗證，共 18 學分。 {'model': 'qwen3-4b-local', 'mode': 'local', 'elapsed_ms': 2340.44, 'fields': {'task': 'plan', 'credits': 12, 'avoid': ['5PM'], 'pin': False}} {'minimum': Decimal('12'), 'maximum': Decimal('18'), 'blocked': ['週五 12:00–18:00'], 'prioritize_required': True}
+課表通過已載明條件驗證，共 20 學分。 {'model': 'qwen3-4b-local', 'mode': 'local', 'elapsed_ms': 2167.06, 'fields': {'task': 'plan', 'credits': 20, 'avoid': ['5PM'], 'pin': True}} {'minimum': Decimal('20'), 'maximum': Decimal('20'), 'blocked': ['週五 12:00–18:00'], 'prioritize_required': True, 'target_credits': Decimal('20')}
+課表通過已載明條件驗證，共 16 學分。 {'model': 'qwen3-4b-local', 'mode': 'local', 'elapsed_ms': 1539.35, 'fields': {'task': 'plan', 'credits': 16, 'avoid': [], 'pin': False}} {'minimum': Decimal('16'), 'maximum': Decimal('16'), 'blocked': ['週五 12:00–18:00'], 'prioritize_required': True, 'target_credits': Decimal('16')}
+PASS 3 live Streamlit turns

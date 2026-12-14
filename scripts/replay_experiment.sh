@@ -7,7 +7,7 @@ mkdir -p -- "$output_dir"
 output_dir="$(cd -- "$output_dir" && pwd)"
 
 baseline_image="localhost/ntpu-credit-agent:a2-baseline"
-enhanced_image="localhost/ntpu-credit-agent:1.0"
+enhanced_image="localhost/ntpu-credit-agent:1.1-llm"
 container_args=(--rm --network none --env AGENT_STATE_DB= --env PYTHONPATH=/app
     --volume "$project_dir/experiments:/experiments:ro" --volume "$output_dir:/evidence")
 

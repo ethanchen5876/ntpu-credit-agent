@@ -10,3 +10,6 @@ exports/
 *-report.md
 comparison.md
 /replay/
+*.gguf
+llm-local/
+*.tar.gz

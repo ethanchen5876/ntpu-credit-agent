@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-image=localhost/ntpu-credit-agent:1.0
+image=localhost/ntpu-credit-agent:1.1-llm
 out="${1:-replay}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"

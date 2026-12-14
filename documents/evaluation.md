@@ -4,6 +4,7 @@
 
 | 測試組 | 輸入與判準 | 留存的執行資料 |
 | --- | --- | --- |
+| 口語 L01-L36 | [原始題目與標註](../experiments/language_cases.json)、[比較器](../experiments/language.py) | [兩模式逐題輸出](../experiments/results/language.json)、[真實網頁測試](../experiments/results/smoke.txt) |
 | 期末 T01-T24 | [輸入、構造方式與預期值](../scripts/final_cases.py) | [各案輸入、預期、實際、結果與逐輪追蹤](../experiments/results/final.json) |
 | 延伸 S001-S297 | [交叉測試程式](../experiments/sweep.py) | [目標、實際課表與逐案檢查](../experiments/results/sweep.json) |
 | 作業二 A01-A10 | [原始回歸案例](../scripts/run_cases.py) | [各案與錯誤碼](../experiments/results/legacy.json) |
@@ -46,3 +47,12 @@ S001-S297 是額外的參數化驗證。使用相同示範履歷，在每次新�
 ## 重現與證據
 
 請按 README 建置兩個映像並執行同一支重跑指令。`baseline.json` 與 `enhanced.json` 逐案保存期望、輸入雜湊、判定、班別與完整工具追蹤。`comparison.json` 彙整指標與每案差異。原始時間是這次執行的量測值。[執行方式](../README.md) · [基準結果](../experiments/results/baseline.json) · [改進結果](../experiments/results/enhanced.json) · [比較結果](../experiments/results/comparison.json) · [環境](../experiments/results/environment.txt)
+
+## 本機語意測試的判讀
+
+每題兩次使用全新會話及同一份去識別示範資料。rules 使用相同版本的規則入口，hybrid 確認本機服務真實回覆後才存檔。這是涵蓋已知難題的開發測試集，調整解析器後曾重跑。不能當作獨立盲測。兩者差異包括語意模型與後處理。
+
+- intent_ok 比對最終任務，無法辨識或必須重述的指定錯誤歸入 clarify。
+- constraints_ok 限 21 題當學期試排，要求目標、避開時段及保留班別完全相同。其他題存 null。
+- passed 還須核對結果。試排檢查實得學分、可行及預估。查課比對流水號。稽核核對 40 學分。規章查詢核對 GEN-DIM。拒絕案例核對錯誤、無預估或不更新狀態。
+- 語意測試的計時包含 Agent.run 內的本機推論。未含服務啟動。測試資料與程式雜湊有變動時需整組重測。其餘 T、E、A、S 檢查及基本網頁測試走規則路徑。模擬服務錯誤的單元測試與實際推論分開。

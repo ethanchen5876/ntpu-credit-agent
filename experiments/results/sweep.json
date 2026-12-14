@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "metrics": {
     "total": 297,
     "validated": 279,
@@ -13,7 +13,7 @@
     "rules.json": "7ae744c4c7cf773ecd3511adfab29a22eb3337d855829f652ada4f9dfbd9b763",
     "demo_transcript.csv": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
     "offerings.csv": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
-    "agent.py": "88d0ee479ed432e7491eac86ce8e303c894554794917164d419d36f4ac710296"
+    "agent.py": "8accb87b0e15fb243b1cbe4ce02ce6b4668b270540d2b4a9582262c7f93435c9"
   },
   "cases": [
     {

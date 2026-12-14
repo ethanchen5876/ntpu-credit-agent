@@ -205,7 +205,8 @@ class Run:
 
 
 class Agent:
-    def __init__(self, data_dir: Path = DATA_DIR, database: Path | None = None):
+    def __init__(self, data_dir: Path = DATA_DIR, database: Path | None = None, *, interpreter=None):
+        self.interpreter = interpreter
         self.rules = load_rules(data_dir)
         self.snapshot = load_snapshot(data_dir)
         self.public_offerings = (data_dir / "offerings.csv").read_bytes()
@@ -254,11 +255,16 @@ class Agent:
                          lambda: match_rules(session.profile, self.rules),
                          lambda value: {"version": value.version, "course_count": len(value.catalog)})
         text = normalized(question)
-        preferences, changed = preference_update(text, session.preferences)
         separated = re.sub(r"(?i)([a-z]\d{4})\s+(?=[a-z]\d{4})", r"\1、", question)
         section_ids = list(dict.fromkeys(value.upper() for value in re.findall(
             rf"(?<![a-z0-9]){SECTION}(?![a-z0-9])", normalized(separated))))
-        task = self._route(session, text, changed, section_ids)
+        if self.interpreter is not None:
+            from .local_llm import interpret
+            preferences, changed, task = interpret(self.interpreter, run, session, question,
+                                                   section_ids, self._route)
+        else:
+            preferences, changed = preference_update(text, session.preferences)
+            task = self._route(session, text, changed, section_ids)
         result["task"] = task
         if task in {"courses", "plan", "validate"}:
             self._check_term(text)
