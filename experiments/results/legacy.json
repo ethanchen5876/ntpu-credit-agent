@@ -6,8 +6,8 @@
     "expected": "已採計 40、可行課表 18、預估 58",
     "message": "課表通過已載明條件驗證，共 18 學分。",
     "codes": [],
-    "run_id": "22ec3a11eb3c4de5",
-    "elapsed_ms": 5.98,
+    "run_id": "39fbafd7d5e44548",
+    "elapsed_ms": 8.53,
     "pass": true
   },
   {
@@ -19,8 +19,8 @@
     "codes": [
       "LIMIT_INCOMPATIBLE"
     ],
-    "run_id": "06238c4c8bb541e1",
-    "elapsed_ms": 2.02,
+    "run_id": "57c23fab26ed4aeb",
+    "elapsed_ms": 3.82,
     "pass": true
   },
   {
@@ -30,8 +30,8 @@
     "expected": "恢復 18 學分可行課表，條件版本 3",
     "message": "課表通過已載明條件驗證，共 18 學分。",
     "codes": [],
-    "run_id": "c20cd59ec61a4a78",
-    "elapsed_ms": 1.97,
+    "run_id": "982f57b18e3c47fc",
+    "elapsed_ms": 2.83,
     "pass": true
   },
   {
@@ -43,8 +43,8 @@
     "codes": [
       "RULESET_MISMATCH"
     ],
-    "run_id": "215c878447b141c0",
-    "elapsed_ms": 0.1,
+    "run_id": "7fb93dd92c9e408d",
+    "elapsed_ms": 0.23,
     "pass": true
   },
   {
@@ -57,8 +57,8 @@
       "CREDIT_MIN",
       "PREREQUISITE"
     ],
-    "run_id": "fc85609ba58c48bb",
-    "elapsed_ms": 2.73,
+    "run_id": "d12c33fcda154b06",
+    "elapsed_ms": 4.25,
     "pass": true
   },
   {
@@ -71,8 +71,8 @@
       "CREDIT_MIN",
       "TIME_CONFLICT"
     ],
-    "run_id": "d8a546bf167c460d",
-    "elapsed_ms": 1.46,
+    "run_id": "c04c0e70377f4b21",
+    "elapsed_ms": 2.24,
     "pass": true
   },
   {
@@ -84,8 +84,8 @@
     "codes": [
       "CSV_FIELDS"
     ],
-    "run_id": "b773b26701ba4070",
-    "elapsed_ms": 0.29,
+    "run_id": "599350bde7054a0a",
+    "elapsed_ms": 0.51,
     "pass": true
   },
   {
@@ -95,8 +95,8 @@
     "expected": "回傳 CS-CPE 及條次引用",
     "message": "找到 3 則相關規章摘要。",
     "codes": [],
-    "run_id": "b974de90451b4e34",
-    "elapsed_ms": 0.22,
+    "run_id": "7fd73374c4b34d66",
+    "elapsed_ms": 0.36,
     "pass": true
   },
   {
@@ -108,8 +108,8 @@
     "codes": [
       "TERM_UNAVAILABLE"
     ],
-    "run_id": "e9f2e64033b64e2b",
-    "elapsed_ms": 0.19,
+    "run_id": "264de95e5d2d432e",
+    "elapsed_ms": 0.25,
     "pass": true
   },
   {
@@ -119,8 +119,8 @@
     "expected": "可行課表 20、預估 60，沿用週五下午避排",
     "message": "課表通過已載明條件驗證，共 20 學分。",
     "codes": [],
-    "run_id": "cc1349b8c51b40d9",
-    "elapsed_ms": 2.46,
+    "run_id": "47ab76b3a5d94b7d",
+    "elapsed_ms": 3.08,
     "pass": true
   }
 ]

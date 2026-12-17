@@ -4,7 +4,8 @@ import argparse
 from pathlib import Path
 
 from credit_agent.__main__ import DEMO_QUESTION
-from credit_agent.agent import Agent, Session
+from credit_agent.agent import Session
+from scripts.rule_baseline import RuleBaseline
 from credit_agent.data import DATA_DIR, Profile, dump_json
 from credit_agent.reports import markdown_report
 
@@ -18,7 +19,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    agent = Agent()
+    agent = RuleBaseline()
     profile = Profile(department=agent.rules.department, admission_year=114, version=agent.rules.version)
     sample = (DATA_DIR / "demo_transcript.csv").read_bytes()
     invalid = b"course_id,term,status\nTU99U30004,114-1,passed\n"

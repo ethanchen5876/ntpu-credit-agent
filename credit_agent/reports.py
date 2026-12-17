@@ -16,8 +16,13 @@ def markdown_report(result: dict) -> str:
         result["message"],
     ]
     if language := result.get("language"):
-        mode = "本機 Qwen3-4B" if language["mode"] == "local" else "模型不可用，使用規則備援"
-        lines += ["", f"需求解析　{mode}｜{language['elapsed_ms']} ms"]
+        lines += ["", f"本機 Qwen3-4B｜完成 {len(language['receipts'])} / {result['llm_calls']} 次推論｜"
+                  f"{language['elapsed_ms']} ms"]
+        for r in language["receipts"]:
+            lines += [f"- {r['phase']}　{r.get('prompt_tokens', 0)} 輸入 / {r.get('completion_tokens', 0)} 輸出 tokens"]
+    if "advice" in result:
+        a = result["advice"]
+        lines += ["", f"**{a['label']}**　{a['answer']}（`{a['tool']}`）"]
     if "error" in result:
         error = result["error"]
         lines += ["", f"處理方式（`{error['code']}`）　{error['remedy']}"]

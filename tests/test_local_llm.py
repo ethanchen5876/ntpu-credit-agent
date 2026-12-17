@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 from pydantic import ValidationError
 from credit_agent.agent import Agent, Session
 from credit_agent.data import DATA_DIR, Profile
-from credit_agent.local_llm import Extraction, LocalParser, MODEL, URL
+from credit_agent.local_llm import Extraction, LocalParser, Selection, MODEL, URL
 from credit_agent.reports import markdown_report
 
 
@@ -16,6 +16,7 @@ def fields(task="plan", credits=20, avoid=None, pin=False):
 class LanguageBoundaryTests(unittest.TestCase):
     def setUp(self):
         self.parser = Mock(return_value=fields())
+        self.parser.select.side_effect = lambda q, obs, tools: Selection(tool=next(iter(tools)))
         self.agent = Agent(interpreter=self.parser)
         self.session = Session(Profile(department=self.agent.rules.department,
                                        admission_year=114, version=self.agent.rules.version))
@@ -32,30 +33,63 @@ class LanguageBoundaryTests(unittest.TestCase):
     def test_no_uploaded_data_in_request(self):
         with patch("credit_agent.local_llm.build_opener") as builder:
             op = builder.return_value.open
-            op.return_value.__enter__.return_value.read.return_value = json.dumps({
-                "model": MODEL, "choices": [{"finish_reason": "stop",
-                "message": {"content": fields().model_dump_json()}}]}).encode()
+            op.return_value.__enter__.return_value.read.side_effect = [
+                json.dumps({"id": "local-test", "model": MODEL,
+                            "usage": {"prompt_tokens": 100, "completion_tokens": 16},
+                            "choices": [{"finish_reason": "stop", "message": {"content": item.model_dump_json()}}]
+                           }).encode() for item in [fields(), Selection(tool="weekly_load")]]
             self.agent.interpreter = LocalParser()
-            self.assertEqual(self.ask("規劃20學分")["schedule"]["credits"], 20)
-            request = op.call_args.args[0]
-            self.assertEqual(request.full_url, URL)
-            user = json.loads(request.data)["messages"][1]["content"]
+            result = self.ask("規劃20學分")
+            self.assertEqual(result["schedule"]["credits"], 20)
+            self.assertEqual(result["advice"]["tool"], "weekly_load")
+            self.assertEqual(result["llm_calls"], 2)
+            self.assertIn("100 輸入", markdown_report(result))
+            for call in op.call_args_list:
+                request = call.args[0]
+                self.assertEqual(request.full_url, URL)
+                self.assertNotIn(b"TU99", request.data)
+                self.assertNotIn(b"score", request.data)
+            user = json.loads(op.call_args_list[0].args[0].data)["messages"][1]["content"]
             self.assertEqual(json.loads(user), {"last_task": None, "question": "規劃20學分"})
+            review = json.loads(json.loads(request.data)["messages"][1]["content"])
+            self.assertTrue(review["observation"]["feasible"])
+            self.assertIn("weekly_load", review["tools"])
 
-    def test_timeout_and_safe_fallback(self):
-        self.parser.side_effect = TimeoutError()
-        r = self.ask("規劃20學分，避開週五下午")
-        self.assertEqual(r["language"]["mode"], "fallback")
-        self.assertIn("備援", markdown_report(r))
-        self.assertEqual(r["schedule"]["credits"], 20)
-        self.assertEqual(r["llm_calls"], 1)
-        self.assertEqual(self.ask("規劃20學分，週三要打工")["error"]["code"], "LLM_CLARIFY")
+    def test_unavailable_is_not_a_schedule(self):
+        for failure in [TimeoutError(), ValueError("malformed"), KeyError("usage")]:
+            self.parser.side_effect = failure
+            r = self.ask("規劃20學分，避開週五下午")
+            self.assertEqual(r["language"]["mode"], "error")
+            self.assertEqual(r["error"]["code"], "LLM_UNAVAILABLE")
+            self.assertNotIn("schedule", r)
+            self.assertEqual(r["llm_calls"], 1)
+            self.assertEqual(self.session.revision, 0)
 
-    def test_malformed_response(self):
-        self.parser.side_effect = ValueError("malformed")
-        r = self.ask("規劃16學分")
-        self.assertEqual(r["schedule"]["credits"], 16)
-        self.assertEqual(r["language"]["mode"], "fallback")
+    def test_failed_review_rolls_back(self):
+        self.ask("規劃20學分")
+        self.parser.return_value = fields(credits=16)
+        self.parser.select.side_effect = TimeoutError()
+        r = self.ask("改成16學分")
+        self.assertEqual(r["error"]["code"], "LLM_UNAVAILABLE")
+        self.assertEqual(r["llm_calls"], 2)
+        self.assertEqual(r["preferences"]["target_credits"], 20)
+        self.assertNotIn("schedule", r)
+        self.assertNotIn("projection", r)
+
+    def test_tool_allowlist(self):
+        self.parser.select.side_effect = None
+        self.parser.select.return_value = Selection(tool="unlisted_tool")
+        r = self.ask("規劃20學分")
+        self.assertEqual(r["error"]["code"], "LLM_TOOL")
+        self.assertNotIn("schedule", r)
+        self.assertEqual(self.session.revision, 0)
+
+    def test_model_chooses_different_tools_given_same_verified_schedule(self):
+        self.parser.select.side_effect = [Selection(tool="weekly_load"), Selection(tool="credit_gap")]
+        a, b = self.ask("規劃20學分"), self.ask("規劃20學分")
+        self.assertEqual(a["schedule"], b["schedule"])
+        self.assertNotEqual(a["advice"], b["advice"])
+        self.assertIn("學分", b["advice"]["answer"])
 
     def test_number_cannot_override_explicit_target(self):
         self.parser.return_value = fields(credits=18)
@@ -123,12 +157,11 @@ class LanguageBoundaryTests(unittest.TestCase):
         self.assertIn("BLOCKED_TIME", [issue["code"] for issue in r["schedule"]["issues"]])
         self.assertNotIn("projection", r)
 
-    def test_all_day_works_without_model(self):
+    def test_form_also_requires_inference(self):
         self.parser.side_effect = TimeoutError()
-        r = self.ask("20學分，禮拜五不要排課")
-        self.assertEqual(r["language"]["mode"], "fallback")
-        self.assertEqual(r["preferences"]["blocked"], ["週五 00:00–24:00"])
-        self.assertEqual(r["schedule"]["credits"], 20)
+        r = self.agent.run(self.session, "規劃20學分，避開週五", self.demo, form=True)
+        self.assertEqual(r["error"]["code"], "LLM_UNAVAILABLE")
+        self.assertNotIn("schedule", r)
 
     def test_disagreement_and_ambiguity_do_not_mutate_state(self):
         self.ask("規劃20學分")

@@ -8,7 +8,8 @@ from math import ceil
 
 from credit_agent import __version__
 from credit_agent.__main__ import DEMO_QUESTION
-from credit_agent.agent import Agent, Session
+from credit_agent.agent import Session
+from scripts.rule_baseline import RuleBaseline
 from credit_agent.data import DATA_DIR, Profile, Course, dump_json, RuleSet
 from credit_agent.reports import export_payloads
 
@@ -40,7 +41,7 @@ def selected(result):
 
 
 def perform():
-    agent = Agent()
+    agent = RuleBaseline()
     rules = agent.rules
     cases, runs = [], []
 
@@ -66,7 +67,7 @@ def perform():
         return next(c for c in audit["categories"] if c["key"] == key)
 
     def modified(**updates):
-        local = Agent()
+        local = RuleBaseline()
         local.rules = RuleSet.model_validate(rules.model_dump() | updates)
         return local
 

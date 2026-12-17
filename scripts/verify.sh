@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-image=localhost/ntpu-credit-agent:1.1-llm
+image=localhost/ntpu-credit-agent:1.2-llm
 out="${1:-replay}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"
@@ -20,5 +20,12 @@ run=(podman run --rm --network none --env AGENT_STATE_DB=)
 "${run[@]}" -v "$out:/evidence" "$image" python -m scripts.final_cases --out /evidence
 "${run[@]}" -v "$PWD/experiments:/cases:ro" -v "$out:/evidence" -e PYTHONPATH=/app "$image" \
   python /cases/run_cases.py --variant enhanced --out /evidence
+"${run[@]}" -v "$PWD/experiments:/cases:ro" -e PYTHONPATH=/app "$image" \
+  python /cases/sweep.py > "$out/sweep.json"
+"${run[@]}" -v "$out:/out" "$image" python -m scripts.live_check offline
+live=(podman run --rm --network container:ntpu-qwen-local -e AGENT_STATE_DB= -v "$out:/out" "$image")
+"${live[@]}" python -m scripts.live_check
+"${live[@]}" python -m scripts.llm_smoke > "$out/ui.jsonl"
+test "$(wc -l < "$out/ui.jsonl")" -eq 9
 bash scripts/check_restart.sh "$image" | tee "$out/restart.txt"
 echo "PASS all checks. Evidence saved to $out"

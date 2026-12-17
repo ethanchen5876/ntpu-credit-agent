@@ -1,8 +1,8 @@
 # 選課與畢業學分檢核 Agent
 
-[期末專案 1.1.1](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4-llm) · [資料來源](data/SOURCES.md) · [工具契約](documents/tools.md) · [測試索引](documents/evaluation.md)
+[期末專案 1.2.0](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4-llm) · [資料來源](data/SOURCES.md) · [工具契約](documents/tools.md) · [測試索引](documents/evaluation.md)
 
-從已修清單找出畢業缺額，保留已選班別後補齊指定學分。系統會檢核先修、週次與避排時段，只有通過獨立驗證的方案才顯示通過後的預估。所有計算與資料處理均在 Podman 中進行。本版由本機 Qwen3-4B 解讀口語需求，Python 狀態機決定工具與停止時機。毋須 API 金鑰或校務帳密。另保留[原規則版](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4)。
+從已修清單找出畢業缺額，保留已選班別後補齊指定學分。系統會檢核先修、週次與避排時段，只有通過獨立驗證的方案才顯示通過後的預估。所有計算與資料處理均在 Podman 中進行。**正式網頁、快速試排與 CLI 均要求本機 Qwen3-4B 推論。** 模型先判讀任務，再讀取工具觀察，決定執行哪個分析工具。服務中斷時會停止本輪並保留原條件。毋須 API 金鑰或校務帳密。另保留[原規則版](https://github.com/ethanchen5876/ntpu-credit-agent/tree/assignment-4)。
 
 使用國立臺北大學資訊工程學系 114 入學課規及 **115-1 固定快照**（2026-11-19）。48 筆含資工系查詢結果 36 筆及通識 12 筆，含停開和待核班別。僅供規劃，正式認定、選課資格與名額以校方審查為準。請使用去識別資料。
 
@@ -14,7 +14,7 @@ Windows 請在 PowerShell 執行 `wsl -d Ubuntu`，以下命令在 **Ubuntu 的 
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git podman curl libgomp1
+sudo apt-get install -y git podman curl libgomp1 tar gzip
 podman --version
 git clone --branch assignment-4-llm --single-branch https://github.com/ethanchen5876/ntpu-credit-agent.git ntpu-llm
 cd ntpu-llm
@@ -24,7 +24,6 @@ cd ntpu-llm
 
 | 環境變數 | 映像預設值 | 說明 |
 | --- | --- | --- |
-| `AGENT_LLM` | 未設 | 網頁啟動腳本設為 1。側欄可切換，切換時會重設偏好。CLI 另加 `--llm` 啟用 |
 | `MODEL_DIR` | `../llm-local` | 供主機端下載腳本使用，建議放在專案外 |
 | `AGENT_DATA_DIR` | `/app/data` | 版本一致的 rules.json、snapshot.json、offerings.csv、catalog.csv 與 demo_transcript.csv，改用其他目錄時請唯讀掛載 |
 | `AGENT_STATE_DB` | `/state/agent.sqlite3` | SQLite 執行摘要，命名卷可跨重新建立容器保留。命令加 `-e AGENT_STATE_DB=` 可停用 |
@@ -33,8 +32,10 @@ cd ntpu-llm
 
 ## 建置、執行與預期輸出
 
+在專案根目錄執行 `bash scripts/start.sh`。這會建置映像、下載或核驗模型、啟動兩個 Podman 容器，最後在網頁容器跑一次正式 CLI 範例。預期看到 `Qwen3-4B ready`、模型別名與 SHA-256、網頁網址及示範結果。下列為分步命令，擇一執行即可。若沿用舊容器且映像不同，腳本會停止，請先按下方升級說明處理。
+
 ```bash
-podman build --layers -t localhost/ntpu-credit-agent:1.1-llm .
+podman build --layers -t localhost/ntpu-credit-agent:1.2-llm .
 bash scripts/llm_server.sh
 bash scripts/llm_ui.sh
 ```
@@ -59,30 +60,25 @@ podman stop ntpu-credit-agent-llm
 podman start ntpu-credit-agent-llm
 ```
 
-## 本機模型與規則模式
+## 驗證模型參與決策
 
-「規劃 20 學分，避開週五」和「20學分，禮拜五不要排課」都會將週五整天留空。若只需要下午空堂，請輸入「避開週五下午」。調整時段時會沿用先前指定的學分。明確的避排指令按原文決定範圍，若模型提出原文沒有的星期，系統會要求確認並保留原條件。
+1. 網頁輸入「這學期我想修二十個學分，禮拜五下午要打工，幫我排課」，應為 20 學分並避開週五 12:00–18:00。追問「改成十六學分」保留時段。「規劃 20 學分，避開週五」或「20學分，禮拜五不要排課」都指定全天。
+2. 展開「查看本機模型回覆與工具選擇」，對照 JSON 的 `language.receipts` 和 `trace`。第一輪 route 讀取本次問句及上次任務名稱，提出任務、目標、避排與保留候選。程式核對原文和表單、處理學分區間及明確指令。第二輪 review 只取得問句、工具選單及彙總觀察，從允許清單選擇工具。對照 `advice.tool` 與後續 `tool_call`。修課 CSV 不傳入模型。
+3. 回覆必須符合 JSON Schema、Pydantic、模型別名、停止條件及權杖用量檢查。未通過輸入檢查可能有 0 次推論，歧義或資料錯誤可能在第一次後停止。正常結果與有衝突的課表均有 2 次。服務失敗時記錄嘗試次數與錯誤，撤回未完成的結果。沒有切換規則服務的開關。純規則類別只供對照測試。
+4. 下載的模型版本及校驗值在 [模型腳本](scripts/llm_server.sh)。[模型呼叫](credit_agent/local_llm.py) 使用本機 llama.cpp、temperature 0、seed 42、單次 HTTP 逾時 25 秒，輸出預算分別為 144、48 tokens。[工具選擇](credit_agent/advice.py) 僅接受指定代號。請核對畫面採用的條件。
 
-在新的示範會話輸入「這學期我想修二十個學分，禮拜五下午要打工，幫我排課」，預期目標 20、避開週五 12:00–18:00、實得 20。追問「改成十六學分」會保留原時段。遇到澄清請用明確句型或快速試排。側欄可關閉模型，表單一律直接走規則。不要輸入個人識別資料。
-
-模型只取得本輪問題和上一個任務名稱。JSON Schema 與 Pydantic 先檢查 task、credits、avoid、pin，再依原文明示的時段、數字與班別核對。學分、採計、先修、衝堂和預估全部由程式完成。語意仍可能誤判，請核對畫面採用的限制。服務無回應或資料格式錯誤時顯示規則備援。不確定時會請求澄清。模型輸出不具執行權。參數見 [local_llm.py](credit_agent/local_llm.py) 與 [啟動腳本](scripts/llm_server.sh)。
+驗證服務確實需要模型時，可在不影響現有網頁的隔離容器執行以下命令。應結束於 `LLM_UNAVAILABLE`、退出碼 2，沒有課表或預估。
 
 ```bash
-podman run --rm --network container:ntpu-qwen-local localhost/ntpu-credit-agent:1.1-llm \
-  python -m credit_agent --llm --demo -q "週三上午想留給實習，幫我規劃20學分的課表" --json
-podman run --rm --network container:ntpu-qwen-local -e AGENT_STATE_DB= -e AGENT_LLM=1 \
-  localhost/ntpu-credit-agent:1.1-llm python -m scripts.llm_smoke
-bash scripts/language.sh
+podman run --rm --network none localhost/ntpu-credit-agent:1.2-llm python -m credit_agent --demo --json
 ```
 
-第一個命令的 language.mode 應為 local、llm_calls 為 1。第二個應顯示 PASS 8 live Streamlit turns，包含週五全天、僅下午及學分追問。第三個使用真實服務依序進行 36 組對照，結果在 replay/language.json。預期兩組各 36 筆，模型組 local 為 36。中斷後以 `bash scripts/language.sh --resume` 繼續，若輸入雜湊已變動，請省略 --resume 重新量測。服務不可用時測試會停止，不以規則冒充模型。不同硬體、版本及負載可能影響輸出與延遲。
-
-原始實驗紀錄 `experiments/results/` 對應 [1.1.0 固定提交](https://github.com/ethanchen5876/ntpu-credit-agent/tree/f3331391996d0d54e3a8b0343abd0456cfcbfaa6)。1.1.1 另加[時段回歸測試](tests/test_local_llm.py)與[真實網頁追問測試](scripts/llm_smoke.py)，保留原 36 題不變。
-
-服務停止後可依序執行 `podman start ntpu-qwen-local` 和 `podman start ntpu-credit-agent-llm`。需要停止時先停網頁再停模型。若只要規則版，可在建置後獨立使用以下命令。
+停止服務先停網頁，再停模型。恢復時先啟動模型，等就緒後再啟動網頁。若升級 1.1 系列，先確認 `podman ps -a` 所列舊版名稱且備份名稱可用，再執行下列命令。沿用命名卷。
 
 ```bash
-podman run -d --name ntpu-rules-only -p 127.0.0.1:8505:8501 localhost/ntpu-credit-agent:1.1-llm
+podman stop ntpu-credit-agent-llm
+podman rename ntpu-credit-agent-llm ntpu-credit-agent-llm-old
+bash scripts/start.sh
 ```
 
 ## 操作與資料格式
@@ -114,25 +110,36 @@ TU01U30046,114-2,3,transfer_pending,,
 
 ## 命令列與測試
 
-以下是規則模式的回歸檢查。在專案目錄執行。測試容器以 `--network none` 運作，不會使用正在執行的網頁資料卷。
+先啟動本機模型再依序執行。測試使用獨立資料目錄，請避免平行送出推論請求。
 
 ```bash
-podman run --rm --network none localhost/ntpu-credit-agent:1.1-llm python -m credit_agent --demo
-podman run --rm --network none localhost/ntpu-credit-agent:1.1-llm \
+podman run --rm --network container:ntpu-qwen-local localhost/ntpu-credit-agent:1.2-llm python -m credit_agent --demo
+podman run --rm --network container:ntpu-qwen-local localhost/ntpu-credit-agent:1.2-llm \
   python -m credit_agent --demo -q "規劃 20 學分，保留 U3270" -q "改成十六學分" --json
 bash scripts/verify.sh
+bash scripts/language.sh
+bash experiments/selection.sh
 ```
 
 首個命令輸出示範 Markdown，第二個命令輸出同一會話兩輪 JSON。可加 `-v "$PWD/replay:/evidence"` 在映像名稱前，再於命令末尾加 `--out /evidence` 匯出兩種格式。CSV 需掛載後用 `--transcript` 或 `--offerings` 指定容器內路徑。更多參數見 `python -m credit_agent --help`。退出碼 0 成功、2 條件未通過或參數錯誤、3 寫檔失敗。
 
-驗證腳本會跑單元與 Streamlit 測試、A01-A10、T01-T24、E01-E20，以及拋棄式容器重啟檢查。成功會看到 `OK`、各組的 `PASS` 和 `PASS all checks`。產物在 `replay/`，不會覆寫 [本次原始結果](experiments/results/)。只跑單一組可使用以下命令。
+`verify.sh` 檢查單元、規則對照 A/T/E/S、模型離線、正式 CLI、9 輪真實 Streamlit 與重啟持久性。成功會看到 `PASS all checks`。`language.sh` 用相同 36 題逐題對照，`selection.sh` 另用 12 題檢查第二輪選擇。後兩者記錄實際分數，分數低不會中止。結果在 `replay/`。語意測試中斷可用 `bash scripts/language.sh --resume`，原始資料或程式變更請重跑。對照 [原始紀錄](experiments/results/) 與 [計分方式](documents/evaluation.md)。單獨執行工具層測試可用下列命令。
 
 ```bash
 mkdir -p replay
-podman run --rm --network none localhost/ntpu-credit-agent:1.1-llm python -m unittest discover -s tests -v
-podman run --rm --network none -v "$PWD/replay:/evidence" localhost/ntpu-credit-agent:1.1-llm \
+podman run --rm --network none localhost/ntpu-credit-agent:1.2-llm python -m unittest discover -s tests -v
+podman run --rm --network none -v "$PWD/replay:/evidence" localhost/ntpu-credit-agent:1.2-llm \
   python -m scripts.final_cases --out /evidence
 ```
+
+### 核對儲存庫內的真實推論證據
+
+```bash
+podman run --rm --network none -v "$PWD/experiments:/app/experiments:ro" \
+  localhost/ntpu-credit-agent:1.2-llm python experiments/check_evidence.py
+```
+
+預期規則對照 13/36、正式版 36/36、工具選擇 11/12（D11），最後顯示 `PASS evidence consistency 116 distinct inference receipts`。此命令核對既有檔案的程式雜湊、題目、識別碼、權杖數與工具呼叫，實際重跑推論請用前述三支測試腳本。D11 要求怎麼調整，模型選了衝堂原因，違規列表仍附修正辦法。36 題是開發回歸集，分數不代表未見問法的準確率。
 
 ### 選用的保留班別與學分交叉測試
 
@@ -141,7 +148,7 @@ podman run --rm --network none -v "$PWD/replay:/evidence" localhost/ntpu-credit-
 ```bash
 mkdir -p replay
 podman run --rm --network none -e PYTHONPATH=/app -v "$PWD/experiments:/cases:ro" \
-  localhost/ntpu-credit-agent:1.1-llm python /cases/sweep.py > replay/sweep.json
+  localhost/ntpu-credit-agent:1.2-llm python /cases/sweep.py > replay/sweep.json
 head -n 10 replay/sweep.json
 ```
 
@@ -163,9 +170,9 @@ bash scripts/replay_experiment.sh
 | 狀況 | 處理 |
 | --- | --- |
 | Windows 命令、掛載路徑或換行錯誤 | 在 Ubuntu Bash 重新 clone 並進入含 Containerfile 的目錄，避免直接在 PowerShell 執行 Bash 變數與換行符 |
-| 模型啟動失敗或顯示備援 | 用 `podman ps -a` 確認 ntpu-qwen-local，檢查可用記憶體、磁碟與 libgomp1。初次載入請等候健康檢查。用 `podman logs ntpu-qwen-local` 檢查啟動錯誤，確認網頁使用 --network container:ntpu-qwen-local |
+| 模型啟動失敗或 LLM_UNAVAILABLE | 用 `podman ps -a` 確認 ntpu-qwen-local，檢查可用記憶體、磁碟與 libgomp1。初次載入請等候健康檢查。用 `podman logs ntpu-qwen-local` 檢查啟動錯誤，確認網頁使用 --network container:ntpu-qwen-local |
 | 下載中斷或 SHA 不符 | 確認下載來源與檔案完整性。中斷的 .part 可續傳。驗證失敗時保留異常檔另行比對，改用空白 MODEL_DIR 重取 |
-| 建置失敗 | 用 `podman info` 檢查環境，確認可下載 Python 基底與 PyPI 套件，再執行 `podman build --no-cache -t localhost/ntpu-credit-agent:1.1-llm .` |
+| 建置失敗 | 用 `podman info` 檢查環境，確認可下載 Python 基底與 PyPI 套件，再執行 `podman build --no-cache -t localhost/ntpu-credit-agent:1.2-llm .` |
 | 埠或名稱已使用 | 用 `podman ps -a` 查看，原容器可直接 start，另一份可改用不同名稱、卷及 8504:8501 |
 | 網頁尚未開啟 | 稍候幾秒後檢查 `podman logs ntpu-credit-agent-llm` 及 [健康檢查](http://localhost:8504/_stcore/health)，預期 ok |
 | 課規不符、學期未收錄 | 核對資工系、114 入學及 115-1。其他版本需另建完整課規與開課資料 |

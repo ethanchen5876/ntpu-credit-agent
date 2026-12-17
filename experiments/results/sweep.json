@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "metrics": {
     "total": 297,
     "validated": 279,
@@ -8,12 +8,12 @@
     "safe_stop": 18
   },
   "sha256": {
-    "sweep.py": "e438e5c66085f28abe30fc1ba3fdbf6d2c7ae4ee7d5c46554217a6a994dcfa04",
-    "run_cases.py": "8d35ce159883981a544b31b8fe9d5c97ce0ae985bbe1d7c46d8e6dd50777e2b6",
+    "sweep.py": "b165127644e868f4b8548897025dc9884953c3ec05f7e351402427c0d93da51a",
+    "run_cases.py": "5b197769a1c07874436e713931741762a4888e6a7c28078b4178d0ed2dcf72a9",
     "rules.json": "7ae744c4c7cf773ecd3511adfab29a22eb3337d855829f652ada4f9dfbd9b763",
     "demo_transcript.csv": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
     "offerings.csv": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
-    "agent.py": "8accb87b0e15fb243b1cbe4ce02ce6b4668b270540d2b4a9582262c7f93435c9"
+    "agent.py": "dc0b04f0a53880483a4d5d37998fff88fdf88b0431344d1afba01ad8d8634ebc"
   },
   "cases": [
     {

@@ -30,12 +30,9 @@ TRANSCRIPT_STATUS_LABELS = {
 }
 
 
-@st.cache_resource
-def get_agent(use_llm: bool = False) -> Agent:
-    from credit_agent.local_llm import LocalParser
+def get_agent() -> Agent:
     database = os.getenv("AGENT_STATE_DB")
-    return Agent(database=Path(database) if database else None,
-                 interpreter=LocalParser() if use_llm else None)
+    return Agent(database=Path(database) if database else None)
 
 
 def reset_session() -> None:
@@ -290,11 +287,11 @@ def quick_plan(agent: Agent, offerings: bytes | None, key: str) -> str | None:
 
 
 def main() -> None:
-    use_llm = st.sidebar.toggle("本機 Qwen3-4B 語意解析", value=os.getenv("AGENT_LLM") == "1",
-                                help="切換模式會重設排課偏好。快速試排直接使用規則。")
-    agent = get_agent(use_llm)
-    if use_llm:
-        st.sidebar.caption("僅將本次問題與上次任務類型交給本機模型。請勿輸入姓名、學號。")
+    agent = get_agent()
+    st.sidebar.header("本機模型")
+    st.sidebar.markdown("**Qwen3-4B**　·　Q4_K_M　·　Apache 2.0")
+    st.sidebar.caption("文字與快速試排都使用本機模型。請勿在問句放入姓名或學號。模型只會讀取本次問題、上次任務類型與工具摘要。")
+    st.sidebar.markdown("[官方模型與授權](https://huggingface.co/Qwen/Qwen3-4B-GGUF)")
     now = time.monotonic()
     if now - st.session_state.get("last_active", now) > 1800:
         reset_session()
@@ -340,7 +337,7 @@ def main() -> None:
         transcript = manual_transcript(agent, generation)
     profile = Profile(department=department, admission_year=admission, version=version,
                       year_level=year, evidence=evidence)
-    fingerprint = hashlib.sha256(bytes([use_llm]) + profile.model_dump_json().encode() +
+    fingerprint = hashlib.sha256(profile.model_dump_json().encode() +
                                 hashlib.sha256(transcript or b"").digest() +
                                 hashlib.sha256(offerings or b"").digest()).hexdigest()
     if st.session_state.get("inputs") != fingerprint:
@@ -355,19 +352,24 @@ def main() -> None:
     if quick:
         question, submitted = quick, True
     if submitted:
-        with st.spinner("本機模型解析中，隨後檢核課規" if use_llm and not quick else "執行課規與工具檢核"):
-            runner = get_agent(False) if quick else agent
-            st.session_state["result"] = runner.run(session, question, transcript, offerings)
+        with st.spinner("本機 Qwen3-4B 解析需求、核對工具結果並選擇後續工具…"):
+            st.session_state["result"] = agent.run(session, question, transcript, offerings, form=bool(quick))
             st.session_state["form_query"] = quick
     if st.session_state["result"] is not None:
-        if lang := st.session_state["result"].get("language"):
-            if lang["mode"] == "fallback":
-                st.warning("本機模型未能回覆，已改用規則。請確認學分和避開時段，或改用快速試排。")
-            else:
-                st.caption(f"本機 Qwen3-4B 解析耗時 {lang['elapsed_ms']/1000:.2f} 秒｜學分與時段由程式檢查")
+        result = st.session_state["result"]
         if st.session_state.get("form_query"):
             st.caption("本次使用快速試排　" + st.session_state["form_query"])
-        result_panels(st.session_state["result"], session)
+        if lang := result.get("language"):
+            receipts = lang["receipts"]
+            st.caption(f"本機 Qwen3-4B　｜　推論完成 {len(receipts)} 次　｜　模型耗時 {lang['elapsed_ms']/1000:.2f} 秒")
+            if a := result.get("advice"):
+                st.info(f"**{a['label']}**　{a['answer']}")
+            with st.expander("查看本機模型回覆與工具選擇"):
+                for item in receipts:
+                    label = "需求解析" if item["phase"] == "route" else "工具選擇"
+                    st.markdown(f"**{label}**　{item['elapsed_ms']} ms")
+                    st.json(dump_json(item))
+        result_panels(result, session)
 
 
 main()

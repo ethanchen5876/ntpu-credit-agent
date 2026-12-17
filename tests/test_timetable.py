@@ -1,7 +1,8 @@
 import unittest
 from html.parser import HTMLParser
 
-from credit_agent.agent import Agent, Session
+from credit_agent.agent import Session
+from scripts.rule_baseline import RuleBaseline
 from credit_agent.data import DATA_DIR, Profile
 from credit_agent.timetable import timetable_html
 
@@ -104,7 +105,7 @@ class TimetableTests(unittest.TestCase):
         self.assertEqual(markup.cells[910, 2], ["X301"])
 
     def test_real_schedule_conflict_preserves_both_courses(self):
-        agent = Agent()
+        agent = RuleBaseline()
         session = Session(Profile(department=agent.rules.department, admission_year=114,
                                   version=agent.rules.version))
         transcript = (DATA_DIR / "demo_transcript.csv").read_bytes()

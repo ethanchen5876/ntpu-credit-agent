@@ -1,8 +1,11 @@
 import unittest
+from unittest.mock import patch
+from scripts.rule_baseline import RuleBaseline
 
 from streamlit.testing.v1 import AppTest
 
 
+@patch("credit_agent.agent.Agent", RuleBaseline)
 class InterfaceTests(unittest.TestCase):
     def test_full_question_uses_the_credit_target_clause(self):
         app = AppTest.from_file("app.py").run(timeout=15)

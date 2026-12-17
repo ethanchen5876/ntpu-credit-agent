@@ -1,4 +1,10 @@
-課表通過已載明條件驗證，共 18 學分。 {'model': 'qwen3-4b-local', 'mode': 'local', 'elapsed_ms': 2340.44, 'fields': {'task': 'plan', 'credits': 12, 'avoid': ['5PM'], 'pin': False}} {'minimum': Decimal('12'), 'maximum': Decimal('18'), 'blocked': ['週五 12:00–18:00'], 'prioritize_required': True}
-課表通過已載明條件驗證，共 20 學分。 {'model': 'qwen3-4b-local', 'mode': 'local', 'elapsed_ms': 2167.06, 'fields': {'task': 'plan', 'credits': 20, 'avoid': ['5PM'], 'pin': True}} {'minimum': Decimal('20'), 'maximum': Decimal('20'), 'blocked': ['週五 12:00–18:00'], 'prioritize_required': True, 'target_credits': Decimal('20')}
-課表通過已載明條件驗證，共 16 學分。 {'model': 'qwen3-4b-local', 'mode': 'local', 'elapsed_ms': 1539.35, 'fields': {'task': 'plan', 'credits': 16, 'avoid': [], 'pin': False}} {'minimum': Decimal('16'), 'maximum': Decimal('16'), 'blocked': ['週五 12:00–18:00'], 'prioritize_required': True, 'target_credits': Decimal('16')}
-PASS 3 live Streamlit turns
+input | actual | blocked | model responses | analysis tool
+我還缺哪些畢業要求？請規劃 115-1 的課表，12 至 18 學分，週五下午不要排課，優先安排缺少的必修。 | 課表通過已載明條件驗證，共 18 學分。 | 週五 12:00–18:00 | 2 | required_progress
+這學期我想修二十個學分，禮拜五下午要打工，幫我排課 | 課表通過已載明條件驗證，共 20 學分。 | 週五 12:00–18:00 | 2 | weekly_load
+改成十六學分 | 課表通過已載明條件驗證，共 16 學分。 | 週五 12:00–18:00 | 2 | credit_gap
+規劃 20 學分，避開週五 | 課表通過已載明條件驗證，共 20 學分。 | 週五 00:00–24:00 | 2 | weekly_load
+20學分，禮拜五不要排課 | 課表通過已載明條件驗證，共 20 學分。 | 週五 00:00–24:00 | 2 | weekly_load
+改成16學分 | 課表通過已載明條件驗證，共 16 學分。 | 週五 00:00–24:00 | 2 | credit_gap
+規劃二十學分，避開週五下午 | 課表通過已載明條件驗證，共 20 學分。 | 週五 12:00–18:00 | 2 | weekly_load
+避開週五 | 課表通過已載明條件驗證，共 20 學分。 | 週五 00:00–24:00 | 2 | weekly_load
+規劃 20 學分，保留 U3270，避開週五下午，優先必修 | 課表通過已載明條件驗證，共 20 學分。 | 週五 12:00–18:00 | 2 | required_progress

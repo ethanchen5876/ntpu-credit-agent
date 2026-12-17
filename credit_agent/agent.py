@@ -206,14 +206,15 @@ class Run:
 
 class Agent:
     def __init__(self, data_dir: Path = DATA_DIR, database: Path | None = None, *, interpreter=None):
-        self.interpreter = interpreter
+        from .local_llm import LocalParser
+        self.interpreter = LocalParser() if interpreter is None else interpreter
         self.rules = load_rules(data_dir)
         self.snapshot = load_snapshot(data_dir)
         self.public_offerings = (data_dir / "offerings.csv").read_bytes()
         self.database = database
 
     def run(self, session: Session, question: str, transcript: bytes | None = None,
-            offerings: bytes | None = None) -> dict:
+            offerings: bytes | None = None, *, form: bool = False) -> dict:
         started = time.perf_counter()
         result = {"run_id": uuid4().hex[:16], "created_at": datetime.now(timezone.utc).isoformat(),
                   "agent_version": __version__, "rule_version": self.rules.version,
@@ -224,8 +225,16 @@ class Agent:
         result["snapshot"]["input"] = "內建校方快照" if offerings is None else "使用者匯入"
         run.step("input", "收到本次問題及資料設定", sha256=result["input_sha256"])
         try:
-            self._execute(run, session, question, transcript, offerings)
+            # Commit only after the full workflow succeeds. A failed review must not
+            # leave stale preferences or expose a partial schedule as a final answer.
+            pending = replace(session, last_sections=session.last_sections.copy())
+            self._execute(run, pending, question, transcript, offerings, form=form)
+            self._review(run, question)
+            session.preferences, session.revision = pending.preferences, pending.revision
+            session.last_task, session.last_sections = pending.last_task, pending.last_sections
         except InputError as error:
+            for key in ("schedule", "projection", "audit", "courses", "rules", "replanning", "excluded", "advice"):
+                result.pop(key, None)
             result.update(status="needs_action", error=error.details(), message=error.message)
             run.step("decision", "資料或條件需要補正，停止目前工作流", code=error.code)
         result["revision"] = session.revision
@@ -244,8 +253,16 @@ class Agent:
                 result["log_status"] = "本次執行摘要無法寫入 SQLite。"
         return result
 
+    def _review(self, run, question):
+        from .advice import review
+        review(self.interpreter, run, question)
+
+    def _parse(self, run, session, question, section_ids, form):
+        from .local_llm import interpret
+        return interpret(self.interpreter, run, session, question, section_ids, self._route, form=form)
+
     def _execute(self, run: Run, session: Session, question: str,
-                 transcript: bytes | None, imported_offerings: bytes | None) -> None:
+                 transcript: bytes | None, imported_offerings: bytes | None, *, form: bool) -> None:
         result = run.result
         if not question.strip() or len(question) > 600:
             raise InputError("QUESTION_LENGTH", "請輸入 1 至 600 字的問題。",
@@ -258,13 +275,7 @@ class Agent:
         separated = re.sub(r"(?i)([a-z]\d{4})\s+(?=[a-z]\d{4})", r"\1、", question)
         section_ids = list(dict.fromkeys(value.upper() for value in re.findall(
             rf"(?<![a-z0-9]){SECTION}(?![a-z0-9])", normalized(separated))))
-        if self.interpreter is not None:
-            from .local_llm import interpret
-            preferences, changed, task = interpret(self.interpreter, run, session, question,
-                                                   section_ids, self._route)
-        else:
-            preferences, changed = preference_update(text, session.preferences)
-            task = self._route(session, text, changed, section_ids)
+        preferences, changed, task = self._parse(run, session, question, section_ids, form)
         result["task"] = task
         if task in {"courses", "plan", "validate"}:
             self._check_term(text)

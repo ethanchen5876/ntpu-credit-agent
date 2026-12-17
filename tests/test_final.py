@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
-from credit_agent.agent import Agent, Session
+from credit_agent.agent import Session
+from scripts.rule_baseline import RuleBaseline
 from credit_agent.data import DATA_DIR, Profile, import_offerings
 from credit_agent.reports import export_payloads
 from credit_agent.tools import ReplanSearch
@@ -25,7 +26,7 @@ def sections(r):
 
 class FinalTests(unittest.TestCase):
     def setUp(self):
-        self.agent = Agent()
+        self.agent = RuleBaseline()
         self.session = new_session()
 
     def ask(self, q):
@@ -95,7 +96,7 @@ class FinalTests(unittest.TestCase):
     def test_session_and_sqlite_isolation(self):
         with tempfile.TemporaryDirectory() as d:
             file = Path(d) / "state.sqlite3"
-            agent = Agent(database=file)
+            agent = RuleBaseline(database=file)
             a, b = new_session(), new_session()
             ra = agent.run(a, "規劃 20 學分，避開週五，保留 U3270", SAMPLE)
             rb = agent.run(b, "我還缺哪些畢業要求？", b"course_id,term,credits,status\n")
@@ -128,6 +129,7 @@ class FinalTests(unittest.TestCase):
             self.assertEqual(r["error"]["code"], "CSV_ROWS")
             self.assertNotIn("projection", r)
 
+    @patch("credit_agent.agent.Agent", RuleBaseline)
     def test_ui_quick_form_and_clear(self):
         app = AppTest.from_file("app.py").run(timeout=15)
         def widget(items, name):
@@ -156,6 +158,7 @@ class FinalTests(unittest.TestCase):
         self.assertNotIn("pinned", r["preferences"])
         self.assertFalse(r["preferences"]["blocked"])
 
+    @patch("credit_agent.agent.Agent", RuleBaseline)
     def test_ui_idle_timeout(self):
         app = AppTest.from_file("app.py").run(timeout=15)
         app.button[0].click().run(timeout=15)

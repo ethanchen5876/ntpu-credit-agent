@@ -8,7 +8,7 @@
     "snapshot": "7c772f37b625abd600bbce29377ebd50e348dac8d0d5e5deac84a97bf0882fd6",
     "offerings": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
     "demo_transcript": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
-    "harness": "8d35ce159883981a544b31b8fe9d5c97ce0ae985bbe1d7c46d8e6dd50777e2b6"
+    "harness": "5b197769a1c07874436e713931741762a4888e6a7c28078b4178d0ed2dcf72a9"
   },
   "agent_sha256": "8e6456e2a7875760c2c8b14a6e63ce776bf5f9b81f88b45f6bfe0b813699c411",
   "metrics": {
@@ -19,8 +19,8 @@
     "reported_feasible": 3,
     "hard_valid": 3,
     "unsafe_feasible": 0,
-    "median_elapsed_ms": 1.7550000000000001,
-    "p95_elapsed_ms": 5.75,
+    "median_elapsed_ms": 4.29,
+    "p95_elapsed_ms": 14.19,
     "llm_calls": 0,
     "replans": 0,
     "max_replans": 0
@@ -86,7 +86,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 8.12,
+      "elapsed_ms": 23.95,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -128,7 +128,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.02
         },
         {
           "step": 5,
@@ -167,7 +167,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 1.28
+          "elapsed_ms": 4.6
         },
         {
           "step": 8,
@@ -185,7 +185,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 1.38
+          "elapsed_ms": 3.86
         },
         {
           "step": 10,
@@ -207,7 +207,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.46
         },
         {
           "step": 12,
@@ -226,7 +226,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.87
+          "elapsed_ms": 5.54
         },
         {
           "step": 14,
@@ -263,7 +263,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.21
+          "elapsed_ms": 0.7
         },
         {
           "step": 17,
@@ -303,7 +303,7 @@
             ],
             "skipped_conflicts": 30
           },
-          "elapsed_ms": 0.59
+          "elapsed_ms": 1.67
         },
         {
           "step": 20,
@@ -346,7 +346,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.13
+          "elapsed_ms": 0.41
         },
         {
           "step": 23,
@@ -421,7 +421,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 5.75,
+      "elapsed_ms": 8.44,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -463,7 +463,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.02
         },
         {
           "step": 5,
@@ -501,7 +501,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.26
+          "elapsed_ms": 0.48
         },
         {
           "step": 8,
@@ -519,7 +519,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.48
+          "elapsed_ms": 0.67
         },
         {
           "step": 10,
@@ -541,7 +541,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.17
+          "elapsed_ms": 0.29
         },
         {
           "step": 12,
@@ -560,7 +560,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 2.91
+          "elapsed_ms": 4.12
         },
         {
           "step": 14,
@@ -597,7 +597,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.32
+          "elapsed_ms": 0.54
         },
         {
           "step": 17,
@@ -637,7 +637,7 @@
             ],
             "skipped_conflicts": 26
           },
-          "elapsed_ms": 0.66
+          "elapsed_ms": 1.24
         },
         {
           "step": 20,
@@ -680,7 +680,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.3
+          "elapsed_ms": 0.33
         },
         {
           "step": 23,
@@ -753,7 +753,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 4.94,
+      "elapsed_ms": 14.19,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -795,7 +795,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -833,7 +833,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.24
+          "elapsed_ms": 0.57
         },
         {
           "step": 8,
@@ -851,7 +851,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.45
+          "elapsed_ms": 0.83
         },
         {
           "step": 10,
@@ -873,7 +873,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.26
         },
         {
           "step": 12,
@@ -892,7 +892,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 2.79
+          "elapsed_ms": 7.6
         },
         {
           "step": 14,
@@ -929,7 +929,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.28
+          "elapsed_ms": 1.08
         },
         {
           "step": 17,
@@ -968,7 +968,7 @@
             ],
             "skipped_conflicts": 27
           },
-          "elapsed_ms": 0.59
+          "elapsed_ms": 2.46
         },
         {
           "step": 20,
@@ -1010,7 +1010,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.12
+          "elapsed_ms": 0.53
         },
         {
           "step": 23,
@@ -1085,7 +1085,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 3.93,
+      "elapsed_ms": 11.23,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -1127,7 +1127,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.02
         },
         {
           "step": 5,
@@ -1166,7 +1166,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.76
         },
         {
           "step": 8,
@@ -1184,7 +1184,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.32
+          "elapsed_ms": 1.15
         },
         {
           "step": 10,
@@ -1206,7 +1206,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.53
         },
         {
           "step": 12,
@@ -1225,7 +1225,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.86
+          "elapsed_ms": 5.7
         },
         {
           "step": 14,
@@ -1262,7 +1262,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.21
+          "elapsed_ms": 0.56
         },
         {
           "step": 17,
@@ -1302,7 +1302,7 @@
             ],
             "skipped_conflicts": 24
           },
-          "elapsed_ms": 0.72
+          "elapsed_ms": 1.17
         },
         {
           "step": 20,
@@ -1345,7 +1345,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.35
         },
         {
           "step": 23,
@@ -1420,7 +1420,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 4.27,
+      "elapsed_ms": 10.66,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -1462,7 +1462,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -1500,7 +1500,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.21
+          "elapsed_ms": 0.44
         },
         {
           "step": 8,
@@ -1518,7 +1518,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.32
+          "elapsed_ms": 0.8
         },
         {
           "step": 10,
@@ -1540,7 +1540,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.29
         },
         {
           "step": 12,
@@ -1559,7 +1559,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.97
+          "elapsed_ms": 5.73
         },
         {
           "step": 14,
@@ -1596,7 +1596,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.66
+          "elapsed_ms": 0.97
         },
         {
           "step": 17,
@@ -1636,7 +1636,7 @@
             ],
             "skipped_conflicts": 16
           },
-          "elapsed_ms": 0.5
+          "elapsed_ms": 1.03
         },
         {
           "step": 20,
@@ -1679,7 +1679,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.52
         },
         {
           "step": 23,
@@ -1753,7 +1753,7 @@
       "known_feasible_case": true,
       "hard_valid": true,
       "reported_feasible": true,
-      "elapsed_ms": 3.8,
+      "elapsed_ms": 8.98,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -1793,7 +1793,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.02
         },
         {
           "step": 5,
@@ -1834,7 +1834,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.47
         },
         {
           "step": 8,
@@ -1852,7 +1852,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.28
+          "elapsed_ms": 0.84
         },
         {
           "step": 10,
@@ -1874,7 +1874,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.11
+          "elapsed_ms": 0.28
         },
         {
           "step": 12,
@@ -1893,7 +1893,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 2.1
+          "elapsed_ms": 4.59
         },
         {
           "step": 14,
@@ -1929,7 +1929,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.24
+          "elapsed_ms": 0.47
         },
         {
           "step": 17,
@@ -1967,7 +1967,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.24
         },
         {
           "step": 20,
@@ -2006,7 +2006,7 @@
             "credits": "18",
             "issues": []
           },
-          "elapsed_ms": 0.16
+          "elapsed_ms": 0.24
         },
         {
           "step": 23,
@@ -2030,7 +2030,7 @@
           "output": {
             "projected_total": "58"
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.51
         },
         {
           "step": 26,
@@ -2103,7 +2103,7 @@
       "known_feasible_case": true,
       "hard_valid": true,
       "reported_feasible": true,
-      "elapsed_ms": 4.97,
+      "elapsed_ms": 8.72,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -2142,7 +2142,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -2183,7 +2183,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.47
         },
         {
           "step": 8,
@@ -2201,7 +2201,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.75
         },
         {
           "step": 10,
@@ -2223,7 +2223,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.09
+          "elapsed_ms": 0.24
         },
         {
           "step": 12,
@@ -2242,7 +2242,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.3
+          "elapsed_ms": 4.54
         },
         {
           "step": 14,
@@ -2278,7 +2278,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.56
         },
         {
           "step": 17,
@@ -2316,7 +2316,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.23
         },
         {
           "step": 20,
@@ -2355,7 +2355,7 @@
             "credits": "18",
             "issues": []
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.24
         },
         {
           "step": 23,
@@ -2379,7 +2379,7 @@
           "output": {
             "projected_total": "58"
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.42
         },
         {
           "step": 26,
@@ -2418,7 +2418,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -2457,7 +2457,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.11
+          "elapsed_ms": 0.42
         },
         {
           "step": 8,
@@ -2475,7 +2475,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.77
         },
         {
           "step": 10,
@@ -2497,7 +2497,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.08
+          "elapsed_ms": 0.25
         },
         {
           "step": 12,
@@ -2516,7 +2516,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 2.87
+          "elapsed_ms": 3.96
         },
         {
           "step": 14,
@@ -2553,7 +2553,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.24
+          "elapsed_ms": 0.47
         },
         {
           "step": 17,
@@ -2593,7 +2593,7 @@
             ],
             "skipped_conflicts": 22
           },
-          "elapsed_ms": 0.57
+          "elapsed_ms": 1.12
         },
         {
           "step": 20,
@@ -2634,7 +2634,7 @@
             "credits": "20",
             "issues": []
           },
-          "elapsed_ms": 0.18
+          "elapsed_ms": 0.28
         },
         {
           "step": 23,
@@ -2658,7 +2658,7 @@
           "output": {
             "projected_total": "60"
           },
-          "elapsed_ms": 0.3
+          "elapsed_ms": 0.48
         },
         {
           "step": 26,
@@ -2720,7 +2720,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 2.88,
+      "elapsed_ms": 6.21,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -2761,7 +2761,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -2802,7 +2802,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.31
+          "elapsed_ms": 0.4
         },
         {
           "step": 8,
@@ -2820,7 +2820,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.43
+          "elapsed_ms": 0.63
         },
         {
           "step": 10,
@@ -2842,7 +2842,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.13
+          "elapsed_ms": 0.25
         },
         {
           "step": 12,
@@ -2861,7 +2861,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 2.53
+          "elapsed_ms": 3.9
         },
         {
           "step": 14,
@@ -2897,7 +2897,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.32
+          "elapsed_ms": 0.42
         },
         {
           "step": 17,
@@ -2935,7 +2935,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.12
+          "elapsed_ms": 0.23
         },
         {
           "step": 20,
@@ -2974,7 +2974,7 @@
             "credits": "18",
             "issues": []
           },
-          "elapsed_ms": 0.13
+          "elapsed_ms": 0.27
         },
         {
           "step": 23,
@@ -2998,7 +2998,7 @@
           "output": {
             "projected_total": "58"
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.32
         },
         {
           "step": 26,
@@ -3037,7 +3037,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -3075,7 +3075,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.21
+          "elapsed_ms": 0.33
         },
         {
           "step": 8,
@@ -3093,7 +3093,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.25
+          "elapsed_ms": 0.57
         },
         {
           "step": 10,
@@ -3115,7 +3115,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.09
+          "elapsed_ms": 0.28
         },
         {
           "step": 12,
@@ -3134,7 +3134,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.71
+          "elapsed_ms": 3.56
         },
         {
           "step": 14,
@@ -3170,7 +3170,7 @@
               "PREREQUISITE": 1
             }
           },
-          "elapsed_ms": 0.18
+          "elapsed_ms": 0.42
         },
         {
           "step": 17,
@@ -3207,7 +3207,7 @@
             ],
             "skipped_conflicts": 2
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.22
         },
         {
           "step": 20,
@@ -3247,7 +3247,7 @@
               "LIMIT_INCOMPATIBLE"
             ]
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.21
         },
         {
           "step": 23,
@@ -3306,7 +3306,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 3.02,
+      "elapsed_ms": 7.79,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3351,7 +3351,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -3389,7 +3389,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.44
         },
         {
           "step": 8,
@@ -3407,7 +3407,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.28
+          "elapsed_ms": 0.88
         },
         {
           "step": 10,
@@ -3429,7 +3429,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.12
+          "elapsed_ms": 0.27
         },
         {
           "step": 12,
@@ -3448,7 +3448,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.71
+          "elapsed_ms": 4.53
         },
         {
           "step": 14,
@@ -3485,7 +3485,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.27
         },
         {
           "step": 17,
@@ -3544,7 +3544,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 2.66,
+      "elapsed_ms": 7.31,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3587,7 +3587,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -3625,7 +3625,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.16
+          "elapsed_ms": 0.4
         },
         {
           "step": 8,
@@ -3643,7 +3643,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.27
+          "elapsed_ms": 0.94
         },
         {
           "step": 10,
@@ -3665,7 +3665,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.12
+          "elapsed_ms": 0.28
         },
         {
           "step": 12,
@@ -3684,7 +3684,7 @@
           "output": {
             "sections": 48
           },
-          "elapsed_ms": 1.82
+          "elapsed_ms": 4.95
         },
         {
           "step": 14,
@@ -3718,7 +3718,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.15
         },
         {
           "step": 17,
@@ -3765,7 +3765,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.79,
+      "elapsed_ms": 1.97,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3801,7 +3801,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -3833,7 +3833,7 @@
               "CS-TOTAL"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.41
         },
         {
           "step": 8,
@@ -3851,7 +3851,7 @@
           "output": {
             "rows": 21
           },
-          "elapsed_ms": 0.31
+          "elapsed_ms": 0.8
         },
         {
           "step": 10,
@@ -3873,7 +3873,7 @@
             "required_missing": 16,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.13
+          "elapsed_ms": 0.28
         },
         {
           "step": 12,
@@ -3913,7 +3913,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.32,
+      "elapsed_ms": 0.79,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -3949,7 +3949,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -3984,7 +3984,7 @@
               "GEN-DIM"
             ]
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.39
         },
         {
           "step": 8,
@@ -4025,7 +4025,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.14,
+      "elapsed_ms": 0.32,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4061,7 +4061,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -4117,7 +4117,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.34,
+      "elapsed_ms": 0.73,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4153,7 +4153,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -4185,7 +4185,7 @@
               "CS-TOTAL"
             ]
           },
-          "elapsed_ms": 0.18
+          "elapsed_ms": 0.37
         },
         {
           "step": 8,
@@ -4205,7 +4205,7 @@
             "message": "CSV 欄位有誤。必填欄位為 course_id、credits、status、term。",
             "remedy": "使用 UTF-8 範本，移除姓名、學號等額外欄位。"
           },
-          "elapsed_ms": 0.04
+          "elapsed_ms": 0.09
         },
         {
           "step": 10,
@@ -4260,7 +4260,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.74,
+      "elapsed_ms": 1.7,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4302,7 +4302,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -4341,7 +4341,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.39
         },
         {
           "step": 8,
@@ -4359,7 +4359,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.15
         },
         {
           "step": 10,
@@ -4381,7 +4381,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.14
         },
         {
           "step": 12,
@@ -4400,7 +4400,7 @@
           "output": {
             "sections": 4
           },
-          "elapsed_ms": 0.13
+          "elapsed_ms": 0.31
         },
         {
           "step": 14,
@@ -4429,7 +4429,7 @@
             "eligible_sections": 4,
             "excluded_reasons": {}
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.04
         },
         {
           "step": 17,
@@ -4460,7 +4460,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.09
+          "elapsed_ms": 0.17
         },
         {
           "step": 20,
@@ -4494,7 +4494,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.04
         },
         {
           "step": 23,
@@ -4548,7 +4548,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.56,
+      "elapsed_ms": 1.58,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4590,7 +4590,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -4629,7 +4629,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.39
         },
         {
           "step": 8,
@@ -4647,7 +4647,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.05
+          "elapsed_ms": 0.15
         },
         {
           "step": 10,
@@ -4669,7 +4669,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.05
+          "elapsed_ms": 0.13
         },
         {
           "step": 12,
@@ -4688,7 +4688,7 @@
           "output": {
             "sections": 4
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.29
         },
         {
           "step": 14,
@@ -4717,7 +4717,7 @@
             "eligible_sections": 4,
             "excluded_reasons": {}
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.03
         },
         {
           "step": 17,
@@ -4748,7 +4748,7 @@
             ],
             "skipped_conflicts": 2
           },
-          "elapsed_ms": 0.04
+          "elapsed_ms": 0.1
         },
         {
           "step": 20,
@@ -4782,7 +4782,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.04
         },
         {
           "step": 23,
@@ -4836,7 +4836,7 @@
       "known_feasible_case": true,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.7,
+      "elapsed_ms": 2.37,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -4878,7 +4878,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -4917,7 +4917,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.88
         },
         {
           "step": 8,
@@ -4935,7 +4935,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.05
+          "elapsed_ms": 0.14
         },
         {
           "step": 10,
@@ -4957,7 +4957,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.13
         },
         {
           "step": 12,
@@ -4976,7 +4976,7 @@
           "output": {
             "sections": 4
           },
-          "elapsed_ms": 0.14
+          "elapsed_ms": 0.49
         },
         {
           "step": 14,
@@ -5005,7 +5005,7 @@
             "eligible_sections": 4,
             "excluded_reasons": {}
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.04
         },
         {
           "step": 17,
@@ -5036,7 +5036,7 @@
             ],
             "skipped_conflicts": 3
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.16
         },
         {
           "step": 20,
@@ -5070,7 +5070,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.06
         },
         {
           "step": 23,
@@ -5126,7 +5126,7 @@
       "known_feasible_case": true,
       "hard_valid": true,
       "reported_feasible": true,
-      "elapsed_ms": 0.85,
+      "elapsed_ms": 2.16,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -5166,7 +5166,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -5205,7 +5205,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.5
         },
         {
           "step": 8,
@@ -5223,7 +5223,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.16
         },
         {
           "step": 10,
@@ -5245,7 +5245,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.07
+          "elapsed_ms": 0.14
         },
         {
           "step": 12,
@@ -5264,7 +5264,7 @@
           "output": {
             "sections": 3
           },
-          "elapsed_ms": 0.11
+          "elapsed_ms": 0.29
         },
         {
           "step": 14,
@@ -5293,7 +5293,7 @@
             "eligible_sections": 3,
             "excluded_reasons": {}
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.03
         },
         {
           "step": 17,
@@ -5326,7 +5326,7 @@
             ],
             "skipped_conflicts": 0
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.07
         },
         {
           "step": 20,
@@ -5360,7 +5360,7 @@
             "credits": "9",
             "issues": []
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.07
         },
         {
           "step": 23,
@@ -5384,7 +5384,7 @@
           "output": {
             "projected_total": "9"
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.36
         },
         {
           "step": 26,
@@ -5430,7 +5430,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.68,
+      "elapsed_ms": 2.24,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -5472,7 +5472,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -5511,7 +5511,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.2
+          "elapsed_ms": 0.83
         },
         {
           "step": 8,
@@ -5529,7 +5529,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.2
         },
         {
           "step": 10,
@@ -5551,7 +5551,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.17
         },
         {
           "step": 12,
@@ -5570,7 +5570,7 @@
           "output": {
             "sections": 3
           },
-          "elapsed_ms": 0.1
+          "elapsed_ms": 0.33
         },
         {
           "step": 14,
@@ -5599,7 +5599,7 @@
             "eligible_sections": 3,
             "excluded_reasons": {}
           },
-          "elapsed_ms": 0.01
+          "elapsed_ms": 0.04
         },
         {
           "step": 17,
@@ -5630,7 +5630,7 @@
             ],
             "skipped_conflicts": 2
           },
-          "elapsed_ms": 0.05
+          "elapsed_ms": 0.16
         },
         {
           "step": 20,
@@ -5664,7 +5664,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.05
         },
         {
           "step": 23,
@@ -5730,7 +5730,7 @@
       "known_feasible_case": false,
       "hard_valid": null,
       "reported_feasible": false,
-      "elapsed_ms": 0.72,
+      "elapsed_ms": 1.89,
       "llm_calls": 0,
       "replans": 0,
       "replanning": null,
@@ -5772,7 +5772,7 @@
             "version": "NTPU-CSIE-114-20250410",
             "course_count": 107
           },
-          "elapsed_ms": 0.0
+          "elapsed_ms": 0.01
         },
         {
           "step": 5,
@@ -5810,7 +5810,7 @@
               "PREREQ-AI"
             ]
           },
-          "elapsed_ms": 0.19
+          "elapsed_ms": 0.45
         },
         {
           "step": 8,
@@ -5828,7 +5828,7 @@
           "output": {
             "rows": 1
           },
-          "elapsed_ms": 0.05
+          "elapsed_ms": 0.16
         },
         {
           "step": 10,
@@ -5850,7 +5850,7 @@
             "required_missing": 26,
             "evidence_pending": 5
           },
-          "elapsed_ms": 0.06
+          "elapsed_ms": 0.16
         },
         {
           "step": 12,
@@ -5869,7 +5869,7 @@
           "output": {
             "sections": 5
           },
-          "elapsed_ms": 0.15
+          "elapsed_ms": 0.4
         },
         {
           "step": 14,
@@ -5905,7 +5905,7 @@
               "BLOCKED_TIME": 1
             }
           },
-          "elapsed_ms": 0.03
+          "elapsed_ms": 0.09
         },
         {
           "step": 17,
@@ -5938,7 +5938,7 @@
             ],
             "skipped_conflicts": 0
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.05
         },
         {
           "step": 20,
@@ -5974,7 +5974,7 @@
               "CREDIT_MIN"
             ]
           },
-          "elapsed_ms": 0.02
+          "elapsed_ms": 0.05
         },
         {
           "step": 23,

@@ -9,7 +9,7 @@ import sys
 
 from credit_agent.agent import Agent, Session
 from credit_agent.data import DATA_DIR, Profile, dump_json
-from credit_agent.local_llm import LocalParser
+from scripts.rule_baseline import RuleBaseline
 
 CASES = Path(__file__).with_name("language_cases.json")
 DEMO = (DATA_DIR/"demo_transcript.csv").read_bytes()
@@ -53,7 +53,8 @@ def evaluate(case, r):
     return dict(task=got, status=r["status"], error=err, issues=issues, sections=sections,
                 preferences=prefs, credits=s.get("credits"), intent_ok=intent, constraints_ok=constraints,
                 passed=bool(intent and constraints is not False and ok), ms=r["elapsed_ms"],
-                calls=r["llm_calls"], language=r.get("language"))
+                calls=r["llm_calls"], language=r.get("language"), advice=r.get("advice"),
+                trace=r["trace"] if "language" in r else [])
 
 
 def summarize(rows, mode):
@@ -86,14 +87,19 @@ def main():
             sys.exit("Inputs have changed. Choose a fresh output or remove --resume.")
         rows = last["rows"]
     cases = json.loads(CASES.read_text(encoding="utf8"))
-    agents = {"rules": Agent(), "hybrid": Agent(interpreter=LocalParser())}
+    agents = {"rules": RuleBaseline(), "hybrid": Agent()}
     for case in cases[len(rows):]:
         row = {"case": case}
         for mode, agent in agents.items():
             session = Session(Profile(department=agent.rules.department, admission_year=114, version=agent.rules.version))
             result = agent.run(session, case["input"], DEMO)
             row[mode] = evaluate(case, result)
-        if row["hybrid"]["language"]["mode"] != "local":
+        actual = row["hybrid"]
+        n = 1 if actual["status"] == "needs_action" else 2
+        receipts = actual["language"]["receipts"]
+        if (actual["language"]["mode"] != "local" or len(receipts) != n or
+                actual["calls"] != n or any(not p.get("completion_tokens") for p in receipts) or
+                (n == 2 and actual["advice"]["tool"] != receipts[1]["output"]["tool"])):
             sys.exit(f"{case['id']} model unavailable, no score recorded. Restart service and use --resume.")
         rows.append(row)
         temp = args.out.with_suffix(".tmp")

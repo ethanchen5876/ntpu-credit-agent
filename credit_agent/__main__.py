@@ -29,16 +29,14 @@ def main() -> int:
     parser.add_argument("--question", "-q", action="append", help="同一會話依序執行一或多個問題")
     parser.add_argument("--json", action="store_true", help="輸出 JSON，含完整追蹤")
     parser.add_argument("--out", type=Path, help="將每次檢核的 Markdown 與 JSON 匯出到此資料夾")
-    parser.add_argument("--llm", action="store_true", help="以本機 Qwen3-4B 解析問題")
+    parser.add_argument("--llm", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not args.question and not args.demo:
         parser.error("請提供 --question，或使用 --demo 執行預設案例")
     try:
         evidence = dict(value.split("=", 1) for value in args.evidence)
         database = os.environ.get("AGENT_STATE_DB")
-        from .local_llm import LocalParser
-        agent = Agent(database=Path(database) if database else None,
-                      interpreter=LocalParser() if args.llm else None)
+        agent = Agent(database=Path(database) if database else None)
         profile = Profile(department=args.department, admission_year=args.admission_year,
                           version=args.version if args.version is not None else agent.rules.version,
                           year_level=args.year_level, evidence=evidence)

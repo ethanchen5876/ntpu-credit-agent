@@ -1,13 +1,13 @@
 {
   "metrics": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "cases": 24,
     "passed": 24,
     "calls": 32,
-    "p50_ms": 0.86,
-    "p95_ms": 3.15,
-    "max_ms": 4.79,
-    "max_tool_ms": 1.26,
+    "p50_ms": 1.415,
+    "p95_ms": 5.82,
+    "max_ms": 8.46,
+    "max_tool_ms": 2.67,
     "max_replans": 1,
     "llm_calls": 0
   },
@@ -16,16 +16,17 @@
     "offerings.csv": "7aa290fd6098cd3dba30dae726662821becf1c1a365b691299e0c936a8a0f5d7",
     "demo_transcript.csv": "314cc0350625992668d84965510cd1d4bec3e4ec1e708112edc2dfbc33221494",
     "snapshot.json": "7c772f37b625abd600bbce29377ebd50e348dac8d0d5e5deac84a97bf0882fd6",
-    "final_cases.py": "b127ba6e871f87d8874e006e246acc37a7c10253e289686d7d1b807848de3787",
-    "__init__.py": "2610b37dac730aa1bd48ad38d0d5afed62d4cededc26dd0114cef39347b3eb29",
-    "__main__.py": "7100f32ac88138cd149bb1afd6ca6b638265fdfeacbbe83e12e5531d23d8a76b",
-    "agent.py": "8accb87b0e15fb243b1cbe4ce02ce6b4668b270540d2b4a9582262c7f93435c9",
+    "final_cases.py": "7c8b00121176783d88bed3e197841d5109fb3f8fd925941f20926032b129c438",
+    "__init__.py": "55b86ceee451adbc345bbcdc13a4c33d38b997ac1f77778a3b82b5ced9226532",
+    "__main__.py": "2a96069440824653b0b712673337e82d898b57c2e81f17a9a66f0c691146277a",
+    "advice.py": "6abdcf94bc0ecb51597748e2f1e5743450be491d47f047d1063917ac76943788",
+    "agent.py": "dc0b04f0a53880483a4d5d37998fff88fdf88b0431344d1afba01ad8d8634ebc",
     "data.py": "540c984d30fc094b43b5fbd6722d9183cc78f8cdeb23e001b2d7bd61d9b483b0",
-    "local_llm.py": "a27a09b338b32d2e818bdafa01ee3afc6c3bcee8644da43fb649cc57b0def0f2",
-    "reports.py": "38de39fae87008afd7cbc56553ebf40b3d0b96799ba1add0efc633a3ae0ffca6",
+    "local_llm.py": "c3129411bb3f198ea3427be2b6f1c695f7ab253666b7e18e4190db06a90c4dc3",
+    "reports.py": "dc1d207eb72d2c13ceea5a10f4e7bef31b56cb80d4a805ad45e14abcc1458c72",
     "timetable.py": "a21de93a7ab931f9479ba370927310a81d2660d3ecc8348dfa1d3c354b51fab9",
     "tools.py": "3f2a23f48c278a6aa53434b5b2496b2aa42c42c5486fbade5ad432d38ced193e",
-    "app.py": "db67c90055901d56e313c7d912b4228e10d666856726213bf04654a4cd3f08b7"
+    "app.py": "a25136ad248dc8b69f78f730d7874f7e38786a72882763b01c585f7f506e8207"
   },
   "cases": [
     {
@@ -75,7 +76,7 @@
           },
           "input_sha256": "13fb43b11aaa58aaa7191d2207718db98f62cc8d1dc595c3adc7a7c4a97cde74",
           "status": "ok",
-          "elapsed_ms": 4.79,
+          "elapsed_ms": 8.46,
           "trace": [
             {
               "step": 1,
@@ -106,7 +107,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -138,7 +139,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.96
+              "elapsed_ms": 1.55
             },
             {
               "step": 8,
@@ -156,7 +157,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.88
+              "elapsed_ms": 1.72
             },
             {
               "step": 10,
@@ -178,7 +179,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.18
             },
             {
               "step": 12,
@@ -233,7 +234,7 @@
           },
           "input_sha256": "d0f6819c2c7bbafcb359b33a99cd79deb3ffde54fca77b808a4a281a31469fa5",
           "status": "ok",
-          "elapsed_ms": 0.91,
+          "elapsed_ms": 1.56,
           "trace": [
             {
               "step": 1,
@@ -264,7 +265,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -296,7 +297,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -314,7 +315,7 @@
               "output": {
                 "rows": 100
               },
-              "elapsed_ms": 0.48
+              "elapsed_ms": 0.83
             },
             {
               "step": 10,
@@ -336,7 +337,7 @@
                 "required_missing": 1,
                 "evidence_pending": 0
               },
-              "elapsed_ms": 0.23
+              "elapsed_ms": 0.29
             },
             {
               "step": 12,
@@ -381,7 +382,7 @@
           },
           "input_sha256": "3aafa8c8a4e1e475bd21a18f40b3dcbc1f1213b01f3a95eac06fa8f5d16d39d0",
           "status": "ok",
-          "elapsed_ms": 0.29,
+          "elapsed_ms": 0.52,
           "trace": [
             {
               "step": 1,
@@ -444,7 +445,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -462,7 +463,7 @@
               "output": {
                 "rows": 8
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.11
             },
             {
               "step": 10,
@@ -484,7 +485,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.07
             },
             {
               "step": 12,
@@ -533,7 +534,7 @@
           },
           "input_sha256": "6f8ef78f37fd345a9bb09b9fcb0f95cb9f8acf8daa938f575320ac6502e3a592",
           "status": "ok",
-          "elapsed_ms": 0.32,
+          "elapsed_ms": 0.57,
           "trace": [
             {
               "step": 1,
@@ -596,7 +597,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -614,7 +615,7 @@
               "output": {
                 "rows": 9
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 10,
@@ -636,7 +637,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.09
             },
             {
               "step": 12,
@@ -681,7 +682,7 @@
           },
           "input_sha256": "34a936671e78f5c3cce5c59a552cb257174f11e3a45ce90a082ebc33dbdbf778",
           "status": "blocked_schedule",
-          "elapsed_ms": 1.49,
+          "elapsed_ms": 3.1,
           "trace": [
             {
               "step": 1,
@@ -750,7 +751,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -768,7 +769,7 @@
               "output": {
                 "rows": 2
               },
-              "elapsed_ms": 0.04
+              "elapsed_ms": 0.06
             },
             {
               "step": 10,
@@ -790,7 +791,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.08
             },
             {
               "step": 12,
@@ -809,7 +810,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 1.06
+              "elapsed_ms": 2.12
             },
             {
               "step": 14,
@@ -843,7 +844,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.09
             },
             {
               "step": 17,
@@ -910,7 +911,7 @@
           },
           "input_sha256": "9eb7e79e0f9297681547e7fefbeb53e10f534be7142dcf0f9a93b9489785d267",
           "status": "ok",
-          "elapsed_ms": 2.42,
+          "elapsed_ms": 4.6,
           "trace": [
             {
               "step": 1,
@@ -941,7 +942,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -982,7 +983,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.17
             },
             {
               "step": 8,
@@ -1000,7 +1001,7 @@
               "output": {
                 "rows": 22
               },
-              "elapsed_ms": 0.15
+              "elapsed_ms": 0.27
             },
             {
               "step": 10,
@@ -1022,7 +1023,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.14
             },
             {
               "step": 12,
@@ -1041,7 +1042,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.87
+              "elapsed_ms": 1.44
             },
             {
               "step": 14,
@@ -1077,7 +1078,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.13
+              "elapsed_ms": 0.24
             },
             {
               "step": 17,
@@ -1115,7 +1116,7 @@
                 ],
                 "skipped_conflicts": 3
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.13
             },
             {
               "step": 20,
@@ -1154,7 +1155,7 @@
                 "credits": 18.0,
                 "issues": []
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.11
             },
             {
               "step": 23,
@@ -1178,7 +1179,7 @@
               "output": {
                 "projected_total": 58.0
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.15
             },
             {
               "step": 26,
@@ -1237,7 +1238,7 @@
           },
           "input_sha256": "c5c51d915b53db9128f3a1aeda364e37359d847bf499c1eb5d56cdcf8297b7e0",
           "status": "ok",
-          "elapsed_ms": 0.3,
+          "elapsed_ms": 0.6,
           "trace": [
             {
               "step": 1,
@@ -1300,7 +1301,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -1318,7 +1319,7 @@
               "output": {
                 "rows": 3
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.14
             },
             {
               "step": 10,
@@ -1340,7 +1341,7 @@
                 "required_missing": 25,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.04
+              "elapsed_ms": 0.07
             },
             {
               "step": 12,
@@ -1389,7 +1390,7 @@
           },
           "input_sha256": "e6d62256fb6c8fd645e4aaadfa9c070b07bec7214c8ef5681a169fbcae1d676d",
           "status": "ok",
-          "elapsed_ms": 0.24,
+          "elapsed_ms": 0.5,
           "trace": [
             {
               "step": 1,
@@ -1452,7 +1453,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -1470,7 +1471,7 @@
               "output": {
                 "rows": 3
               },
-              "elapsed_ms": 0.04
+              "elapsed_ms": 0.08
             },
             {
               "step": 10,
@@ -1492,7 +1493,7 @@
                 "required_missing": 25,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.06
             },
             {
               "step": 12,
@@ -1537,7 +1538,7 @@
           },
           "input_sha256": "910d42b3c8653203dcd4ce9c868333caea2279cf997182eeec1b790af1bd4f80",
           "status": "needs_action",
-          "elapsed_ms": 0.05,
+          "elapsed_ms": 0.1,
           "trace": [
             {
               "step": 1,
@@ -1602,7 +1603,7 @@
           },
           "input_sha256": "612f676d1e51212b9812de9e517b03c4f37eeddd76a3cf981a32bbd050466554",
           "status": "needs_action",
-          "elapsed_ms": 0.03,
+          "elapsed_ms": 0.06,
           "trace": [
             {
               "step": 1,
@@ -1634,7 +1635,7 @@
                 "message": "目前沒有符合這組學籍的課規。",
                 "remedy": "核對資料。目前內建 資訊工程學系 114 入學版 （NTPU-CSIE-114-20250410）。"
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -1687,7 +1688,7 @@
           },
           "input_sha256": "9aed937502f038649a41cf74ba056e14d5e8104619de30d6073092abc985e337",
           "status": "blocked_schedule",
-          "elapsed_ms": 1.33,
+          "elapsed_ms": 2.28,
           "trace": [
             {
               "step": 1,
@@ -1756,7 +1757,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -1774,7 +1775,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.17
+              "elapsed_ms": 0.27
             },
             {
               "step": 10,
@@ -1796,7 +1797,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.12
             },
             {
               "step": 12,
@@ -1815,7 +1816,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.89
+              "elapsed_ms": 1.53
             },
             {
               "step": 14,
@@ -1849,7 +1850,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.04
             },
             {
               "step": 17,
@@ -1906,7 +1907,7 @@
           },
           "input_sha256": "3711a8cfe28744a2da35da6e6c81c5541026e63a0fe025891b3750820d2b8d1d",
           "status": "blocked_schedule",
-          "elapsed_ms": 0.32,
+          "elapsed_ms": 0.6,
           "trace": [
             {
               "step": 1,
@@ -1975,7 +1976,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -1993,7 +1994,7 @@
               "output": {
                 "rows": 0
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.04
             },
             {
               "step": 10,
@@ -2015,7 +2016,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.05
             },
             {
               "step": 12,
@@ -2034,7 +2035,7 @@
               "output": {
                 "sections": 3
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.1
             },
             {
               "step": 14,
@@ -2069,7 +2070,7 @@
                   "TIME_CONFLICT"
                 ]
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.04
             },
             {
               "step": 17,
@@ -2125,7 +2126,7 @@
           },
           "input_sha256": "3360bdeb65bf064576eaf4c614e4a85ba3ab8a3930f5c35eccc81c15f27a77f8",
           "status": "ok",
-          "elapsed_ms": 0.41,
+          "elapsed_ms": 0.57,
           "trace": [
             {
               "step": 1,
@@ -2194,7 +2195,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -2212,7 +2213,7 @@
               "output": {
                 "rows": 0
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.03
             },
             {
               "step": 10,
@@ -2234,7 +2235,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.05
             },
             {
               "step": 12,
@@ -2253,7 +2254,7 @@
               "output": {
                 "sections": 3
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.08
             },
             {
               "step": 14,
@@ -2286,7 +2287,7 @@
                 "credits": 9.0,
                 "issues": []
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.03
             },
             {
               "step": 17,
@@ -2310,7 +2311,7 @@
               "output": {
                 "projected_total": 9.0
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.06
             },
             {
               "step": 20,
@@ -2365,7 +2366,7 @@
           },
           "input_sha256": "dea83460357aa7b1e8ec7ffec908423319a8e9b9b4ebc768c75cccadd70180c9",
           "status": "ok",
-          "elapsed_ms": 0.37,
+          "elapsed_ms": 0.61,
           "trace": [
             {
               "step": 1,
@@ -2434,7 +2435,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -2452,7 +2453,7 @@
               "output": {
                 "rows": 0
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.03
             },
             {
               "step": 10,
@@ -2474,7 +2475,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.05
             },
             {
               "step": 12,
@@ -2493,7 +2494,7 @@
               "output": {
                 "sections": 3
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.1
             },
             {
               "step": 14,
@@ -2526,7 +2527,7 @@
                 "credits": 9.0,
                 "issues": []
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.03
             },
             {
               "step": 17,
@@ -2550,7 +2551,7 @@
               "output": {
                 "projected_total": 9.0
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.05
             },
             {
               "step": 20,
@@ -2581,7 +2582,7 @@
           },
           "input_sha256": "a42e814c889fb00f4690e8d139e6d6e7b57f99fd0b2ee4e923e872ddef53983d",
           "status": "blocked_schedule",
-          "elapsed_ms": 0.3,
+          "elapsed_ms": 0.48,
           "trace": [
             {
               "step": 1,
@@ -2650,7 +2651,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -2668,7 +2669,7 @@
               "output": {
                 "rows": 0
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.03
             },
             {
               "step": 10,
@@ -2690,7 +2691,7 @@
                 "required_missing": 26,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.04
             },
             {
               "step": 12,
@@ -2709,7 +2710,7 @@
               "output": {
                 "sections": 3
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.08
             },
             {
               "step": 14,
@@ -2745,7 +2746,7 @@
                   "WEEKS_UNKNOWN"
                 ]
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.04
             },
             {
               "step": 17,
@@ -2804,7 +2805,7 @@
           },
           "input_sha256": "a15b39b90e9bcad0a8b238d545996535825bdf733215a8a057d4b87874eaaaa4",
           "status": "blocked_schedule",
-          "elapsed_ms": 1.39,
+          "elapsed_ms": 2.27,
           "trace": [
             {
               "step": 1,
@@ -2874,7 +2875,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.15
             },
             {
               "step": 8,
@@ -2892,7 +2893,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.14
+              "elapsed_ms": 0.22
             },
             {
               "step": 10,
@@ -2914,7 +2915,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.1
             },
             {
               "step": 12,
@@ -2933,7 +2934,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.88
+              "elapsed_ms": 1.49
             },
             {
               "step": 14,
@@ -2972,7 +2973,7 @@
                   "CREDIT_MAX"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.11
             },
             {
               "step": 17,
@@ -3040,7 +3041,7 @@
           },
           "input_sha256": "feba4ad615a3b662de988484f88c7ebe6765d78d349a42f2e710e29602414e31",
           "status": "ok",
-          "elapsed_ms": 3.15,
+          "elapsed_ms": 4.89,
           "trace": [
             {
               "step": 1,
@@ -3110,7 +3111,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.15
             },
             {
               "step": 8,
@@ -3128,7 +3129,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.14
+              "elapsed_ms": 0.28
             },
             {
               "step": 10,
@@ -3150,7 +3151,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.11
             },
             {
               "step": 12,
@@ -3169,7 +3170,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 1.26
+              "elapsed_ms": 1.54
             },
             {
               "step": 14,
@@ -3208,7 +3209,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.04
             },
             {
               "step": 17,
@@ -3248,7 +3249,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.11
+              "elapsed_ms": 0.19
             },
             {
               "step": 20,
@@ -3291,7 +3292,7 @@
                 ],
                 "skipped_conflicts": 24
               },
-              "elapsed_ms": 0.33
+              "elapsed_ms": 0.65
             },
             {
               "step": 23,
@@ -3337,7 +3338,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.12
             },
             {
               "step": 26,
@@ -3388,7 +3389,7 @@
                 "visited_nodes": 35,
                 "node_limit": 5000
               },
-              "elapsed_ms": 0.36
+              "elapsed_ms": 0.6
             },
             {
               "step": 29,
@@ -3433,7 +3434,7 @@
                 "credits": 24.0,
                 "issues": []
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.15
             },
             {
               "step": 32,
@@ -3457,7 +3458,7 @@
               "output": {
                 "projected_total": 64.0
               },
-              "elapsed_ms": 0.11
+              "elapsed_ms": 0.2
             },
             {
               "step": 35,
@@ -3520,7 +3521,7 @@
           },
           "input_sha256": "c270b095caaf2d7a3efe5fb040e1c2e5215e0c0d23ff5492f7678b471d482e1f",
           "status": "blocked_schedule",
-          "elapsed_ms": 1.33,
+          "elapsed_ms": 2.43,
           "trace": [
             {
               "step": 1,
@@ -3551,7 +3552,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -3589,7 +3590,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.16
             },
             {
               "step": 8,
@@ -3607,7 +3608,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.16
+              "elapsed_ms": 0.26
             },
             {
               "step": 10,
@@ -3629,7 +3630,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.1
             },
             {
               "step": 12,
@@ -3648,7 +3649,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.83
+              "elapsed_ms": 1.47
             },
             {
               "step": 14,
@@ -3690,7 +3691,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.04
+              "elapsed_ms": 0.07
             },
             {
               "step": 17,
@@ -3752,7 +3753,7 @@
           },
           "input_sha256": "5854729e4a3a76e6fe1a1679f212bf224ffdc36202e8c006e3ae9e823dc602d7",
           "status": "ok",
-          "elapsed_ms": 0.87,
+          "elapsed_ms": 1.45,
           "trace": [
             {
               "step": 1,
@@ -3815,7 +3816,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -3833,7 +3834,7 @@
               "output": {
                 "rows": 101
               },
-              "elapsed_ms": 0.5
+              "elapsed_ms": 0.74
             },
             {
               "step": 10,
@@ -3855,7 +3856,7 @@
                 "required_missing": 0,
                 "evidence_pending": 1
               },
-              "elapsed_ms": 0.19
+              "elapsed_ms": 0.36
             },
             {
               "step": 12,
@@ -3888,7 +3889,7 @@
           },
           "input_sha256": "2712ebed01c039524f20f6560a4da58d00f604c83f557a162d1057d98f7e2015",
           "status": "ok",
-          "elapsed_ms": 0.85,
+          "elapsed_ms": 1.38,
           "trace": [
             {
               "step": 1,
@@ -3951,7 +3952,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -3969,7 +3970,7 @@
               "output": {
                 "rows": 101
               },
-              "elapsed_ms": 0.46
+              "elapsed_ms": 0.73
             },
             {
               "step": 10,
@@ -3991,7 +3992,7 @@
                 "required_missing": 0,
                 "evidence_pending": 0
               },
-              "elapsed_ms": 0.2
+              "elapsed_ms": 0.33
             },
             {
               "step": 12,
@@ -4048,7 +4049,7 @@
           },
           "input_sha256": "01e3a179ceeebd1052e804029b0992221009474134456088c45fa2b3797ca094",
           "status": "ok",
-          "elapsed_ms": 1.84,
+          "elapsed_ms": 2.89,
           "trace": [
             {
               "step": 1,
@@ -4120,7 +4121,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.16
             },
             {
               "step": 8,
@@ -4138,7 +4139,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.16
+              "elapsed_ms": 0.26
             },
             {
               "step": 10,
@@ -4160,7 +4161,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.1
             },
             {
               "step": 12,
@@ -4179,7 +4180,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.96
+              "elapsed_ms": 1.4
             },
             {
               "step": 14,
@@ -4215,7 +4216,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.11
+              "elapsed_ms": 0.19
             },
             {
               "step": 17,
@@ -4253,7 +4254,7 @@
                 ],
                 "skipped_conflicts": 3
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.1
             },
             {
               "step": 20,
@@ -4292,7 +4293,7 @@
                 "credits": 18.0,
                 "issues": []
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.13
             },
             {
               "step": 23,
@@ -4316,7 +4317,7 @@
               "output": {
                 "projected_total": 58.0
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 26,
@@ -4351,7 +4352,7 @@
           },
           "input_sha256": "4dd2c75899b1813451519879ac7c8d43d5617f5cea18995dcdcf8ff1d61fcbf9",
           "status": "blocked_schedule",
-          "elapsed_ms": 1.59,
+          "elapsed_ms": 2.63,
           "trace": [
             {
               "step": 1,
@@ -4420,7 +4421,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -4438,7 +4439,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.15
+              "elapsed_ms": 0.24
             },
             {
               "step": 10,
@@ -4460,7 +4461,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.12
             },
             {
               "step": 12,
@@ -4479,7 +4480,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.91
+              "elapsed_ms": 1.42
             },
             {
               "step": 14,
@@ -4515,7 +4516,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.12
+              "elapsed_ms": 0.19
             },
             {
               "step": 17,
@@ -4552,7 +4553,7 @@
                 ],
                 "skipped_conflicts": 2
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.08
             },
             {
               "step": 20,
@@ -4592,7 +4593,7 @@
                   "LIMIT_INCOMPATIBLE"
                 ]
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.11
             },
             {
               "step": 23,
@@ -4653,7 +4654,7 @@
           },
           "input_sha256": "f294c81c4e8cdf16d1e7361a07786bdff468a71268161d0523a5c9b6ec0a7ca0",
           "status": "needs_action",
-          "elapsed_ms": 0.2,
+          "elapsed_ms": 0.39,
           "trace": [
             {
               "step": 1,
@@ -4716,7 +4717,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -4736,7 +4737,7 @@
                 "message": "CSV 欄位有誤。必填欄位為 course_id、credits、status、term。",
                 "remedy": "使用 UTF-8 範本，移除姓名、學號等額外欄位。"
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.04
             },
             {
               "step": 10,
@@ -4769,7 +4770,7 @@
           },
           "input_sha256": "9bb6823a78d2515b1a1ce616cdc13e1cc5d697818eb4642200818a83b0e72885",
           "status": "needs_action",
-          "elapsed_ms": 0.21,
+          "elapsed_ms": 0.34,
           "trace": [
             {
               "step": 1,
@@ -4832,7 +4833,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.12
             },
             {
               "step": 8,
@@ -4852,7 +4853,7 @@
                 "message": "第 2 列的 credits 不符合格式。",
                 "remedy": "請核對課號、學期、非負學分、狀態與分數。"
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.09
             },
             {
               "step": 10,
@@ -4885,7 +4886,7 @@
           },
           "input_sha256": "711fbb012077bb0729768f66218e7aa67524f2e077ba7f0fd955969be96a09a2",
           "status": "needs_action",
-          "elapsed_ms": 0.18,
+          "elapsed_ms": 0.34,
           "trace": [
             {
               "step": 1,
@@ -4948,7 +4949,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.12
             },
             {
               "step": 8,
@@ -4968,7 +4969,7 @@
                 "message": "第 2 列的永久課號未收錄。",
                 "remedy": "請對照課程代碼表。未收錄的外系或歷年科目須先核對分類及來源。"
               },
-              "elapsed_ms": 0.03
+              "elapsed_ms": 0.06
             },
             {
               "step": 10,
@@ -5033,7 +5034,7 @@
           },
           "input_sha256": "4c7885d96ba07a865054efe96d7c5d6c616641274eac34de76e1678d11c6994c",
           "status": "ok",
-          "elapsed_ms": 0.42,
+          "elapsed_ms": 0.76,
           "trace": [
             {
               "step": 1,
@@ -5096,7 +5097,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.13
             },
             {
               "step": 8,
@@ -5114,7 +5115,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.17
+              "elapsed_ms": 0.28
             },
             {
               "step": 10,
@@ -5136,7 +5137,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.13
             },
             {
               "step": 12,
@@ -5189,7 +5190,7 @@
           },
           "input_sha256": "00cf5c383bde243b2d4cd98b51499997307774151da5b3dbdd6885523139429e",
           "status": "ok",
-          "elapsed_ms": 1.75,
+          "elapsed_ms": 3.4,
           "trace": [
             {
               "step": 1,
@@ -5262,7 +5263,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.15
             },
             {
               "step": 8,
@@ -5280,7 +5281,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.14
+              "elapsed_ms": 0.23
             },
             {
               "step": 10,
@@ -5302,7 +5303,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.1
             },
             {
               "step": 12,
@@ -5321,7 +5322,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.88
+              "elapsed_ms": 1.83
             },
             {
               "step": 14,
@@ -5358,7 +5359,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.11
+              "elapsed_ms": 0.19
             },
             {
               "step": 17,
@@ -5396,7 +5397,7 @@
                 ],
                 "skipped_conflicts": 1
               },
-              "elapsed_ms": 0.13
+              "elapsed_ms": 0.26
             },
             {
               "step": 20,
@@ -5435,7 +5436,7 @@
                 "credits": 16.0,
                 "issues": []
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.09
             },
             {
               "step": 23,
@@ -5459,7 +5460,7 @@
               "output": {
                 "projected_total": 56.0
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.13
             },
             {
               "step": 26,
@@ -5519,7 +5520,7 @@
           },
           "input_sha256": "5b6095b6ab0b9755411db74a44a3f46c52069dc98957831d454e59eadb223f9b",
           "status": "ok",
-          "elapsed_ms": 1.91,
+          "elapsed_ms": 5.82,
           "trace": [
             {
               "step": 1,
@@ -5550,7 +5551,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -5591,7 +5592,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.2
             },
             {
               "step": 8,
@@ -5609,7 +5610,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.15
+              "elapsed_ms": 0.29
             },
             {
               "step": 10,
@@ -5631,7 +5632,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.11
             },
             {
               "step": 12,
@@ -5650,7 +5651,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.84
+              "elapsed_ms": 2.67
             },
             {
               "step": 14,
@@ -5687,7 +5688,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.11
+              "elapsed_ms": 0.43
             },
             {
               "step": 17,
@@ -5727,7 +5728,7 @@
                 ],
                 "skipped_conflicts": 22
               },
-              "elapsed_ms": 0.26
+              "elapsed_ms": 0.54
             },
             {
               "step": 20,
@@ -5768,7 +5769,7 @@
                 "credits": 20.0,
                 "issues": []
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.3
             },
             {
               "step": 23,
@@ -5792,7 +5793,7 @@
               "output": {
                 "projected_total": 60.0
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.35
             },
             {
               "step": 26,
@@ -5854,7 +5855,7 @@
           },
           "input_sha256": "49a9462873accbd7c100d89051a89ad4ceb761836a17536b032ab3b58197ad37",
           "status": "ok",
-          "elapsed_ms": 2.1,
+          "elapsed_ms": 4.65,
           "trace": [
             {
               "step": 1,
@@ -5885,7 +5886,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -5924,7 +5925,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.3
             },
             {
               "step": 8,
@@ -5942,7 +5943,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.14
+              "elapsed_ms": 0.33
             },
             {
               "step": 10,
@@ -5964,7 +5965,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.06
+              "elapsed_ms": 0.12
             },
             {
               "step": 12,
@@ -5983,7 +5984,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.84
+              "elapsed_ms": 1.56
             },
             {
               "step": 14,
@@ -6022,7 +6023,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.05
             },
             {
               "step": 17,
@@ -6062,7 +6063,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.19
             },
             {
               "step": 20,
@@ -6105,7 +6106,7 @@
                 ],
                 "skipped_conflicts": 19
               },
-              "elapsed_ms": 0.27
+              "elapsed_ms": 0.57
             },
             {
               "step": 23,
@@ -6149,7 +6150,7 @@
                 "credits": 20.0,
                 "issues": []
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.12
             },
             {
               "step": 26,
@@ -6173,7 +6174,7 @@
               "output": {
                 "projected_total": 60.0
               },
-              "elapsed_ms": 0.09
+              "elapsed_ms": 0.13
             },
             {
               "step": 29,
@@ -6209,7 +6210,7 @@
           },
           "input_sha256": "f755081ba2e69bcac0c6f6d4094a71cedb39b23bbc7b0b47b968bb5289728fa7",
           "status": "ok",
-          "elapsed_ms": 1.72,
+          "elapsed_ms": 3.2,
           "trace": [
             {
               "step": 1,
@@ -6240,7 +6241,7 @@
                 "version": "NTPU-CSIE-114-20250410",
                 "course_count": 107
               },
-              "elapsed_ms": 0.0
+              "elapsed_ms": 0.01
             },
             {
               "step": 5,
@@ -6278,7 +6279,7 @@
                   "PREREQ-AI"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.15
             },
             {
               "step": 8,
@@ -6296,7 +6297,7 @@
               "output": {
                 "rows": 21
               },
-              "elapsed_ms": 0.14
+              "elapsed_ms": 0.3
             },
             {
               "step": 10,
@@ -6318,7 +6319,7 @@
                 "required_missing": 16,
                 "evidence_pending": 5
               },
-              "elapsed_ms": 0.07
+              "elapsed_ms": 0.11
             },
             {
               "step": 12,
@@ -6337,7 +6338,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.84
+              "elapsed_ms": 1.44
             },
             {
               "step": 14,
@@ -6376,7 +6377,7 @@
                   "CREDIT_MIN"
                 ]
               },
-              "elapsed_ms": 0.02
+              "elapsed_ms": 0.04
             },
             {
               "step": 17,
@@ -6416,7 +6417,7 @@
                   "PREREQUISITE": 1
                 }
               },
-              "elapsed_ms": 0.1
+              "elapsed_ms": 0.18
             },
             {
               "step": 20,
@@ -6457,7 +6458,7 @@
                 ],
                 "skipped_conflicts": 1
               },
-              "elapsed_ms": 0.15
+              "elapsed_ms": 0.28
             },
             {
               "step": 23,
@@ -6499,7 +6500,7 @@
                 "credits": 16.0,
                 "issues": []
               },
-              "elapsed_ms": 0.05
+              "elapsed_ms": 0.09
             },
             {
               "step": 26,
@@ -6523,7 +6524,7 @@
               "output": {
                 "projected_total": 56.0
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.14
             },
             {
               "step": 29,
@@ -6583,7 +6584,7 @@
           },
           "input_sha256": "3a619b57830a5c39feb6f49c9eaf41303336a7200cf39f7273bc71d27b9e6ff3",
           "status": "ok",
-          "elapsed_ms": 0.18,
+          "elapsed_ms": 0.39,
           "trace": [
             {
               "step": 1,
@@ -6649,7 +6650,7 @@
                   "GEN-DIM"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.14
             },
             {
               "step": 8,
@@ -6676,7 +6677,7 @@
           },
           "input_sha256": "aa3c5f3fe3be8ee0e272f3476fa5de63b49a2d22002270f3c38a82202117f43e",
           "status": "ok",
-          "elapsed_ms": 1.08,
+          "elapsed_ms": 1.92,
           "trace": [
             {
               "step": 1,
@@ -6741,7 +6742,7 @@
                   "CS-TOTAL"
                 ]
               },
-              "elapsed_ms": 0.08
+              "elapsed_ms": 0.12
             },
             {
               "step": 8,
@@ -6760,7 +6761,7 @@
               "output": {
                 "sections": 48
               },
-              "elapsed_ms": 0.85
+              "elapsed_ms": 1.53
             },
             {
               "step": 10,

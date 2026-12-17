@@ -243,8 +243,11 @@ def main():
     offerings_bytes = (DATA_DIR / "offerings.csv").read_bytes()
     transcript_bytes = (DATA_DIR / "demo_transcript.csv").read_bytes()
     # The original baseline supports an optional network mode. Keep all paired runs local.
-    os.environ["AGENT_LLM"] = "0"
-    agent = Agent()
+    if args.variant == "enhanced":
+        from scripts.rule_baseline import RuleBaseline
+        agent = RuleBaseline()
+    else:
+        agent = Agent()
     inputs = (json.loads(rules_bytes), offerings_bytes, transcript_bytes)
     records = [run_one(case, dataset["fixtures"], agent, inputs) for case in dataset["cases"]]
     if len(records) != 20 or len({record["id"] for record in records}) != 20:

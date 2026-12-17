@@ -10,13 +10,14 @@ from itertools import product
 from pathlib import Path
 
 from credit_agent import __version__
-from credit_agent.agent import Agent, Session
+from credit_agent.agent import Session
+from scripts.rule_baseline import RuleBaseline
 from credit_agent.data import DATA_DIR, Profile
 from run_cases import check_schedule
 
 
 def evaluate():
-    agent = Agent()
+    agent = RuleBaseline()
     data = json.loads((DATA_DIR / "rules.json").read_bytes())
     sample = (DATA_DIR / "demo_transcript.csv").read_bytes()
     profile = Profile(department=agent.rules.department, admission_year=114, version=agent.rules.version)

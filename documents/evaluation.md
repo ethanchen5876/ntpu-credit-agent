@@ -1,16 +1,20 @@
 # 驗收指令與資料索引
 
-先在專案根目錄依 [README](../README.md) 建置。執行 `bash scripts/verify.sh` 只需期末版映像。各測試組有重疊情境，請分開判讀，勿合併為不重複的樣本總數。
+先在專案根目錄依 [README](../README.md) 建置。執行 `bash scripts/verify.sh` 需要期末版與本機模型兩個容器環境。各測試組有重疊情境，請分開判讀，勿合併為不重複的樣本總數。
 
 | 測試組 | 輸入與判準 | 留存的執行資料 |
 | --- | --- | --- |
-| 口語 L01-L36 | [原始題目與標註](../experiments/language_cases.json)、[比較器](../experiments/language.py) | [兩模式逐題輸出](../experiments/results/language.json)、[真實網頁測試](../experiments/results/smoke.txt) |
+| 正式服務 | [CLI 核對](../scripts/live_check.py) | [模型及 SHA](../experiments/results/model.txt)、[示範](../experiments/results/demo.json)、[重排](../experiments/results/replan.json)、[衝堂](../experiments/results/conflict.json)、[隔離](../experiments/results/offline.json) |
+| 工具選擇 D01-D12 | [固定問句與預期代號](../experiments/selection.py) | [逐題實際工具與推論](../experiments/results/selection.json) |
+| 口語 L01-L36 | [原始題目與標註](../experiments/language_cases.json)、[比較器](../experiments/language.py) | [兩模式逐題輸出](../experiments/results/language.json)、[真實網頁測試](../experiments/results/ui.jsonl) |
 | 期末 T01-T24 | [輸入、構造方式與預期值](../scripts/final_cases.py) | [各案輸入、預期、實際、結果與逐輪追蹤](../experiments/results/final.json) |
 | 延伸 S001-S297 | [交叉測試程式](../experiments/sweep.py) | [目標、實際課表與逐案檢查](../experiments/results/sweep.json) |
 | 作業二 A01-A10 | [原始回歸案例](../scripts/run_cases.py) | [各案與錯誤碼](../experiments/results/legacy.json) |
 | 排課對照 E01-E20 | [資料集](../experiments/cases.json) 與 [獨立評分器](../experiments/run_cases.py) | [基準](../experiments/results/baseline.json)、[期末](../experiments/results/enhanced.json)、[配對](../experiments/results/comparison.json) |
 | 單元與 Streamlit | [測試程式](../tests/) | [逐項紀錄](../experiments/results/unittest.txt) |
 | 部署及重啟 | [暫用容器與卷](../scripts/check_restart.sh) | [重啟紀錄](../experiments/results/restart.txt)、[執行環境](../experiments/results/environment.txt) |
+
+L 組使用 `bash scripts/language.sh`。D 組使用 `bash experiments/selection.sh`，每題新會話，核對任務、工具代號及實際工具呼叫。試排題還檢查學分，衝堂題須阻擋且無預估。D 組人工設定偏好答案，其他可行建議仍可能判為不符。兩組都使用本機服務，A/T/E/S 用 RuleBaseline 隔離驗證工具層。
 
 ## 期末案例判讀
 

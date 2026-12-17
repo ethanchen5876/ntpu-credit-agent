@@ -1,0 +1,101 @@
+{
+  "run_id": "ec90a610c3d64f5d",
+  "created_at": "2026-12-17T13:02:29.607036+00:00",
+  "agent_version": "1.2.0",
+  "rule_version": "NTPU-CSIE-114-20250410",
+  "term": "115-1",
+  "snapshot": {
+    "term": "115-1",
+    "retrieved_on": "2026-11-19",
+    "scope": "資工系學士班查詢 36 列，另收錄六向度各 2 列",
+    "url": "https://sea.cc.ntpu.edu.tw/pls/dev_stud/course_query_all.queryByAllConditions?qEdu=U&qCollege=&qdept=TU01&qYear=115&qTerm=1&qGrade=&qClass=&cour=&teach=&qMemo=&week=&seq1=A&seq2=M",
+    "section_count": 48,
+    "input": "內建校方快照"
+  },
+  "input_sha256": "01e3a179ceeebd1052e804029b0992221009474134456088c45fa2b3797ca094",
+  "status": "needs_action",
+  "trace": [
+    {
+      "step": 1,
+      "event": "input",
+      "message": "收到本次問題及資料設定",
+      "sha256": "01e3a179ceeebd1052e804029b0992221009474134456088c45fa2b3797ca094"
+    },
+    {
+      "step": 2,
+      "event": "decision",
+      "message": "確認適用的課規版本，再決定要用哪些工具"
+    },
+    {
+      "step": 3,
+      "event": "tool_call",
+      "message": "match_rules",
+      "arguments": {
+        "department": "資工系學士班",
+        "admission_year": 114
+      }
+    },
+    {
+      "step": 4,
+      "event": "observation",
+      "message": "match_rules",
+      "status": "ok",
+      "output": {
+        "version": "NTPU-CSIE-114-20250410",
+        "course_count": 107
+      },
+      "elapsed_ms": 0.01
+    },
+    {
+      "step": 5,
+      "event": "llm_call",
+      "message": "Qwen3-4B 解析需求",
+      "phase": "route",
+      "model": "qwen3-4b-local",
+      "source": "text",
+      "last_task": null
+    },
+    {
+      "step": 6,
+      "event": "llm_error",
+      "message": "本機推論未完成，停止服務本輪請求",
+      "phase": "route",
+      "reason": "URLError"
+    },
+    {
+      "step": 7,
+      "event": "decision",
+      "message": "資料或條件需要補正，停止目前工作流",
+      "code": "LLM_UNAVAILABLE"
+    },
+    {
+      "step": 8,
+      "event": "result",
+      "message": "本機模型無法完成推論，未套用本輪條件。",
+      "status": "needs_action"
+    }
+  ],
+  "llm_calls": 1,
+  "replans": 0,
+  "language": {
+    "model": "qwen3-4b-local",
+    "mode": "error",
+    "elapsed_ms": 14.78,
+    "receipts": [],
+    "reason": "URLError"
+  },
+  "error": {
+    "code": "LLM_UNAVAILABLE",
+    "message": "本機模型無法完成推論，未套用本輪條件。",
+    "remedy": "請確認 ntpu-qwen-local 已就緒，再重新執行。"
+  },
+  "message": "本機模型無法完成推論，未套用本輪條件。",
+  "revision": 0,
+  "preferences": {
+    "minimum": "12",
+    "maximum": "18",
+    "blocked": [],
+    "prioritize_required": true
+  },
+  "elapsed_ms": 15.49
+}

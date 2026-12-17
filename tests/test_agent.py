@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from credit_agent.__main__ import DEMO_QUESTION
-from credit_agent.agent import Agent, Session
+from credit_agent.agent import Session
+from scripts.rule_baseline import RuleBaseline
 from credit_agent.data import DATA_DIR, Course, Profile, TranscriptRow, import_offerings, import_transcript, parse_meetings
 from credit_agent.reports import export_report
 from credit_agent.tools import audit_credits, conflicts
@@ -15,7 +16,7 @@ from credit_agent.tools import audit_credits, conflicts
 class AgentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.agent = Agent()
+        cls.agent = RuleBaseline()
         cls.rules = cls.agent.rules
         cls.sample = (DATA_DIR / "demo_transcript.csv").read_bytes()
         cls.rows = import_transcript(cls.sample, cls.rules)
@@ -294,7 +295,7 @@ class AgentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             destination = Path(folder)
             database = destination / "state.sqlite3"
-            agent = Agent(database=database)
+            agent = RuleBaseline(database=database)
             result = agent.run(self.session(), DEMO_QUESTION, self.sample)
             md, raw = export_report(result, destination)
             report = json.loads(raw.read_text(encoding="utf-8"))
@@ -306,10 +307,10 @@ class AgentTests(unittest.TestCase):
             self.assertNotIn("TU99U30004", row)
             self.assertEqual(json.loads(row)["input_sha256"], report["input_sha256"])
 
-    def test_local_routing_ignores_legacy_model_settings(self):
+    def test_rule_control_is_offline(self):
         with patch.dict("os.environ", {"AGENT_LLM": "1", "OPENAI_API_KEY": "unused-test-key"}):
             with patch("socket.socket.connect", side_effect=AssertionError("network call")) as connect:
-                result = Agent().run(self.session(), "畢業學分檢核 規章。", self.sample)
+                result = RuleBaseline().run(self.session(), "畢業學分檢核 規章。", self.sample)
                 connect.assert_not_called()
         self.assertEqual(result["task"], "audit")
         self.assertEqual(result["audit"]["total"], 40)
