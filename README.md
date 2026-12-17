@@ -165,6 +165,10 @@ podman build --layers -t localhost/ntpu-credit-agent:a2-baseline ../ntpu-a2-base
 bash scripts/replay_experiment.sh
 ```
 
+### 作業二與本機服務的實際課表比較
+
+先完成上面的跨版本實驗及 `bash scripts/language.sh`。再執行 `bash experiments/outcomes.sh`。這會在隔離的作業二映像重跑相同問句，與 language.json 中兩組既有輸出比較。只取原標註為本學期可成功試排的 19 題。檢查每份實際課表的學分、避排、保留班別及班別資格，不比對不同版本的內部偏好欄位。原版通過 2 題，期末規則對照 6 題，本機模型版 19 題。這是刻意收錄口語與修正需求的開發樣本。[評分程式](experiments/schedule_outcomes.py) · [逐案輸入與結果](experiments/results/outcomes.json)
+
 ## 除錯建議
 
 | 狀況 | 處理 |

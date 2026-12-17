@@ -4,6 +4,7 @@
 
 | 測試組 | 輸入與判準 | 留存的執行資料 |
 | --- | --- | --- |
+| 可行課表 19 題 | [跨版本評分](../experiments/schedule_outcomes.py) | [原版、規則對照與本機模型版](../experiments/results/outcomes.json) |
 | 正式服務 | [CLI 核對](../scripts/live_check.py) | [模型及 SHA](../experiments/results/model.txt)、[示範](../experiments/results/demo.json)、[重排](../experiments/results/replan.json)、[衝堂](../experiments/results/conflict.json)、[隔離](../experiments/results/offline.json) |
 | 工具選擇 D01-D12 | [固定問句與預期代號](../experiments/selection.py) | [逐題實際工具與推論](../experiments/results/selection.json) |
 | 口語 L01-L36 | [原始題目與標註](../experiments/language_cases.json)、[比較器](../experiments/language.py) | [兩模式逐題輸出](../experiments/results/language.json)、[真實網頁測試](../experiments/results/ui.jsonl) |

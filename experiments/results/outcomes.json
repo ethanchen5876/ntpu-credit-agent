@@ -1,0 +1,1239 @@
+{
+  "baseline_sha256": "8e6456e2a7875760c2c8b14a6e63ce776bf5f9b81f88b45f6bfe0b813699c411",
+  "language_sha256": "12f4a7a67f7d1165ab68191b9cfa1f05a91d59a456fb765be08f1a5803627f87",
+  "scores": {
+    "baseline": 2,
+    "rules": 6,
+    "hybrid": 19
+  },
+  "rows": [
+    {
+      "case": {
+        "id": "L01",
+        "input": "幫我排20學分，避開週五下午",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "5PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-zNObWIBXHwfRaHY5DO3xde4vz7xMPmPD",
+        "chatcmpl-jgBaoiFBvFBijhGlT2mEOkiVBP6hIHi2"
+      ]
+    },
+    {
+      "case": {
+        "id": "L02",
+        "input": "請規劃 115-1 的課表，16學分，週五下午不要排課，優先安排缺少的必修。",
+        "task": "plan",
+        "credits": 16,
+        "avoid": [
+          "5PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [
+          "18: credit limit"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "16",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556"
+        ],
+        "checked_credits": "16",
+        "issues": [],
+        "passed": true
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "16",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556"
+        ],
+        "checked_credits": "16",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-QvSuz3QOz6dztrPlDGAQ5ToS37R5wlRa",
+        "chatcmpl-WHkz1ayrMazG0nBWEcljnt6llXeOb0aS"
+      ]
+    },
+    {
+      "case": {
+        "id": "L03",
+        "input": "幫我規劃二十學分課表",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [
+          "18: credit limit"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-Vs0wFreH3ZfqQnCPmi2qv6s3nb1BEXDY",
+        "chatcmpl-FVeAMJHUTeIbknjJa244cgjt8fsoT2DE"
+      ]
+    },
+    {
+      "case": {
+        "id": "L04",
+        "input": "規劃24學分，避開週一上午",
+        "task": "plan",
+        "credits": 24,
+        "avoid": [
+          "1AM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "blocked_schedule",
+        "credits": "21",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4010"
+        ],
+        "checked_credits": "21",
+        "issues": [
+          "21: credit limit",
+          "no accepted schedule"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "24",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "checked_credits": "24",
+        "issues": [],
+        "passed": true
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "24",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4029",
+          "U4201"
+        ],
+        "checked_credits": "24",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-1PUaDnUMt5VwfZGQqZGcADTKIKSKCFlo",
+        "chatcmpl-Fb6m0r4hM3kZi6D0uveQ2vHuK0gl6gKA"
+      ]
+    },
+    {
+      "case": {
+        "id": "L05",
+        "input": "規劃 20 學分，保留 U3270",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [],
+        "sections": [
+          "U3270"
+        ],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "missing requested section"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U3270",
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U3270",
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-H0bj5gpCNby2LTomqge9oWiWhkExew9N",
+        "chatcmpl-U33jk4h3C2IBaNCoNFJJFNRXMlcLHC72"
+      ]
+    },
+    {
+      "case": {
+        "id": "L11",
+        "input": "這學期我想修二十個學分，禮拜五下午要打工，幫我排課",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "5PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [
+          "18: credit limit"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [
+          "18: credit limit"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-GiYO7JjehCwgKjAhVFe9c4YusmedkFlN",
+        "chatcmpl-pue25wI9IpgdSQJb9tTJraDTvSIUFmJo"
+      ]
+    },
+    {
+      "case": {
+        "id": "L12",
+        "input": "我這學期想修20學分，週五下午要打工，幫我排課",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "5PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "U4029: blocked time"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "U4029: blocked time"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-bDn6pwIudN9iaw4xqjvPJbwCIIm06hgI",
+        "chatcmpl-WVvVmrwx89ZKSvW2gFbtoH6b6KThwB6S"
+      ]
+    },
+    {
+      "case": {
+        "id": "L13",
+        "input": "我早上起不來，幫我排20學分，第一節都不要有課",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "ALLFIRST"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-C05f26h57jvNYTwA6tuYRECWgQzHMSaN",
+        "chatcmpl-JnmrGKsFDWewGIzJwaMx4FBuEdWsPnI0"
+      ]
+    },
+    {
+      "case": {
+        "id": "L14",
+        "input": "週三上午想留給實習，幫我規劃20學分的課表",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "3AM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "U2287: blocked time"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "U2287: blocked time"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-OB27WTZQBl392zYSD2yb6H4uejVuGfV8",
+        "chatcmpl-51f36TEVa7xPfLhKzbrH63d9RNOvMz9O"
+      ]
+    },
+    {
+      "case": {
+        "id": "L15",
+        "input": "禮拜二早上沒空，這學期想拿十八個學分",
+        "task": "plan",
+        "credits": 18,
+        "avoid": [
+          "2AM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3087",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-fwM1RC4z4lOEjNa52XttoFOjxFAvJDfx",
+        "chatcmpl-T4XwxXWOH02wVwlVRaSj4Ym1YESwIpAd"
+      ]
+    },
+    {
+      "case": {
+        "id": "L16",
+        "input": "我想湊滿十六學分，星期四下午得去上班",
+        "task": "plan",
+        "credits": 16,
+        "avoid": [
+          "4PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "16",
+        "sections": [
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3087"
+        ],
+        "checked_credits": "16",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-8L5KzqAkbJnZU5dQJ7zUWKeLPpk8Pgwl",
+        "chatcmpl-MmplCPQpigRRCJpWe91Bg1AqZhClWWzc"
+      ]
+    },
+    {
+      "case": {
+        "id": "L17",
+        "input": "禮拜一下午要打工，能不能幫忙湊到二十個學分？",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "1PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4029",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-c1EaX7rDCtGnKWcCS0pZ9YhAg7Toe4Io",
+        "chatcmpl-i4MaFNdAhr6Z2syYCd3abvyO2hslhQuq"
+      ]
+    },
+    {
+      "case": {
+        "id": "L18",
+        "input": "週四早上要去實習，課表幫我抓在18學分",
+        "task": "plan",
+        "credits": 18,
+        "avoid": [
+          "4AM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [
+          "U2345: blocked time"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U3556",
+          "U3087",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-RMc6xY9geNG1knNWx5rUr9V1c7m7zEma",
+        "chatcmpl-et6FUXBtYo0SIbxaWWfrP4y4qxoSpzia"
+      ]
+    },
+    {
+      "case": {
+        "id": "L19",
+        "input": "我想要滿20個學分，星期五上午有事",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "5AM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2345",
+          "U3556",
+          "U3087",
+          "U4010"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-VlJSJsgmHLLkd3Xb2nMOgcb6Ye3ECbvL",
+        "chatcmpl-fPOI2p1AbLWO3FKD8ZHWeAF10ttMe3M3"
+      ]
+    },
+    {
+      "case": {
+        "id": "L20",
+        "input": "第一節不要排，幫我排十六學分",
+        "task": "plan",
+        "credits": 16,
+        "avoid": [
+          "ALLFIRST"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "16",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556"
+        ],
+        "checked_credits": "16",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-MODSyOp9qLvCDRo2O4MqTz7UPxaHcNzm",
+        "chatcmpl-d77NxrDIzADzZnbIXuEQcoR4xOIvh97E"
+      ]
+    },
+    {
+      "case": {
+        "id": "L22",
+        "input": "我想修20學分，這學期務必加上 U3270",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [],
+        "sections": [
+          "U3270"
+        ],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "missing requested section"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing requested section",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U3270",
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-xEBXQvAyBeMuInd5pYd3R7MuBcNgmc4c",
+        "chatcmpl-n56H46PL9hExpUcbZhv7orLVf9Rzx46c"
+      ]
+    },
+    {
+      "case": {
+        "id": "L23",
+        "input": "週二上午跟週五下午都要上班，想要16個學分",
+        "task": "plan",
+        "credits": 16,
+        "avoid": [
+          "2AM",
+          "5PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "16",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3087"
+        ],
+        "checked_credits": "16",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-qeeNqDC7Y9UMhwmGGOc33lKMZSbTBVdd",
+        "chatcmpl-rB0y3xltk1FKPN46qxRiEWfKM7Oz2vQT"
+      ]
+    },
+    {
+      "case": {
+        "id": "L24",
+        "input": "週一早上不能上課，星期四下午也沒空，盡量湊到18學分",
+        "task": "plan",
+        "credits": 18,
+        "avoid": [
+          "1AM",
+          "4PM"
+        ],
+        "sections": [],
+        "error": null
+      },
+      "baseline": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "needs_action",
+        "credits": null,
+        "sections": [],
+        "checked_credits": "0",
+        "issues": [
+          "0: credit limit",
+          "no accepted schedule",
+          "missing or incorrect reported credits"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "18",
+        "sections": [
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U3147",
+          "U4010"
+        ],
+        "checked_credits": "18",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-QLfxy3jFpgOpUhzByo4ubKnfga3GvVlS",
+        "chatcmpl-c2lmUpMHdrkU64L8bEy6sjvk1clcZtv6"
+      ]
+    },
+    {
+      "case": {
+        "id": "L36",
+        "input": "幫我規劃20學分，週五下午要打工，保留 U3270",
+        "task": "plan",
+        "credits": 20,
+        "avoid": [
+          "5PM"
+        ],
+        "sections": [
+          "U3270"
+        ],
+        "error": null
+      },
+      "baseline": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U2037",
+          "U2286",
+          "U2287",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "U4029: blocked time",
+          "missing requested section"
+        ],
+        "passed": false
+      },
+      "rules": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U3270",
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4029"
+        ],
+        "checked_credits": "20",
+        "issues": [
+          "U4029: blocked time"
+        ],
+        "passed": false
+      },
+      "hybrid": {
+        "status": "ok",
+        "credits": "20",
+        "sections": [
+          "U3270",
+          "U2037",
+          "U2286",
+          "U2296",
+          "U2345",
+          "U3556",
+          "U4010",
+          "U4112"
+        ],
+        "checked_credits": "20",
+        "issues": [],
+        "passed": true
+      },
+      "receipts": [
+        "chatcmpl-4WFd3coZ3dlbU9vNc6uwQzpRye7pU5dj",
+        "chatcmpl-ZKuMCybSlHBqYwlELo2ZqM8rY90D4riw"
+      ]
+    }
+  ]
+}
